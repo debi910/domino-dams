@@ -1,0 +1,33 @@
+state_id,name,county,sc_hazard,lat,lon
+D2052,Corbett Lake,Aiken,C3,33.648651,-81.211333
+D2034,SC NONAME 02019 (Bailey Pond),Aiken,C3,33.594676,-81.285939
+D2048,Able/Cobett Pond Dam,Aiken,C3,33.62181631,-81.23376209
+D3487,O E Rose Dam,Clarendon,C2,33.80674348,-80.09057333
+D3490,Lakewood Pond Dam,Clarendon,C2,33.7318223,-80.09334774
+D3533,Chapman's Pond Dam,Darlington,C2,34.42,-79.941666
+D1068,Cook Pond Dam,Kershaw,C2,34.15243939,-80.77560768
+D0958,Old Mill Pond Dam,Lexington,C1,33.974641,-81.232641
+D0959,Gibson's Pond Dam,Lexington,C2,33.969067,-81.244925
+D1717,Barr Lake Dam,Lexington,C2,33.958512,-81.259604
+D2412,Clyburn,Lee,C2,34.329886,-80.302055
+D3738,JW Smoaks Pond,Orangeburg,C2,33.525181,-80.934540
+D3682,Culler Pond (SCNONAME 38070),Orangeburg,C3,33.63670829,-81.15938027
+D3701,Busbees Pond (Hutto's Millpond Dam),Orangeburg,C2,33.55656622,-81.05704327
+D3743,SCNONAME 38036 (Cleveland Street),Orangeburg,C3,33.52294114,-80.51387012
+D0026,Cary's Lake Dam,Richland,C1,34.048873,-80.957954
+D0029,Upper Rocky Creek/North Lake/Overcreek Rd.,Richland,C1,34.040808,-80.951982
+D0028,Lower Rocky Ford Dam/Rocky Ford Lake,Richland,C1,34.036033,-80.952343
+D0567,Beaver Dam/Wildewood Pond #2/Boyd Pond Two,Richland,C2,34.096382,-80.886478
+D0024,Lake Elizabeth,Richland,C1,34.113028,-80.987693
+D0581,Ulmers Pond,Richland,C1,33.968661,-80.895350
+D0579,Sunview Lake Dam,Richland,C2,33.96735,-80.91163
+D0572,Walden Place Dam,Richland,C1,34.11678,-80.84591
+D0580,Pinewood Lake Dam,Richland,C2,33.94404929,-80.91198374
+D0545,Covington Lake Dam,Richland,C2,34.13463666,-80.97464885
+D0595,Murray Pond Dam,Richland,C2,33.98543068,-80.70793299
+D0594,Wilson Millpond Dam,Richland,C2,33.99992669,-80.74288775
+D0593,Weston Pond Dam,Richland,C3,33.883093,-80.768417
+D0599,Clarkson Pond Dam,Richland,C3,33.870060,-80.826624
+D0600,Duffies Pond Dam,Richland,C2,33.84433294,-80.85269049
+,Semmes Lake Dam (Fort Jackson; federal),Richland,,34.004763,-80.941769
+D1460,Ellerbees Millpond Dam,Sumter,C2,34.06843763,-80.53162143

@@ -1,0 +1,7 @@
+raw/
+__pycache__/
+*.pyc
+.venv/
+data/nhd/*_flowlines.parquet
+node_modules/
+.env
