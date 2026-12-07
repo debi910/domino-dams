@@ -1,0 +1,11 @@
+up_id,dn_id,river_km,travel_h,how,up_name,dn_name,up_class,dn_class,up_rated_below_dn
+D0567,D0026,9.628,4.91,walk,Beaver Dam/Wildewood Pond #2/Boyd Pond Two,Cary's Lake Dam,C2,C1,True
+D0029,D0028,1.62,0.0,walk,Upper Rocky Creek/North Lake/Overcreek Rd.,Lower Rocky Ford Dam/Rocky Ford Lake,C1,C1,False
+D0581,D0580,3.194,3.05,walk,Ulmers Pond,Pinewood Lake Dam,C1,C2,False
+D0579,D0580,3.449,2.14,walk,Sunview Lake Dam,Pinewood Lake Dam,C2,C2,False
+D0599,D0600,4.751,5.05,walk,Clarkson Pond Dam,Duffies Pond Dam,C3,C2,True
+D0545,D0024,3.02,1.92,walk,Covington Lake Dam,Lake Elizabeth,C2,C1,True
+D0594,D0595,5.041,2.84,walk,Wilson Millpond Dam,Murray Pond Dam,C2,C2,False
+D0959,D0958,2.177,0.81,walk,Gibson's Pond Dam,Old Mill Pond Dam,C2,C1,True
+D1717,D0959,1.979,0.98,walk,Barr Lake Dam,Gibson's Pond Dam,C2,C2,False
+D2048,D2052,5.18,4.19,walk,Able/Cobett Pond Dam,Corbett Lake,C3,C3,False
