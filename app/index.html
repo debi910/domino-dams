@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Domino · dams that could topple the dam below</title>
+<link rel="stylesheet" href="./vendor/leaflet/leaflet.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=IBM+Plex+Mono:wght@400;600&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #13202b; --paper: #f3efe6; --tile: #fffdf8; --line: #d9d2c3;
+    --high: #c8361d; --sig: #e08a1e; --low: #5b7f95; --ok: #2f7d5b; --muted: #6b6f72;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: Inter, system-ui, sans-serif; background: var(--paper); color: var(--ink); }
+  header { display: flex; align-items: center; gap: 18px; padding: 14px 22px; border-bottom: 2px solid var(--ink); background: var(--tile); }
+  .logo { display: flex; gap: 4px; }
+  .logo span { width: 14px; height: 26px; border: 2px solid var(--ink); border-radius: 3px; background: var(--tile); position: relative; }
+  .logo span::after { content: ""; position: absolute; left: 3px; top: 4px; width: 4px; height: 4px; border-radius: 50%; background: var(--ink); }
+  .logo span:nth-child(2) { transform: rotate(14deg); transform-origin: bottom right; }
+  .logo span:nth-child(3) { transform: rotate(32deg); transform-origin: bottom right; background: var(--high); }
+  h1 { font-family: "Space Grotesk", sans-serif; font-size: 22px; margin: 0; letter-spacing: -0.02em; }
+  .tag { color: var(--muted); font-size: 14px; }
+  nav { margin-left: auto; display: flex; gap: 6px; }
+  nav button { font: 600 13px Inter; border: 2px solid var(--ink); background: var(--tile); padding: 6px 12px; border-radius: 6px; cursor: pointer; }
+  nav button.on { background: var(--ink); color: var(--tile); }
+  main { display: grid; grid-template-columns: 380px 1fr 400px; height: calc(100vh - 62px); }
+  #list { overflow: auto; border-right: 1px solid var(--line); padding: 12px; }
+  #map { height: 100%; }
+  #card { overflow: auto; border-left: 1px solid var(--line); padding: 16px; background: var(--tile); }
+  .row { border: 1.5px solid var(--line); border-radius: 8px; padding: 10px 12px; margin-bottom: 8px; background: var(--tile); cursor: pointer; }
+  .row:hover, .row.sel { border-color: var(--ink); }
+  .pair { display: flex; align-items: center; gap: 6px; font-weight: 600; font-size: 14px; }
+  .arrow { color: var(--muted); }
+  .hz { font: 600 11px "IBM Plex Mono"; padding: 1px 6px; border-radius: 4px; color: #fff; }
+  .hz.High { background: var(--high); } .hz.Significant { background: var(--sig); } .hz.Low { background: var(--low); } .hz.null, .hz.undefined { background: #999; }
+  .meta { font: 12px "IBM Plex Mono"; color: var(--muted); margin-top: 4px; }
+  .bar { height: 6px; background: var(--line); border-radius: 3px; margin-top: 6px; overflow: hidden; }
+  .bar i { display: block; height: 100%; background: var(--high); }
+  h2 { font-family: "Space Grotesk"; font-size: 18px; margin: 4px 0 10px; }
+  h3 { font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin: 18px 0 6px; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  td { padding: 4px 0; border-bottom: 1px dashed var(--line); vertical-align: top; }
+  td:last-child { text-align: right; font-family: "IBM Plex Mono"; }
+  .verdict { padding: 10px 12px; border-radius: 8px; border: 2px solid var(--ink); font-weight: 600; }
+  .verdict.flag { background: #fbe7e2; border-color: var(--high); }
+  pre { font: 12px/1.45 "IBM Plex Mono"; background: var(--ink); color: #e9e4d8; padding: 10px; border-radius: 8px; white-space: pre-wrap; }
+  .missing { color: var(--muted); font-style: italic; }
+  #console { display: none; grid-column: 1 / -1; padding: 18px 22px; overflow: auto; }
+  textarea { width: 100%; height: 120px; font: 13px "IBM Plex Mono"; padding: 10px; border: 2px solid var(--ink); border-radius: 8px; }
+  .btn { font: 600 13px Inter; background: var(--ink); color: #fff; border: 0; padding: 8px 14px; border-radius: 6px; cursor: pointer; margin-top: 8px; }
+  #status { font: 12px "IBM Plex Mono"; color: var(--muted); }
+  .filters { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; font-size: 12px; }
+  .filters label { border: 1px solid var(--line); padding: 3px 8px; border-radius: 12px; background: var(--tile); }
+</style>
+</head>
+<body>
+<header>
+  <div class="logo"><span></span><span></span><span></span></div>
+  <div><h1>Domino</h1><div class="tag">Dams rated as if they stood alone, that sit above a dam rated higher</div></div>
+  <nav><button id="tabAudit" class="on">Audit</button><button id="tabCypher">Cypher</button></nav>
+  <div id="status">loading Relate (WASM)…</div>
+</header>
+<main id="auditView">
+  <section id="list">
+    <div class="filters">
+      <label><input type="checkbox" id="onlyFlags" checked> only rating gaps</label>
+      <label><input type="checkbox" id="onlyFailed"> involved in a documented failure</label>
+    </div>
+    <div id="rows"></div>
+  </section>
+  <div id="map"></div>
+  <aside id="card"><h2>Pick a pair</h2><p class="missing">Each row is an upstream dam and the next dam below it on the river, linked through the river network in a Relate graph.</p></aside>
+</main>
+<section id="console">
+  <h2>Ask the graph in Cypher</h2>
+  <p class="tag">Runs in your browser on Relate compiled to WebAssembly. The same graph is served to AI assistants over MCP (<code>relate serve --mcp</code>).</p>
+  <textarea id="q">MATCH p = (u:Dam)-[:FLOWS_TO*1..6]->(d:Dam)
+WHERE NOT ()-[:FLOWS_TO]->(u) AND NOT (d)-[:FLOWS_TO]->()
+RETURN [n IN nodes(p) | n.name + ' (' + coalesce(n.hazard,'?') + ')'] AS chain
+ORDER BY length(p) DESC LIMIT 25</textarea>
+  <button class="btn" id="run">Run</button>
+  <pre id="out"></pre>
+</section>
+<script src="./vendor/leaflet/leaflet.js"></script>
+<script type="module">
+import init, { RelateDb } from "./vendor/relate.js";
+
+const $ = (id) => document.getElementById(id);
+const fmt = (x, d = 0) => (x === null || x === undefined || Number.isNaN(x)) ? '<span class="missing">missing</span>' : Number(x).toLocaleString(undefined, { maximumFractionDigits: d });
+const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+await init();
+const db = new RelateDb();
+const q = (cypher, params) => {
+  const r = JSON.parse(db.execute(cypher, params ? JSON.stringify(params) : null));
+  if (r.error) throw new Error(r.error);
+  return r.rows;
+};
+const g = await (await fetch("./data/graph.json")).json();
+q("UNWIND $rows AS r CREATE (d:Dam) SET d = r", { rows: g.dams });
+q("UNWIND $rows AS r MATCH (a:Dam {id: r.up_id}), (b:Dam {id: r.dn_id}) CREATE (a)-[f:FLOWS_TO]->(b) SET f = r", { rows: g.links });
+q("UNWIND $rows AS r CREATE (e:Event) SET e = r", { rows: g.events });
+q("UNWIND $rows AS r MATCH (d:Dam {id: r.dam_id}), (e:Event {id: r.event_id}) CREATE (d)-[:FAILED_IN {source: r.source}]->(e)", { rows: g.failed_in });
+$("status").textContent = `${g.dams.length} dams · ${g.links.length} river links · Relate WASM`;
+
+const AUDIT = `
+MATCH (u:Dam)-[f:FLOWS_TO]->(d:Dam)
+OPTIONAL MATCH (u)-[:FAILED_IN]->(eu:Event)
+OPTIONAL MATCH (d)-[:FAILED_IN]->(ed:Event)
+WITH u, f, d, collect(DISTINCT eu.name) AS ufail, collect(DISTINCT ed.name) AS dfail
+RETURN u.id AS uid, u.name AS uname, u.hazard AS uh, u.hazard_rank AS ur,
+       d.id AS did, d.name AS dname, d.hazard AS dh, d.hazard_rank AS dr,
+       f.river_km AS km, f.travel_h AS hrs, f.p_overwhelm AS p,
+       coalesce(u.hazard_rank, 0) < coalesce(d.hazard_rank, 0) AS gap, ufail, dfail
+ORDER BY gap DESC, coalesce(p, -1) DESC, km`;
+
+const map = L.map("map", { zoomControl: true }).setView([39, -86], 5);
+L.tileLayer("https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png", { attribution: "© OpenStreetMap, © CARTO", maxZoom: 18 }).addTo(map);
+const byId = Object.fromEntries(g.dams.map((d) => [d.id, d]));
+const colour = { High: "#c8361d", Significant: "#e08a1e", Low: "#5b7f95" };
+const layer = L.layerGroup().addTo(map);
+
+function draw(rows) {
+  layer.clearLayers();
+  const pts = [];
+  for (const r of rows) {
+    const a = byId[r.uid], b = byId[r.did];
+    if (!a?.lat || !b?.lat) continue;
+    L.polyline([[a.lat, a.lon], [b.lat, b.lon]], { color: r.gap ? "#c8361d" : "#8a8f93", weight: r.gap ? 3 : 1.5, opacity: .8 }).addTo(layer);
+    for (const [d, id] of [[a, r.uid], [b, r.did]]) {
+      L.circleMarker([d.lat, d.lon], { radius: 5, color: "#13202b", weight: 1, fillColor: colour[d.hazard] || "#999", fillOpacity: 1 })
+        .bindTooltip(`${esc(d.name)} · ${esc(d.hazard || "?")}`).addTo(layer);
+      pts.push([d.lat, d.lon]);
+    }
+  }
+  if (pts.length) map.fitBounds(pts, { padding: [30, 30], maxZoom: 12 });
+}
+
+function render() {
+  const rows = q(AUDIT).filter((r) => (!$("onlyFlags").checked || r.gap) && (!$("onlyFailed").checked || r.ufail.length || r.dfail.length));
+  $("rows").innerHTML = rows.map((r, i) => `
+    <div class="row" data-i="${i}">
+      <div class="pair"><span class="hz ${r.uh}">${esc(r.uh || "?")}</span> ${esc(r.uname)}</div>
+      <div class="pair"><span class="arrow">↓ ${fmt(r.km, 1)} km</span></div>
+      <div class="pair"><span class="hz ${r.dh}">${esc(r.dh || "?")}</span> ${esc(r.dname)}</div>
+      <div class="meta">${r.p === null || r.p === undefined ? "screen: inputs missing" : `overwhelm in ${Math.round(r.p * 100)}% of draws`}${r.ufail.length || r.dfail.length ? " · documented failure" : ""}</div>
+      ${r.p === null || r.p === undefined ? "" : `<div class="bar"><i style="width:${r.p * 100}%"></i></div>`}
+    </div>`).join("") || '<p class="missing">No pairs match.</p>';
+  document.querySelectorAll(".row").forEach((el) => el.onclick = () => { document.querySelectorAll(".row").forEach((x) => x.classList.remove("sel")); el.classList.add("sel"); card(rows[+el.dataset.i]); });
+  draw(rows);
+}
+
+function card(r) {
+  const f = q("MATCH (u:Dam {id: $u})-[f:FLOWS_TO]->(d:Dam {id: $d}) RETURN properties(f) AS f, properties(u) AS u, properties(d) AS d", { u: r.uid, d: r.did })[0];
+  const fails = q("MATCH (x:Dam)-[s:FAILED_IN]->(e:Event) WHERE x.id IN [$u, $d] RETURN x.name AS dam, e.name AS event, e.date AS date, s.source AS src", { u: r.uid, d: r.did });
+  const flag = r.gap && (r.p ?? 0) >= 0.5;
+  $("card").innerHTML = `
+    <h2>${esc(f.u.name)} → ${esc(f.d.name)}</h2>
+    <div class="verdict ${flag ? "flag" : ""}">${r.gap
+      ? `Upstream rated <b>${esc(r.uh)}</b>, the dam it drains into is rated <b>${esc(r.dh)}</b>.` + (r.p === null || r.p === undefined ? " The breach screen can't run: inputs are missing from the inventory." : ` A breach overwhelms the dam below in ${Math.round(r.p * 100)}% of simulated cases.`)
+      : "Ratings are consistent along this link."}</div>
+    <h3>Upstream breach</h3>
+    <table>
+      <tr><td>Storage released</td><td>${fmt(f.u.storage_af)} acre-ft</td></tr>
+      <tr><td>Height</td><td>${fmt(f.u.height_ft)} ft</td></tr>
+      <tr><td>Breach peak (Froehlich 1995)</td><td>${fmt(f.f.qp_up_cms)} m³/s</td></tr>
+      <tr><td>Peak arriving below (median)</td><td>${fmt(f.f.q_arrive_cms)} m³/s</td></tr>
+    </table>
+    <h3>Dam below</h3>
+    <table>
+      <tr><td>Spillway capacity</td><td>${fmt(f.f.q_spill_dn_cms)} m³/s</td></tr>
+      <tr><td>Flood storage left (max − normal)</td><td>${fmt(f.f.surcharge_dn_m3 / 1233.48)} acre-ft</td></tr>
+      <tr><td>River distance</td><td>${fmt(f.f.river_km, 1)} km</td></tr>
+      <tr><td>Travel time at mean flow</td><td>${fmt(f.f.travel_h, 1)} h</td></tr>
+    </table>
+    <h3>Documented failures</h3>
+    ${fails.length ? fails.map((x) => `<div class="meta">${esc(x.dam)}: ${esc(x.event)} (${esc(x.date)}) · <a href="${esc(x.src)}" target="_blank" rel="noopener">source</a></div>`).join("") : '<p class="missing">none on record here</p>'}
+    <h3>Snapping</h3>
+    <div class="meta">upstream: ${esc(f.u.snap_quality)} (${fmt(f.u.snap_m)} m) · below: ${esc(f.d.snap_quality)} (${fmt(f.d.snap_m)} m)</div>
+    <h3>The query behind this card</h3>
+    <pre>MATCH (u:Dam {id: '${esc(r.uid)}'})-[f:FLOWS_TO]->(d:Dam {id: '${esc(r.did)}'})
+RETURN f, u, d</pre>`;
+}
+
+$("onlyFlags").onchange = render; $("onlyFailed").onchange = render;
+$("tabAudit").onclick = () => { $("auditView").style.display = "grid"; $("console").style.display = "none"; $("tabAudit").classList.add("on"); $("tabCypher").classList.remove("on"); map.invalidateSize(); };
+$("tabCypher").onclick = () => { $("auditView").style.display = "none"; $("console").style.display = "block"; $("tabCypher").classList.add("on"); $("tabAudit").classList.remove("on"); };
+$("run").onclick = () => { try { $("out").textContent = JSON.stringify(q($("q").value), null, 1); } catch (e) { $("out").textContent = "Error: " + e.message; } };
+render();
+</script>
+</body>
+</html>

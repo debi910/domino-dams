@@ -9,3 +9,6 @@
 - `eval/sc2015_series.py`: of 32 regulated dams that failed in the Oct 2015 SC flood (DHEC list), 18 sit in a series link with another failed dam (10 links within 150 km); in 4 links the upstream dam is rated below the downstream one. Co-failure is not proof of cascade.
 - Relate check: Cypher walk over `DOWNSTREAM` reaches gives Barr Lake to Old Mill Pond = 4.156 km, matching the computed links (1.979 + 2.177 km).
 - Ground truth in `data/truth/` from SC DHEC/DES lists (2015 flood, Hurricane Matthew 2016 held-out) and documented chains (Tittabawassee 2020, Twelve Mile Creek 2015, Rockyford 2015), every row sourced.
+- Relate CLI v1.5.0 (official release binary, sha256 fc4eec69…dd1c matches the relatedb Homebrew formula): `relate serve --read-only --mcp stdio` serves the store to MCP hosts; tools exposed are `read_cypher` (param `statement`) and `get_schema`. `.mcp.json` added.
+- `app/`: browser app that loads the graph into Relate-WASM (in-memory) and runs the audit in Cypher in the page: audit list, map, per-pair card showing every input (missing shows as missing), documented failures with sources, and a Cypher console. Leaflet and Relate-WASM vendored (Apache-2.0 / BSD-2). Tested headless on the SC 2015 failed-dam graph; real NID data still pending.
+- `pipeline/export_app.py`: exports the Relate store to `app/data/graph.json`.
