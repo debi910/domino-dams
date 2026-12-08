@@ -4,12 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Domino · dams that could topple the dam below</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='5' y='6' width='7' height='20' rx='1.5' fill='%23e9e2d0'/%3E%3Crect x='14' y='6' width='7' height='20' rx='1.5' fill='%23e9e2d0' transform='rotate(14 21 26)'/%3E%3Crect x='22' y='6' width='7' height='20' rx='1.5' fill='%23ff5a36' transform='rotate(32 29 26)'/%3E%3C/svg%3E">
+<meta name="description" content="A hazard-consistency audit of 91,455 US dams on one Relate graph: which dams are rated below a dam their failure could take down.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='5' y='6' width='7' height='20' rx='1.5' fill='%2316202a'/%3E%3Crect x='14' y='6' width='7' height='20' rx='1.5' fill='%2316202a' transform='rotate(14 21 26)'/%3E%3Crect x='22' y='6' width='7' height='20' rx='1.5' fill='%23d9401f' transform='rotate(32 29 26)'/%3E%3C/svg%3E">
+<link rel="preload" href="./data/national.json" as="fetch" crossorigin>
+<link rel="preload" href="./vendor/fonts/fraunces-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="./vendor/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="./vendor/maplibre/maplibre-gl.css">
 <style>
 @font-face { font-family: Fraunces; src: url(./vendor/fonts/fraunces-latin-400-normal.woff2) format("woff2"); font-weight: 400; font-display: swap; }
 @font-face { font-family: Fraunces; src: url(./vendor/fonts/fraunces-latin-600-normal.woff2) format("woff2"); font-weight: 600; font-display: swap; }
-@font-face { font-family: Fraunces; src: url(./vendor/fonts/fraunces-latin-400-italic.woff2) format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
 @font-face { font-family: Plex; src: url(./vendor/fonts/ibm-plex-sans-latin-400-normal.woff2) format("woff2"); font-weight: 400; font-display: swap; }
 @font-face { font-family: Plex; src: url(./vendor/fonts/ibm-plex-sans-latin-500-normal.woff2) format("woff2"); font-weight: 500; font-display: swap; }
 @font-face { font-family: Plex; src: url(./vendor/fonts/ibm-plex-sans-latin-600-normal.woff2) format("woff2"); font-weight: 600; font-display: swap; }
@@ -17,234 +20,205 @@
 @font-face { font-family: PlexMono; src: url(./vendor/fonts/ibm-plex-mono-latin-500-normal.woff2) format("woff2"); font-weight: 500; font-display: swap; }
 
 :root {
-  --ink: #081118; --ink-2: #0d1a23; --ink-3: #13242f; --hair: rgba(233, 226, 208, .11); --hair-2: rgba(233, 226, 208, .2);
-  --bone: #e9e2d0; --bone-2: #b9b3a3; --bone-3: #7f7b70;
-  --river: #4fb3d9; --high: #ff5a36; --sig: #f2a93b; --low: #7d9aae; --undet: #5d6670;
-  --ease-out: cubic-bezier(0.23, 1, 0.32, 1); --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1); --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+  --paper: #f4f0e6; --card: #fffdf8; --ink: #16202a; --ink-2: #4a5560; --ink-3: #85898a; --hair: #e3ddcd; --hair-2: #cfc7b3;
+  --river: #2b7fb0; --high: #d9401f; --sig: #d98a14; --low: #5d7f95; --undet: #9aa0a4;
+  --shadow: 0 1px 2px rgba(22, 32, 42, .06), 0 8px 24px rgba(22, 32, 42, .08);
+  --ease: cubic-bezier(0.23, 1, 0.32, 1);
 }
 * { box-sizing: border-box; }
-html, body { margin: 0; height: 100%; background: var(--ink); color: var(--bone); overflow: hidden;
-  font: 400 14px/1.5 Plex, system-ui, sans-serif; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; -webkit-text-size-adjust: 100%; }
-::selection { background: var(--high); color: var(--ink); }
+html, body { margin: 0; height: 100%; background: var(--paper); color: var(--ink); overflow: hidden;
+  font: 400 14px/1.5 Plex, system-ui, sans-serif; -webkit-font-smoothing: antialiased; -webkit-text-size-adjust: 100%; }
 button { font: inherit; color: inherit; -webkit-tap-highlight-color: transparent; }
 .num { font-variant-numeric: tabular-nums; }
 .mono { font-family: PlexMono, ui-monospace, monospace; }
-#map { position: fixed; inset: 0; }
-.maplibregl-ctrl-attrib { background: rgba(8, 17, 24, .7) !important; color: var(--bone-3); font-size: 10px; }
-.maplibregl-ctrl-attrib a { color: var(--bone-2); }
-.maplibregl-ctrl-group { background: var(--ink-2); border: 1px solid var(--hair); box-shadow: none; }
-.maplibregl-ctrl-group button + button { border-top: 1px solid var(--hair); }
-.maplibregl-ctrl button .maplibregl-ctrl-icon { filter: invert(.9); }
-.maplibregl-ctrl-bottom-left { left: 392px; transition: left 400ms var(--ease-drawer); }
-.tip .maplibregl-popup-content { background: var(--ink-2); color: var(--bone); border: 1px solid var(--hair-2); border-radius: 10px; padding: 8px 10px; font-size: 13px; box-shadow: 0 10px 30px rgba(0,0,0,.4); }
+#map { position: fixed; inset: 0; background: #ebe6d9; }
+.maplibregl-ctrl-attrib { font-size: 10px; }
+.maplibregl-ctrl-bottom-left { left: 392px; }
+.tip .maplibregl-popup-content { background: var(--card); color: var(--ink); border: 1px solid var(--hair); border-radius: 10px; padding: 8px 10px; font-size: 13px; box-shadow: var(--shadow); }
 .tip .maplibregl-popup-tip { display: none; }
+.box { background: var(--card); border: 1px solid var(--hair); border-radius: 14px; box-shadow: var(--shadow); }
 
 /* top bar */
-.bar { position: fixed; top: 16px; left: 16px; right: 16px; height: 52px; display: flex; align-items: center; gap: 10px; pointer-events: none; z-index: 5; }
+.bar { position: fixed; top: 16px; left: 16px; right: 16px; height: 50px; display: flex; align-items: center; gap: 10px; pointer-events: none; z-index: 5; }
 .bar > * { pointer-events: auto; }
-.brand { display: flex; align-items: center; gap: 10px; padding: 0 16px 0 10px; height: 52px; background: var(--ink-2); border: 1px solid var(--hair); border-radius: 14px; }
-.brand svg { width: 30px; height: 30px; }
+.brand { display: flex; align-items: center; gap: 9px; padding: 0 16px 0 10px; height: 50px; }
+.brand svg { width: 28px; height: 28px; }
 .brand b { font: 600 20px/1 Fraunces, serif; letter-spacing: -.01em; }
-.crumbs { display: flex; align-items: center; gap: 4px; height: 52px; padding: 0 6px; background: var(--ink-2); border: 1px solid var(--hair); border-radius: 14px; }
-.crumbs .sep { color: var(--bone-3); }
-.crumbs button { background: none; border: 0; padding: 7px 10px; border-radius: 9px; cursor: pointer; color: var(--bone-2); font-weight: 500; transition: background-color 150ms var(--ease-out), transform 160ms var(--ease-out); }
-.crumbs button:active { transform: scale(.97); }
-@media (hover: hover) { .crumbs button:hover { background: var(--ink-3); color: var(--bone); } }
-select.state { appearance: none; background: var(--ink-3) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%23b9b3a3' fill='none' stroke-width='1.5'/%3E%3C/svg%3E") no-repeat right 10px center;
-  border: 1px solid var(--hair); color: var(--bone); border-radius: 9px; padding: 7px 30px 7px 11px; font: 500 14px Plex; cursor: pointer; }
+.crumbs { display: flex; align-items: center; gap: 4px; height: 50px; padding: 0 6px; }
+.crumbs .sep { color: var(--ink-3); }
+.crumbs button { background: none; border: 0; padding: 7px 10px; border-radius: 9px; cursor: pointer; color: var(--ink-2); font-weight: 500; }
+@media (hover: hover) { .crumbs button:hover { background: var(--paper); color: var(--ink); } }
+select.state { appearance: none; background: var(--paper) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%234a5560' fill='none' stroke-width='1.5'/%3E%3C/svg%3E") no-repeat right 10px center;
+  border: 1px solid var(--hair); color: var(--ink); border-radius: 9px; padding: 7px 30px 7px 11px; font: 500 14px Plex; cursor: pointer; }
 select.state:focus-visible, .seg button:focus-visible, .row:focus-visible, .btn:focus-visible { outline: none; box-shadow: 0 0 0 2px var(--river); }
-.seg { display: flex; padding: 4px; gap: 2px; height: 52px; align-items: center; background: var(--ink-2); border: 1px solid var(--hair); border-radius: 14px; position: relative; }
-.seg button { position: relative; z-index: 1; border: 0; background: none; height: 42px; padding: 0 14px; border-radius: 10px; cursor: pointer; color: var(--bone-2); font-weight: 500; transition: color 200ms var(--ease-out), transform 160ms var(--ease-out); }
-.seg button.on { color: var(--ink); }
-.seg button:active { transform: scale(.97); }
-.seg .pill { position: absolute; left: 4px; top: 4px; height: 42px; border-radius: 10px; background: var(--bone); transition: transform 250ms var(--ease-out), width 250ms var(--ease-out); }
+.seg { display: flex; padding: 4px; gap: 2px; height: 50px; align-items: center; }
+.seg button { border: 0; background: none; height: 40px; padding: 0 14px; border-radius: 10px; cursor: pointer; color: var(--ink-2); font-weight: 500; }
+.seg button.on { background: var(--ink); color: var(--card); }
 .spacer { flex: 1; pointer-events: none; }
 .crumbs button, .seg button, select.state, .brand b { white-space: nowrap; }
+.status { font: 12px PlexMono; color: var(--ink-2); padding: 7px 11px; border-radius: 10px; white-space: nowrap; display: flex; gap: 7px; align-items: center; }
+.status i { width: 7px; height: 7px; border-radius: 50%; background: var(--sig); }
+.status.ready i { background: #3f9a5b; }
 @media (max-width: 1240px) { .status { display: none; } }
 @media (max-width: 1020px) { #home, .crumbs .sep { display: none; } .seg button { padding: 0 10px; } }
-.status { font: 12px PlexMono; color: var(--bone-3); background: var(--ink-2); border: 1px solid var(--hair); border-radius: 10px; padding: 6px 10px; white-space: nowrap; }
-.iconbtn { width: 52px; height: 52px; border-radius: 14px; background: var(--ink-2); border: 1px solid var(--hair); cursor: pointer; font: 600 17px Fraunces; transition: transform 160ms var(--ease-out); }
-.iconbtn:active { transform: scale(.96); }
+.iconbtn { width: 50px; height: 50px; cursor: pointer; font: 600 17px Fraunces; }
 
 /* panel */
-.panel { position: fixed; top: 84px; left: 16px; bottom: 16px; width: 360px; background: var(--ink-2); border: 1px solid var(--hair); border-radius: 16px; display: flex; flex-direction: column; z-index: 4; overflow: hidden;
-  transition: transform 400ms var(--ease-drawer), opacity 300ms var(--ease-out); }
-.panel.hidden { transform: translateX(-24px); opacity: 0; pointer-events: none; }
+.panel { position: fixed; top: 80px; left: 16px; bottom: 16px; width: 360px; border-radius: 16px; display: flex; flex-direction: column; z-index: 4; overflow: hidden; }
 .panel .head { padding: 18px 18px 12px; border-bottom: 1px solid var(--hair); }
-.kicker { font: 500 11px PlexMono; letter-spacing: .12em; text-transform: uppercase; color: var(--bone-3); }
+.kicker { font: 500 11px PlexMono; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-3); }
+.kicker.live { color: #3f7d55; }
 .panel h2 { font: 400 23px/1.18 Fraunces; margin: 6px 0 8px; letter-spacing: -.01em; }
 .panel h2 em { font-style: normal; font-family: PlexMono; font-weight: 500; color: var(--high); }
-.panel p.sub { margin: 0; color: var(--bone-2); font-size: 13px; }
-.search { margin-top: 12px; width: 100%; background: var(--ink); border: 1px solid var(--hair); border-radius: 10px; color: var(--bone); padding: 9px 12px; font: 16px Plex; }
-.search::placeholder { color: var(--bone-3); }
+.panel p.sub { margin: 0; color: var(--ink-2); font-size: 13px; }
+.search { margin-top: 12px; width: 100%; background: var(--paper); border: 1px solid var(--hair); border-radius: 10px; color: var(--ink); padding: 9px 12px; font: 16px Plex; }
+.search::placeholder { color: var(--ink-3); }
 .search:focus { outline: none; border-color: var(--hair-2); }
-.list { overflow: auto; padding: 8px; flex: 1; scrollbar-width: thin; scrollbar-color: var(--ink-3) transparent; }
-.row { display: grid; grid-template-columns: 1fr auto; gap: 2px 10px; padding: 11px 12px; border-radius: 11px; cursor: pointer; user-select: none; border: 1px solid transparent;
-  transition: background-color 150ms var(--ease-out), border-color 150ms var(--ease-out), transform 160ms var(--ease-out);
-  animation: rowIn 320ms var(--ease-out) both; }
-@keyframes rowIn { from { opacity: 0; transform: translateY(6px); } }
-.row:active { transform: scale(.985); }
-@media (hover: hover) { .row:hover { background: var(--ink-3); } }
-.row.sel { background: var(--ink-3); border-color: var(--hair-2); }
+.list { overflow: auto; padding: 8px; flex: 1; scrollbar-width: thin; }
+.row { display: grid; grid-template-columns: 1fr auto; gap: 2px 10px; padding: 10px 12px; border-radius: 11px; cursor: pointer; user-select: none; border: 1px solid transparent; }
+@media (hover: hover) { .row:hover { background: var(--paper); } }
+.row.sel { background: var(--paper); border-color: var(--hair-2); }
 .row .t { font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.row .m { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 12px; color: var(--bone-3); }
-.row .b { font: 500 13px PlexMono; color: var(--bone); text-align: right; }
-.row .b small { display: block; font: 10px PlexMono; color: var(--bone-3); }
-.chip { display: inline-flex; align-items: center; gap: 5px; font: 500 10.5px PlexMono; letter-spacing: .04em; text-transform: uppercase; color: var(--bone-2); white-space: nowrap; }
+.row .m { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 12px; color: var(--ink-3); }
+.row .b { font: 500 13px PlexMono; text-align: right; }
+.row .b small { display: block; font: 10px PlexMono; color: var(--ink-3); }
+.chip { display: inline-flex; align-items: center; gap: 5px; font: 500 10.5px PlexMono; letter-spacing: .04em; text-transform: uppercase; color: var(--ink-2); white-space: nowrap; }
 .chip::before { content: ""; width: 8px; height: 8px; border-radius: 2px; background: var(--c, var(--undet)); }
 .chip.High { --c: var(--high); } .chip.Significant { --c: var(--sig); } .chip.Low { --c: var(--low); }
-.arrow { color: var(--bone-3); }
-.empty { color: var(--bone-3); padding: 18px; font-style: italic; }
+.arrow { color: var(--ink-3); }
+.empty { color: var(--ink-3); padding: 18px; font-style: italic; }
+.more { width: 100%; margin: 6px 0 4px; }
 
 /* drawer */
-.drawer { position: fixed; top: 84px; right: 16px; bottom: 16px; width: 400px; background: var(--ink-2); border: 1px solid var(--hair); border-radius: 16px; z-index: 4; overflow: auto;
-  transform: translateX(calc(100% + 24px)); transition: transform 450ms var(--ease-drawer); scrollbar-width: thin; scrollbar-color: var(--ink-3) transparent; }
-.drawer.open { transform: none; }
+.drawer { position: fixed; top: 80px; right: 16px; bottom: 16px; width: 400px; border-radius: 16px; z-index: 4; overflow: auto; display: none; scrollbar-width: thin; }
+.drawer.open { display: block; }
 .drawer .in { padding: 20px 20px 28px; }
-.close { position: sticky; top: 12px; float: right; margin: 12px 12px 0 0; width: 32px; height: 32px; border-radius: 9px; border: 1px solid var(--hair); background: var(--ink-3); cursor: pointer; z-index: 2; transition: transform 160ms var(--ease-out); }
-.close:active { transform: scale(.94); }
+.close { position: sticky; top: 12px; float: right; margin: 12px 12px 0 0; width: 32px; height: 32px; border-radius: 9px; border: 1px solid var(--hair); background: var(--paper); cursor: pointer; z-index: 2; }
 .drawer h3 { font: 400 26px/1.15 Fraunces; margin: 8px 0 6px; letter-spacing: -.01em; }
-.place { color: var(--bone-3); font-size: 13px; }
-.verdict { margin: 14px 0; font: 400 17px/1.45 Fraunces; color: var(--bone); }
+.place { color: var(--ink-3); font-size: 13px; }
+.verdict { margin: 14px 0; font: 400 17px/1.45 Fraunces; }
 .verdict b { font-weight: 600; color: var(--high); }
 .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 14px 0 10px; }
-.stat { background: var(--ink); border: 1px solid var(--hair); border-radius: 12px; padding: 10px 12px; }
+.stat { background: var(--paper); border: 1px solid var(--hair); border-radius: 12px; padding: 10px 12px; }
 .stat .v { font: 500 20px/1.1 PlexMono; font-variant-numeric: tabular-nums; }
-.stat .l { font-size: 11px; color: var(--bone-3); margin-top: 4px; line-height: 1.3; }
-.dominoes { width: 100%; height: 140px; margin: 10px 0 0; display: block; overflow: visible; }
+.stat .l { font-size: 11px; color: var(--ink-3); margin-top: 4px; line-height: 1.3; }
+.dominoes { width: 100%; height: 120px; margin: 10px 0 0; display: block; overflow: visible; }
 .dominoes .tile { transform-box: fill-box; transform-origin: 100% 100%; }
-.dominoes.go .tile.falls { animation: tip 560ms var(--ease-in-out) both; }
-@keyframes tip { to { transform: rotate(var(--r, 24deg)); } }
-.dominoes text { font: 10px PlexMono; fill: var(--bone-3); }
+.dominoes.go .tile.falls { animation: tip 420ms ease-in both; }
+@keyframes tip { to { transform: rotate(var(--r, 22deg)); } }
 details { border-top: 1px solid var(--hair); }
 details summary { list-style: none; cursor: pointer; padding: 13px 0; font-weight: 500; display: flex; justify-content: space-between; align-items: center; user-select: none; }
 details summary::-webkit-details-marker { display: none; }
-details summary::after { content: "+"; font: 400 18px PlexMono; color: var(--bone-3); transition: transform 200ms var(--ease-out); }
-details[open] summary::after { transform: rotate(45deg); }
-details .body { padding: 0 0 14px; animation: rowIn 250ms var(--ease-out); }
+details summary::after { content: "+"; font: 400 18px PlexMono; color: var(--ink-3); }
+details[open] summary::after { content: "–"; }
+details .body { padding: 0 0 14px; }
 table { width: 100%; border-collapse: collapse; font-size: 13px; }
-td { padding: 6px 0; border-bottom: 1px dashed var(--hair); vertical-align: top; color: var(--bone-2); }
-td:last-child { text-align: right; font-family: PlexMono; color: var(--bone); font-variant-numeric: tabular-nums; padding-left: 10px; }
-.missing { color: var(--bone-3); font-style: italic; font-family: Plex; }
-pre { font: 11.5px/1.5 PlexMono; background: var(--ink); border: 1px solid var(--hair); color: var(--bone-2); padding: 12px; border-radius: 10px; white-space: pre-wrap; margin: 0; }
+td { padding: 6px 0; border-bottom: 1px dashed var(--hair); vertical-align: top; color: var(--ink-2); }
+td:last-child { text-align: right; font-family: PlexMono; color: var(--ink); font-variant-numeric: tabular-nums; padding-left: 10px; }
+.missing { color: var(--ink-3); font-style: italic; font-family: Plex; }
+pre { font: 11.5px/1.5 PlexMono; background: var(--paper); border: 1px solid var(--hair); color: var(--ink-2); padding: 12px; border-radius: 10px; white-space: pre-wrap; margin: 0; }
 .chainlist { margin: 0; padding: 0; list-style: none; }
-.chainlist li { display: grid; grid-template-columns: 22px 1fr auto; gap: 8px; padding: 8px 0; border-bottom: 1px dashed var(--hair); font-size: 13px; animation: rowIn 300ms var(--ease-out) both; }
-.chainlist .i { font: 11px PlexMono; color: var(--bone-3); padding-top: 2px; }
-.chainlist .r { font: 12px PlexMono; color: var(--bone-2); text-align: right; }
-.note { font-size: 12px; color: var(--bone-3); margin-top: 16px; }
+.chainlist li { display: grid; grid-template-columns: 22px 1fr auto; gap: 8px; padding: 8px 0; border-bottom: 1px dashed var(--hair); font-size: 13px; }
+.chainlist .i { font: 11px PlexMono; color: var(--ink-3); padding-top: 2px; }
+.chainlist .r { font: 12px PlexMono; color: var(--ink-2); text-align: right; }
+.note { font-size: 12px; color: var(--ink-3); margin-top: 16px; }
 a { color: var(--river); text-decoration: none; } a:hover { text-decoration: underline; }
 
 /* legend */
-.legend { position: fixed; right: 16px; bottom: 16px; z-index: 3; background: var(--ink-2); border: 1px solid var(--hair); border-radius: 12px; padding: 9px 12px; display: flex; gap: 14px; align-items: center; font-size: 12px; color: var(--bone-2);
-  transition: opacity 250ms var(--ease-out), transform 450ms var(--ease-drawer); }
-.drawer.open ~ .legend { opacity: 0; transform: translateY(8px); pointer-events: none; }
-.legend .col { display: inline-block; width: 7px; height: 16px; border-radius: 1.5px; background: linear-gradient(var(--high), #7a2414); margin-right: 5px; vertical-align: -3px; }
-.legend .riv { display: inline-block; width: 18px; height: 2px; background: var(--river); margin-right: 5px; vertical-align: 3px; box-shadow: 0 0 6px var(--river); }
+.legend { position: fixed; right: 16px; bottom: 16px; z-index: 3; border-radius: 12px; padding: 8px 12px; display: flex; gap: 14px; align-items: center; font-size: 12px; color: var(--ink-2); }
+.drawer.open ~ .legend { display: none; }
+.legend .dot { display: inline-block; width: 12px; height: 12px; border-radius: 50%; border: 1.5px solid var(--high); margin-right: 5px; vertical-align: -2px; }
 
-/* tour */
-.tour { position: fixed; left: 50%; bottom: 40px; width: min(580px, calc(100% - 32px)); z-index: 10; transform: translateX(-50%);
-  background: var(--ink-2); border: 1px solid var(--hair-2); border-radius: 18px; padding: 22px 24px 18px; box-shadow: 0 30px 80px rgba(0, 0, 0, .55);
-  transition: opacity 300ms var(--ease-out), transform 400ms var(--ease-drawer); }
-.tour.gone { opacity: 0; transform: translate(-50%, 16px) scale(.98); pointer-events: none; }
-.tour.side { left: 16px; bottom: 16px; transform: none; width: 430px; }
-.tour.side.gone { transform: translateY(16px) scale(.98); }
-.tour .step { font: 500 11px PlexMono; letter-spacing: .12em; text-transform: uppercase; color: var(--bone-3); display: flex; gap: 6px; align-items: center; }
-.tour .dots { display: flex; gap: 5px; margin-left: auto; }
-.tour .dots i { width: 18px; height: 3px; border-radius: 2px; background: var(--ink-3); transition: background-color 300ms var(--ease-out); }
-.tour .dots i.on { background: var(--bone); }
-.tour h1 { font: 400 clamp(25px, 3.2vw, 33px)/1.12 Fraunces; margin: 10px 0 8px; letter-spacing: -.015em; }
-.tour h1 em { color: var(--high); font-style: italic; }
-.tour p { margin: 0; color: var(--bone-2); font-size: 15px; }
-.tour .actions { display: flex; gap: 8px; margin-top: 18px; align-items: center; }
-.btn { border: 0; border-radius: 11px; padding: 11px 18px; font-weight: 600; cursor: pointer; background: var(--bone); color: var(--ink); transition: transform 160ms var(--ease-out), opacity 150ms var(--ease-out); }
+/* intro */
+.intro { position: fixed; left: 50%; top: 50%; width: min(620px, calc(100% - 32px)); z-index: 10; transform: translate(-50%, -50%); border-radius: 18px; padding: 24px 26px 20px; }
+.intro.gone { display: none; }
+.intro .step { font: 500 11px PlexMono; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-3); display: flex; gap: 6px; align-items: center; }
+.intro .dots { display: flex; gap: 5px; margin-left: auto; }
+.intro .dots i { width: 18px; height: 3px; border-radius: 2px; background: var(--hair); }
+.intro .dots i.on { background: var(--ink); }
+.intro h1 { font: 400 clamp(24px, 3vw, 31px)/1.15 Fraunces; margin: 10px 0 8px; letter-spacing: -.015em; }
+.intro h1 em { color: var(--high); font-style: italic; }
+.intro p { margin: 0; color: var(--ink-2); font-size: 15px; }
+.intro svg { display: block; width: 100%; height: 96px; margin: 14px 0 4px; }
+.intro .actions { display: flex; gap: 8px; margin-top: 18px; align-items: center; }
+.btn { border: 0; border-radius: 11px; padding: 10px 18px; font-weight: 600; cursor: pointer; background: var(--ink); color: var(--card); }
 .btn:active { transform: scale(.97); }
 .btn:disabled { opacity: .5; cursor: progress; }
-.btn.ghost { background: transparent; color: var(--bone-2); border: 1px solid var(--hair); }
-.tour .txt { animation: fadeUp 420ms var(--ease-out) both; }
-@keyframes fadeUp { from { opacity: 0; transform: translateY(8px); filter: blur(3px); } }
+.btn.ghost { background: transparent; color: var(--ink-2); border: 1px solid var(--hair-2); }
+.scrim { position: fixed; inset: 0; background: rgba(244, 240, 230, .55); z-index: 9; }
+.scrim.gone { display: none; }
 
 /* console */
-.console { position: fixed; inset: 84px 16px 16px 392px; z-index: 6; background: var(--ink-2); border: 1px solid var(--hair); border-radius: 16px; padding: 22px; display: flex; flex-direction: column; gap: 12px;
-  transition: opacity 250ms var(--ease-out), transform 300ms var(--ease-out); }
-.console.hidden { opacity: 0; transform: translateY(10px) scale(.99); pointer-events: none; }
-.console textarea { width: 100%; height: 150px; background: var(--ink); color: var(--bone); border: 1px solid var(--hair); border-radius: 10px; padding: 12px; font: 13px/1.5 PlexMono; resize: vertical; }
+.console { position: fixed; inset: 80px 16px 16px 392px; z-index: 6; border-radius: 16px; padding: 22px; display: flex; flex-direction: column; gap: 12px; }
+.console.hidden { display: none; }
+.console textarea { width: 100%; height: 150px; background: var(--paper); color: var(--ink); border: 1px solid var(--hair); border-radius: 10px; padding: 12px; font: 13px/1.5 PlexMono; resize: vertical; }
 .console pre { flex: 1; overflow: auto; }
 .console h2 { font: 400 26px Fraunces; margin: 0; }
-.loader { position: fixed; inset: 0; display: grid; place-items: center; z-index: 20; background: var(--ink); transition: opacity 500ms var(--ease-out); }
-.loader.done { opacity: 0; pointer-events: none; }
-.loader svg rect { transform-box: fill-box; transform-origin: 100% 100%; animation: tip 800ms var(--ease-in-out) infinite alternate; }
-.loader svg rect:nth-child(2) { animation-delay: 140ms; } .loader svg rect:nth-child(3) { animation-delay: 280ms; }
-.loader p { font: 12px PlexMono; color: var(--bone-3); text-align: center; margin-top: 16px; }
+.console .row2 { display: flex; gap: 10px; align-items: center; }
 
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation-duration: 1ms !important; animation-iteration-count: 1 !important; transition-duration: 1ms !important; }
-}
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
 @media (max-width: 900px) {
-  .panel { width: auto; right: 16px; top: auto; height: 42vh; } .drawer { width: auto; left: 16px; top: 84px; } .crumbs .sep, #home, .status, .legend, .brand b { display: none; }
-  .console { inset: 84px 16px 16px 16px; } .tour.side { right: 16px; left: 16px; width: auto; } .maplibregl-ctrl-bottom-left { left: 0; }
+  .panel { width: auto; right: 16px; top: auto; height: 42vh; } .drawer { width: auto; left: 16px; top: 80px; } .crumbs .sep, #home, .status, .legend, .brand b { display: none; }
+  .console { inset: 80px 16px 16px 16px; } .maplibregl-ctrl-bottom-left { left: 0; }
 }
 </style>
 </head>
 <body>
-<div class="loader" id="loader" aria-label="Loading">
-  <div><svg width="64" height="44" viewBox="0 0 64 44" aria-hidden="true"><rect x="8" y="4" width="10" height="36" rx="2" fill="#e9e2d0" style="--r:18deg"/><rect x="26" y="4" width="10" height="36" rx="2" fill="#e9e2d0" style="--r:18deg"/><rect x="44" y="4" width="10" height="36" rx="2" fill="#ff5a36" style="--r:18deg"/></svg>
-  <p>Loading the river graph</p></div>
-</div>
-<div id="map" aria-label="Map of US dams and rivers"></div>
+<div id="map" aria-label="Map of US dams"></div>
 
 <div class="bar">
-  <div class="brand"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="6" width="7" height="20" rx="1.5" fill="#e9e2d0"/><rect x="13" y="6" width="7" height="20" rx="1.5" fill="#e9e2d0" transform="rotate(14 20 26)"/><rect x="21" y="6" width="7" height="20" rx="1.5" fill="#ff5a36" transform="rotate(32 28 26)"/></svg><b>Domino</b></div>
-  <div class="crumbs"><button id="home">United States</button><span class="sep">/</span><select class="state" id="state" aria-label="Choose a state"><option value="">Choose a state</option></select></div>
-  <div class="seg" id="seg"><span class="pill"></span><button data-mode="flagged" class="on">Flagged</button><button data-mode="links">All links</button><button data-mode="cypher">Cypher</button></div>
+  <div class="brand box"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="6" width="7" height="20" rx="1.5" fill="#16202a"/><rect x="13" y="6" width="7" height="20" rx="1.5" fill="#16202a" transform="rotate(14 20 26)"/><rect x="21" y="6" width="7" height="20" rx="1.5" fill="#d9401f" transform="rotate(32 28 26)"/></svg><b>Domino</b></div>
+  <div class="crumbs box"><button id="home">United States</button><span class="sep">/</span><select class="state" id="state" aria-label="Choose a state"><option value="">Choose a state</option></select></div>
+  <div class="seg box" id="seg"><button data-mode="flagged" class="on">Flagged</button><button data-mode="links">All links</button><button data-mode="cypher">Cypher</button></div>
   <div class="spacer"></div>
-  <div class="status mono" id="status"></div>
-  <button class="iconbtn" id="replay" aria-label="Replay the introduction" title="How it works">?</button>
+  <div class="status box" id="status"><i></i><span id="stxt">loading Relate…</span></div>
+  <button class="iconbtn box" id="replay" aria-label="How it works" title="How it works">?</button>
 </div>
 
-<aside class="panel hidden" id="panel">
+<aside class="panel box" id="panel">
   <div class="head">
     <div class="kicker" id="pk">United States</div>
-    <h2 id="ph"></h2>
+    <h2 id="ph">Loading…</h2>
     <p class="sub" id="ps"></p>
     <input class="search" id="search" type="search" placeholder="Search dams or states" autocomplete="off" spellcheck="false">
   </div>
   <div class="list" id="list"></div>
 </aside>
 
-<aside class="drawer" id="drawer" aria-live="polite"><button class="close" id="close" aria-label="Close">✕</button><div class="in" id="card"></div></aside>
+<aside class="drawer box" id="drawer" aria-live="polite"><button class="close" id="close" aria-label="Close">✕</button><div class="in" id="card"></div></aside>
 
-<div class="legend" id="legend">
+<div class="legend box" id="legend">
   <span class="chip High">High</span><span class="chip Significant">Significant</span><span class="chip Low">Low</span>
-  <span><span class="col"></span>buildings below</span><span><span class="riv"></span>river</span>
+  <span><span class="dot"></span>size = buildings below</span>
 </div>
 
-<section class="console hidden" id="console">
+<section class="console box hidden" id="console">
   <h2>Ask the graph</h2>
-  <p class="place">Cypher runs in this page on Relate compiled to WebAssembly, over the state you picked. The full national store is served to AI assistants over MCP.</p>
+  <p class="place">This Cypher runs live in your browser on Relate compiled to WebAssembly, over the state you picked. The full national store is served to AI assistants over MCP.</p>
   <textarea id="q" spellcheck="false">MATCH p = (u:Dam)-[:FLOWS_TO*1..6]->(d:Dam)
 WHERE NOT ()-[:FLOWS_TO]->(u) AND NOT (d)-[:FLOWS_TO]->()
 RETURN [n IN nodes(p) | n.name + ' (' + coalesce(n.hazard,'?') + ')'] AS chain
 ORDER BY length(p) DESC LIMIT 25</textarea>
-  <div><button class="btn" id="run">Run query</button></div>
+  <div class="row2"><button class="btn" id="run">Run query</button><span class="place" id="qtime"></span></div>
   <pre id="out"></pre>
 </section>
 
-<div class="tour gone" id="tour" role="dialog" aria-label="Introduction"><div class="step"><span id="tstep"></span><span class="dots" id="tdots"><i></i><i></i><i></i></span></div><div class="txt" id="ttxt"></div>
-  <div class="actions"><button class="btn" id="tnext">Next</button><button class="btn ghost" id="tskip">Skip</button></div></div>
+<div class="scrim gone" id="scrim"></div>
+<div class="intro box gone" id="intro" role="dialog" aria-label="How it works"><div class="step"><span id="istep"></span><span class="dots" id="idots"><i></i><i></i><i></i></span></div><div id="itxt"></div>
+  <div class="actions"><button class="btn" id="inext">Next</button><button class="btn ghost" id="iskip">Skip</button></div></div>
 
 <script src="./vendor/maplibre/maplibre-gl.js"></script>
 <script type="module">
-import init, { RelateDb } from "./vendor/relate.js";
-
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const fmt = (x, d = 0) => (x === null || x === undefined || Number.isNaN(+x)) ? '<span class="missing">missing</span>' : Number(x).toLocaleString("en-US", { maximumFractionDigits: d });
 const chip = (h) => `<span class="chip ${esc(h)}">${esc(h || "Undetermined")}</span>`;
 const RM = matchMedia("(prefers-reduced-motion: reduce)").matches;
-const HZ = { High: "#ff5a36", Significant: "#f2a93b", Low: "#7d9aae" };
+const HZ = { High: "#d9401f", Significant: "#d98a14", Low: "#5d7f95" };
 const rank = (h) => ({ High: 3, Significant: 2, Low: 1 }[h] || 0);
 const wide = () => innerWidth > 900;
-
+const fc = (features) => ({ type: "FeatureCollection", features });
+const pt = (lon, lat, p) => ({ type: "Feature", properties: p, geometry: { type: "Point", coordinates: [lon, lat] } });
 function decode(s, p = 1e5) {  // Google polyline (pipeline/export_geo.py)
   let i = 0, lat = 0, lon = 0; const out = [];
   while (i < s.length) {
@@ -254,21 +228,22 @@ function decode(s, p = 1e5) {  // Google polyline (pipeline/export_geo.py)
   }
   return out;
 }
-function rect(lon, lat, w, h, rot = 0) {  // a w x h metre footprint, rotated, as a GeoJSON ring
-  const kx = 1 / (111320 * Math.cos(lat * Math.PI / 180)), ky = 1 / 110540, c = Math.cos(rot), s = Math.sin(rot);
-  return [[-w / 2, -h / 2], [w / 2, -h / 2], [w / 2, h / 2], [-w / 2, h / 2], [-w / 2, -h / 2]].map(([x, y]) => [lon + (x * c - y * s) * kx, lat + (x * s + y * c) * ky]);
-}
-const fc = (features) => ({ type: "FeatureCollection", features });
 
-// ---------- data + Relate ----------
-const [N, DUS, RIV] = await Promise.all(["national.json", "dams_us.json", "rivers_us.json"].map((f) => fetch("./data/" + f).then((r) => r.json())));
-await init();
-let db = null, g = null, byId = {}, paths = {}, state = "", mode = "flagged", rows = [];
-const q = (cypher, params) => { const r = JSON.parse(db.execute(cypher, params ? JSON.stringify(params) : null)); if (r.error) throw new Error(r.error); return r.rows; };
+// ---------- 1. the precomputed national result (185 KB) paints first ----------
+const N = await fetch("./data/national.json").then((r) => r.json());
+const under = Object.fromEntries(N.under_rated.map((r) => [r.dam, r]));
 for (const o of [...N.overview].sort((a, b) => a.state.localeCompare(b.state)))
   $("state").insertAdjacentHTML("beforeend", `<option value="${o.slug}">${esc(o.state)}</option>`);
 
-// The same Cypher as queries/tools/*.cypher, run here in Relate-WASM over one state.
+// ---------- 2. Relate (7 MB WebAssembly) loads in the background ----------
+let RelateDb = null;
+const relateReady = (async () => { const m = await import("./vendor/relate.js"); await m.default(); RelateDb = m.RelateDb; })();
+relateReady.then(() => { $("status").classList.add("ready"); status(); }, (e) => { $("stxt").textContent = "Relate failed to load: " + e.message; });
+
+let db = null, g = null, byId = {}, paths = {}, state = "", mode = "flagged", rows = [], limit = 150;
+const q = (cypher, params) => { const r = JSON.parse(db.execute(cypher, params ? JSON.stringify(params) : null)); if (r.error) throw new Error(r.error); return r.rows; };
+
+// The same Cypher as queries/tools/*.cypher, run live in Relate-WASM over one state.
 const Q = {
   audit: `MATCH p = (u:Dam {state: $state})-[:FLOWS_TO*1..10]->(d:Dam)
 WHERE u.hazard_rank IS NOT NULL AND d.hazard_rank > u.hazard_rank
@@ -297,154 +272,144 @@ RETURN properties(s) AS s, d.id AS id, d.name AS name, d.hazard AS hazard, d.sta
 ORDER BY km`
 };
 
-// ---------- map ----------
-const DEM = ["https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png"];
+render();  // the list appears before the map finishes
+
+// ---------- map: flat, light, no terrain ----------
+const HOME = { center: [-96.5, 38.6], zoom: wide() ? 3.6 : 2.6 };
 const map = new maplibregl.Map({
-  container: "map", center: [-96.5, 38.6], zoom: wide() ? 3.55 : 2.6, pitch: 0, maxPitch: 78,
+  container: "map", ...HOME, pitch: 0, maxPitch: 0, dragRotate: false, pitchWithRotate: false, fadeDuration: 0,
   attributionControl: { compact: true },
   style: { version: 8, sources: {
-      dem: { type: "raster-dem", tiles: DEM, tileSize: 256, encoding: "terrarium", maxzoom: 14, attribution: "Terrain: Mapzen / AWS Terrain Tiles · Rivers: NHDPlus V2.1 · Dams: USACE NID · Buildings: Overture Maps" },
-      dem3d: { type: "raster-dem", tiles: DEM, tileSize: 256, encoding: "terrarium", maxzoom: 14 },
-      osm: { type: "raster", tiles: ["https://tile.openstreetmap.org/{z}/{x}/{y}.png"], tileSize: 256, maxzoom: 19, attribution: "© OpenStreetMap contributors" } },
+      osm: { type: "raster", tiles: ["https://tile.openstreetmap.org/{z}/{x}/{y}.png"], tileSize: 256, maxzoom: 19,
+        attribution: "© OpenStreetMap contributors · Rivers: NHDPlus V2.1 · Dams: USACE NID · Buildings: Overture Maps" } },
     layers: [
-      { id: "bg", type: "background", paint: { "background-color": "#081118" } },
-      { id: "hill", type: "hillshade", source: "dem", paint: { "hillshade-shadow-color": "#03070a", "hillshade-highlight-color": "#3a5a6b", "hillshade-accent-color": "#0d2230", "hillshade-exaggeration": 0.62 } },
-      { id: "osm", type: "raster", source: "osm", minzoom: 9.5, paint: { "raster-opacity": ["interpolate", ["linear"], ["zoom"], 9.5, 0, 12, 0.38], "raster-saturation": -1, "raster-brightness-max": 0.5, "raster-contrast": 0.15 } }
+      { id: "bg", type: "background", paint: { "background-color": "#ebe6d9" } },
+      { id: "osm", type: "raster", source: "osm", paint: { "raster-opacity": 0.75, "raster-saturation": -0.75, "raster-contrast": -0.1, "raster-fade-duration": 0 } }
     ] }
 });
 window.dominoMap = map;
-map.addControl(new maplibregl.NavigationControl({ visualizePitch: true }), "bottom-left");
-
-const COLS = fc(N.under_rated.map((r) => ({ type: "Feature", properties: { id: r.dam, h: 8000 + Math.sqrt(r.buildings_below_reached_dam || 0) * 2600, c: HZ[r.chain_reaches] },
-  geometry: { type: "Polygon", coordinates: [rect(r.lon, r.lat, 15000, 15000)] } })));
-const TILES = fc(N.under_rated.map((r) => ({ type: "Feature", properties: { id: r.dam, h: 20 + Math.sqrt(r.buildings_below_reached_dam || 0) * 2.2, c: HZ[r.nid_hazard] },
-  geometry: { type: "Polygon", coordinates: [rect(r.lon, r.lat, 90, 36, 0.5)] } })));
+map.touchZoomRotate.disableRotation();
+map.addControl(new maplibregl.NavigationControl({ showCompass: false }), "bottom-left");
 
 await new Promise((res) => map.loaded() ? res() : map.on("load", res));
-map.setTerrain({ source: "dem3d", exaggeration: 1.5 });
-map.addSource("rivers", { type: "geojson", data: RIV });
-map.addLayer({ id: "rivers-glow", type: "line", source: "rivers", paint: { "line-color": "#4fb3d9", "line-blur": 4, "line-opacity": 0.22,
-  "line-width": ["interpolate", ["linear"], ["zoom"], 3, ["*", 0.7, ["-", ["get", "o"], 6]], 8, ["*", 2.6, ["-", ["get", "o"], 6]]] } });
-map.addLayer({ id: "rivers", type: "line", source: "rivers", paint: { "line-color": "#4fb3d9", "line-opacity": 0.75,
-  "line-width": ["interpolate", ["linear"], ["zoom"], 3, ["*", 0.25, ["-", ["get", "o"], 6]], 8, ["*", 0.9, ["-", ["get", "o"], 6]]] } });
-map.addSource("dams", { type: "geojson", data: fc(DUS.map(([x, y, h]) => ({ type: "Feature", properties: { h }, geometry: { type: "Point", coordinates: [x, y] } }))) });
-map.addLayer({ id: "dams", type: "circle", source: "dams", maxzoom: 7.5, paint: {
-  "circle-radius": ["interpolate", ["linear"], ["zoom"], 3, 0.9, 7, 2],
-  "circle-color": ["match", ["get", "h"], 3, HZ.High, 2, HZ.Significant, 1, HZ.Low, "#5d6670"], "circle-opacity": 0 } });
 map.addSource("paths", { type: "geojson", data: fc([]) });
-map.addLayer({ id: "paths", type: "line", source: "paths", minzoom: 6.5, paint: { "line-color": "#8fd6f0", "line-width": 1.4, "line-opacity": ["interpolate", ["linear"], ["zoom"], 6.5, 0, 8, 0.55] } });
+map.addLayer({ id: "paths", type: "line", source: "paths", minzoom: 6.5, paint: { "line-color": "#2b7fb0", "line-width": 1.3, "line-opacity": 0.55 } });
 map.addSource("sdams", { type: "geojson", data: fc([]) });
-map.addLayer({ id: "sdams", type: "circle", source: "sdams", minzoom: 6, paint: {
-  "circle-radius": ["interpolate", ["linear"], ["zoom"], 6, 2.2, 12, 6], "circle-color": ["get", "c"], "circle-stroke-color": "#081118", "circle-stroke-width": 1, "circle-opacity": 0.9 } });
+map.addLayer({ id: "sdams", type: "circle", source: "sdams", minzoom: 5.5, paint: {
+  "circle-radius": ["interpolate", ["linear"], ["zoom"], 6, 2.2, 12, 6], "circle-color": ["get", "c"], "circle-stroke-color": "#fffdf8", "circle-stroke-width": 0.8, "circle-opacity": 0.85 } });
+map.addSource("flags", { type: "geojson", data: fc(N.under_rated.filter((r) => r.lat != null).map((r) => pt(r.lon, r.lat, { id: r.dam, r: Math.sqrt(r.buildings_below_reached_dam || 0), c: HZ[r.chain_reaches] || "#9aa0a4" }))) });
+map.addLayer({ id: "flags", type: "circle", source: "flags", paint: {
+  "circle-radius": ["interpolate", ["linear"], ["zoom"], 3, ["+", 2.5, ["*", 0.14, ["get", "r"]]], 9, ["+", 6, ["*", 0.4, ["get", "r"]]]],
+  "circle-color": ["get", "c"], "circle-opacity": 0.28, "circle-stroke-color": ["get", "c"], "circle-stroke-width": 1.4 } });
 map.addSource("chain", { type: "geojson", data: fc([]) });
-map.addLayer({ id: "chain-glow", type: "line", source: "chain", layout: { "line-cap": "round", "line-join": "round" }, paint: { "line-color": "#ff5a36", "line-width": 12, "line-blur": 8, "line-opacity": 0.45 } });
-map.addLayer({ id: "chain-core", type: "line", source: "chain", layout: { "line-cap": "round", "line-join": "round" }, paint: { "line-color": "#ff8a6a", "line-width": 3.5 } });
-map.addLayer({ id: "chain-flow", type: "line", source: "chain", paint: { "line-color": "#fff1e8", "line-width": 2.2, "line-dasharray": [0, 4, 3] } });
-map.addSource("cols", { type: "geojson", data: COLS });
-map.addLayer({ id: "cols", type: "fill-extrusion", source: "cols", maxzoom: 9, paint: { "fill-extrusion-color": ["get", "c"], "fill-extrusion-height": 0, "fill-extrusion-opacity": 0.88, "fill-extrusion-vertical-gradient": true } });
-map.addSource("tiles", { type: "geojson", data: TILES });
-map.addLayer({ id: "tiles", type: "fill-extrusion", source: "tiles", minzoom: 8.5, paint: { "fill-extrusion-color": ["get", "c"], "fill-extrusion-height": ["get", "h"], "fill-extrusion-opacity": 0.95 } });
+map.addLayer({ id: "chain-halo", type: "line", source: "chain", layout: { "line-cap": "round", "line-join": "round" }, paint: { "line-color": "#ffffff", "line-width": 8 } });
+map.addLayer({ id: "chain", type: "line", source: "chain", layout: { "line-cap": "round", "line-join": "round" }, paint: { "line-color": "#d9401f", "line-width": 3.5 } });
 map.addSource("sel", { type: "geojson", data: fc([]) });
-map.addLayer({ id: "sel", type: "circle", source: "sel", paint: { "circle-radius": 8, "circle-color": ["get", "c"], "circle-stroke-color": "#e9e2d0", "circle-stroke-width": 2.5 } });
+map.addLayer({ id: "sel", type: "circle", source: "sel", paint: { "circle-radius": 7, "circle-color": ["get", "c"], "circle-stroke-color": "#16202a", "circle-stroke-width": 2 } });
 
-// water flowing along the selected chain: step through dash patterns (MapLibre's "animate a line" technique)
-const DASH = [[0, 4, 3], [0.5, 4, 2.5], [1, 4, 2], [1.5, 4, 1.5], [2, 4, 1], [2.5, 4, 0.5], [3, 4, 0], [0, 0.5, 3, 3.5], [0, 1, 3, 3], [0, 1.5, 3, 2.5], [0, 2, 3, 2], [0, 2.5, 3, 1.5], [0, 3, 3, 1], [0, 3.5, 3, 0.5]];
-let dashStep = -1, flowOn = false;
-function flow(t) { if (!flowOn || document.hidden) return; const s = Math.floor(t / 70) % DASH.length; if (s !== dashStep) { map.setPaintProperty("chain-flow", "line-dasharray", DASH[s]); dashStep = s; } requestAnimationFrame(flow); }
-function startFlow() { if (RM || flowOn) return; flowOn = true; requestAnimationFrame(flow); }
-document.addEventListener("visibilitychange", () => { if (!document.hidden && flowOn) requestAnimationFrame(flow); });
+const go = (o) => map[RM ? "jumpTo" : "easeTo"]({ ...o, duration: 700 });
+const pad = () => wide() ? { left: 400, right: 440, top: 100, bottom: 50 } : { left: 30, right: 30, top: 90, bottom: 40 };
+const fit = (coords, extra = {}) => { if (!coords.length) return; const b = coords.reduce((b, c) => b.extend(c), new maplibregl.LngLatBounds(coords[0], coords[0]));
+  map.fitBounds(b, { padding: pad(), maxZoom: 13, duration: RM ? 0 : 700, ...extra }); };
 
-function tween(ms, fn) { return new Promise((res) => { if (RM) { fn(1); return res(); } const t0 = performance.now(); const step = (t) => { const k = Math.min(1, (t - t0) / ms); fn(1 - Math.pow(1 - k, 3)); k < 1 ? requestAnimationFrame(step) : res(); }; requestAnimationFrame(step); }); }
-let colsUp = false;
-const raiseCols = () => { if (colsUp) return; colsUp = true; return tween(1100, (k) => map.setPaintProperty("cols", "fill-extrusion-height", ["*", ["get", "h"], k])); };
-let damsUp = false;
-const showDams = () => { if (damsUp) return; damsUp = true; return tween(900, (k) => map.setPaintProperty("dams", "circle-opacity", 0.55 * k)); };
-const fly = (o) => new Promise((res) => { const t = setTimeout(res, (o.duration || 2600) + 600); map.once("moveend", () => { clearTimeout(t); res(); }); map.flyTo({ ...o, duration: RM ? 0 : (o.duration || 2600), essential: true, curve: 1.5 }); });
-const pad = () => wide() ? { left: 400, right: 440, top: 120, bottom: 60 } : { left: 30, right: 30, top: 90, bottom: 40 };
-
-// hover tooltip + click
-const tip = new maplibregl.Popup({ closeButton: false, closeOnClick: false, offset: 12, className: "tip" });
-const under = Object.fromEntries(N.under_rated.map((r) => [r.dam, r]));
-for (const L of ["cols", "tiles", "sdams"]) {
+const tip = new maplibregl.Popup({ closeButton: false, closeOnClick: false, offset: 10, className: "tip" });
+for (const L of ["flags", "sdams"]) {
   map.on("mousemove", L, (e) => { map.getCanvas().style.cursor = "pointer"; const id = e.features[0].properties.id; const d = byId[id] || under[id] || {};
     tip.setLngLat(e.lngLat).setHTML(`<b>${esc(d.name)}</b><br>${chip(d.hazard || d.nid_hazard)}${under[id] ? ` <span class="arrow">→</span> ${chip(under[id].chain_reaches)}` : ""}`).addTo(map); });
   map.on("mouseleave", L, () => { map.getCanvas().style.cursor = ""; tip.remove(); });
   map.on("click", L, (e) => { tip.remove(); openDam(e.features[0].properties.id); });
 }
 
-// ---------- state loading ----------
-async function loadState(slug, { fit = true } = {}) {
-  if (slug === state && (g || !slug)) { if (fit && slug) fitState(); return; }
-  state = slug; $("state").value = slug;
-  if (!slug) { g = null; byId = {}; map.getSource("paths").setData(fc([])); map.getSource("sdams").setData(fc([])); status(); render(); if (fit) fly({ center: [-96.5, 38.6], zoom: wide() ? 3.55 : 2.6, pitch: 35, bearing: 0, duration: 1800 }); return; }
-  $("status").textContent = "loading state…";
-  const [G, P] = await Promise.all([fetch(`./data/states/${slug}.json`).then((r) => r.json()), fetch(`./data/states/${slug}.paths.json`).then((r) => r.json())]);
+// ---------- state loading: JSON + Relate graph, paths afterwards ----------
+let loading = null;
+async function loadState(slug, { fitIt = true } = {}) {
+  if (slug === state && (g || !slug)) { if (fitIt && slug) fitState(); return; }
+  state = slug; $("state").value = slug; mode = mode === "links" ? "links" : "flagged";
+  if (!slug) { g = null; byId = {}; map.getSource("paths").setData(fc([])); map.getSource("sdams").setData(fc([])); status(); render(); if (fitIt) go({ ...HOME }); return; }
+  $("ph").textContent = "Loading " + N.overview.find((o) => o.slug === slug).state + "…"; $("list").innerHTML = ""; $("stxt").textContent = "loading state…";
+  const t0 = performance.now();
+  const [G] = await Promise.all([fetch(`./data/states/${slug}.json`).then((r) => r.json()), relateReady]);
+  if (state !== slug) return;
   g = G; db?.free?.(); db = new RelateDb();
   try { q("CREATE INDEX dam_id IF NOT EXISTS FOR (d:Dam) ON (d.id)"); } catch (e) { /* the graph works without it */ }
   q("UNWIND $rows AS r CREATE (d:Dam) SET d = r", { rows: g.dams });
   q("UNWIND $rows AS r MATCH (a:Dam {id: r.up_id}), (b:Dam {id: r.dn_id}) CREATE (a)-[f:FLOWS_TO]->(b) SET f = r", { rows: g.links });
   q("UNWIND $rows AS r CREATE (e:Event) SET e = r", { rows: g.events });
   q("UNWIND $rows AS r MATCH (d:Dam {id: r.dam_id}), (e:Event {id: r.event_id}) CREATE (d)-[:FAILED_IN {source: r.source}]->(e)", { rows: g.failed_in });
+  g.ms = Math.round(performance.now() - t0);
   byId = Object.fromEntries(g.dams.map((d) => [d.id, d]));
-  paths = {}; const feats = [];
-  for (const [u, d, s] of P) { const c = decode(s); paths[u + ">" + d] = c; feats.push({ type: "Feature", properties: {}, geometry: { type: "LineString", coordinates: c } }); }
-  map.getSource("paths").setData(fc(feats));
-  map.getSource("sdams").setData(fc(g.dams.filter((d) => d.lat != null).map((d) => ({ type: "Feature", properties: { id: d.id, c: HZ[d.hazard] || "#5d6670" }, geometry: { type: "Point", coordinates: [d.lon, d.lat] } }))));
+  map.getSource("sdams").setData(fc(g.dams.filter((d) => d.lat != null).map((d) => pt(d.lon, d.lat, { id: d.id, c: HZ[d.hazard] || "#9aa0a4" }))));
   status(); render();
-  if (fit) fitState();
+  if (fitIt) fitState();
+  paths = {};
+  loading = fetch(`./data/states/${slug}.paths.json`).then((r) => r.json()).then((P) => {  // river courses: drawn when they arrive, never block the list
+    if (state !== slug) return; const feats = [];
+    for (const [u, d, s] of P) { const c = decode(s); paths[u + ">" + d] = c; feats.push({ type: "Feature", properties: {}, geometry: { type: "LineString", coordinates: c } }); }
+    map.getSource("paths").setData(fc(feats));
+  }).catch(() => {});
 }
-function fitState() {
-  const own = g.dams.filter((d) => d.state === g.state && d.lat != null); if (!own.length) return;
-  const b = own.reduce((b, d) => b.extend([d.lon, d.lat]), new maplibregl.LngLatBounds([own[0].lon, own[0].lat], [own[0].lon, own[0].lat]));
-  map.fitBounds(b, { padding: { ...pad(), right: 60 }, pitch: 0, bearing: 0, duration: RM ? 0 : 1600 });
+function fitState() { const own = g.dams.filter((d) => d.state === g.state && d.lat != null); fit(own.map((d) => [d.lon, d.lat]), { padding: { ...pad(), right: 60 } }); }
+function status() {
+  if (!RelateDb) return;
+  $("stxt").textContent = g ? `${g.state} · ${g.dams.length.toLocaleString()} dams in Relate WASM · built in ${g.ms} ms` : `Relate WASM ready · ${N.totals.dams.toLocaleString()} dams nationally`;
 }
-function status() { $("status").textContent = g ? `${g.state} · ${g.dams.length.toLocaleString()} dams · ${g.links.length.toLocaleString()} links · Relate WASM` : `${N.totals.dams.toLocaleString()} dams · ${N.totals.links.toLocaleString()} links · national store`; }
 
 // ---------- list ----------
 function render() {
   const term = $("search").value.trim().toLowerCase();
+  const pk = $("pk"); pk.classList.toggle("live", !!state);
   if (!state) {
-    $("pk").textContent = "United States"; $("ph").innerHTML = `<em>${N.totals.under_rated_transitive}</em> dams rated below a dam they could topple`;
+    pk.textContent = "United States · from the national store";
+    $("ph").innerHTML = `<em>${N.totals.under_rated_transitive}</em> dams rated below a dam they could topple`;
     $("ps").textContent = "Most buildings beside the river first. Pick one to see what would follow, or choose a state.";
     rows = N.under_rated.map((r) => ({ dam: r.dam, name: r.name, nid_hazard: r.nid_hazard, to_hazard: r.chain_reaches, km: r.river_km, hops: r.hops, b_dn: r.buildings_below_reached_dam, st: r.state }))
       .sort((a, b) => (b.b_dn ?? -1) - (a.b_dn ?? -1));
   } else if (mode === "flagged") {
-    rows = q(Q.audit, { state: g.state }); const n = rows.length;
-    $("pk").textContent = g.state; $("ph").innerHTML = `<em>${n}</em> dam${n === 1 ? "" : "s"} rated below a dam ${n === 1 ? "its" : "their"} failure could reach`;
+    const t0 = performance.now(); rows = q(Q.audit, { state: g.state }); const n = rows.length, ms = Math.round(performance.now() - t0);
+    pk.textContent = `${g.state} · live Cypher in your browser · ${ms} ms`;
+    $("ph").innerHTML = `<em>${n}</em> dam${n === 1 ? "" : "s"} rated below a dam ${n === 1 ? "its" : "their"} failure could reach`;
     $("ps").textContent = "Every hop passes the sunny-day breach screen, both dams are placed confidently, and the chain is at most 150 km of river.";
   } else {
-    rows = q(Q.links, { state: g.state }); $("pk").textContent = g.state; $("ph").innerHTML = `<em>${rows.length.toLocaleString()}</em> river links from ${esc(g.state)} dams`;
+    const t0 = performance.now(); rows = q(Q.links, { state: g.state }); const ms = Math.round(performance.now() - t0);
+    pk.textContent = `${g.state} · live Cypher in your browser · ${ms} ms`;
+    $("ph").innerHTML = `<em>${rows.length.toLocaleString()}</em> river links from ${esc(g.state)} dams`;
     $("ps").textContent = "Each dam and the next dam below it. Rating gaps first, then the strongest screen result.";
   }
-  const shown = rows.filter((r) => !term || (r.name || "").toLowerCase().includes(term) || (r.st || "").toLowerCase().includes(term) || (r.to_name || "").toLowerCase().includes(term)).slice(0, 400);
-  $("list").innerHTML = shown.length ? shown.map((r, i) => `<div class="row" tabindex="0" data-id="${esc(r.dam)}" style="animation-delay:${Math.min(i, 12) * 28}ms">
+  const all = rows.filter((r) => !term || (r.name || "").toLowerCase().includes(term) || (r.st || "").toLowerCase().includes(term) || (r.to_name || "").toLowerCase().includes(term));
+  const shown = all.slice(0, limit);
+  $("list").innerHTML = shown.length ? shown.map((r) => `<div class="row" tabindex="0" data-id="${esc(r.dam)}">
       <div class="t">${esc(r.name)}</div><div class="b num">${r.b_dn == null ? "–" : fmt(r.b_dn)}<small>bldgs</small></div>
       <div class="m">${chip(r.nid_hazard)}<span class="arrow">${fmt(r.km, 1)} km${r.hops > 1 ? ` · ${r.hops} links` : ""} →</span>${chip(r.to_hazard)}${r.st ? `<span>· ${esc(r.st)}</span>` : ""}${r.p != null ? `<span>· ${Math.round(r.p * 100)}%</span>` : ""}</div></div>`).join("")
+      + (all.length > limit ? `<button class="btn ghost more" id="more">Show ${Math.min(150, all.length - limit)} more of ${all.length - limit}</button>` : "")
     : '<div class="empty">Nothing matches.</div>';
-  $("list").querySelectorAll(".row").forEach((el) => { el.onclick = () => openDam(el.dataset.id, el); el.onkeydown = (e) => { if (e.key === "Enter") openDam(el.dataset.id, el);
-    if (e.key === "ArrowDown") { e.preventDefault(); el.nextElementSibling?.focus(); } if (e.key === "ArrowUp") { e.preventDefault(); el.previousElementSibling?.focus(); } }; });
+  $("more")?.addEventListener("click", () => { limit += 150; render(); });
 }
+$("list").addEventListener("click", (e) => { const el = e.target.closest(".row"); if (el) openDam(el.dataset.id, el); });
+$("list").addEventListener("keydown", (e) => { const el = e.target.closest(".row"); if (!el) return;
+  if (e.key === "Enter") openDam(el.dataset.id, el);
+  if (e.key === "ArrowDown") { e.preventDefault(); el.nextElementSibling?.focus(); } if (e.key === "ArrowUp") { e.preventDefault(); el.previousElementSibling?.focus(); } });
 
-// ---------- the what-if card ----------
+// ---------- the what-if card (live Cypher) ----------
 async function openDam(id, rowEl) {
   document.querySelectorAll(".row.sel").forEach((x) => x.classList.remove("sel")); rowEl?.classList.add("sel");
-  if (!state || !byId[id]) { const st = under[id]?.state; if (!st) return; await loadState(N.overview.find((o) => o.state === st).slug, { fit: false }); }
-  const rs = q(Q.whatIf, { id }); const s = rs[0].s; const hit = rs.filter((r) => r.id);
-  // follow FLOWS_TO through the dams the chain reaches, and draw each link's river course
+  if (!state || !byId[id]) { const st = under[id]?.state; if (!st) return;
+    $("card").innerHTML = `<div class="kicker">What if it failed?</div><h3>${esc(under[id].name)}</h3><p class="place">Loading ${esc(st)} into Relate…</p>`; $("drawer").classList.add("open");
+    await loadState(N.overview.find((o) => o.state === st).slug, { fitIt: false }); }
+  await loading;  // river courses for the chain line
+  const t0 = performance.now(); const rs = q(Q.whatIf, { id }); const ms = Math.round(performance.now() - t0);
+  const s = rs[0].s; const hit = rs.filter((r) => r.id);
   const nxt = Object.fromEntries(g.links.map((l) => [l.up_id, l.dn_id])); const want = new Set(hit.map((r) => r.id)); const segs = []; let cur = id; const seen = new Set();
   while (nxt[cur] && want.has(nxt[cur]) && !seen.has(cur)) { seen.add(cur); const c = paths[cur + ">" + nxt[cur]]; if (c) segs.push({ type: "Feature", properties: {}, geometry: { type: "LineString", coordinates: c } }); cur = nxt[cur]; }
-  map.getSource("chain").setData(fc(segs)); startFlow();
+  map.getSource("chain").setData(fc(segs));
   const pts = [id, ...hit.map((r) => r.id)].map((i) => byId[i]).filter((d) => d?.lat != null);
-  map.getSource("sel").setData(fc(pts.map((d) => ({ type: "Feature", properties: { c: HZ[d.hazard] || "#5d6670" }, geometry: { type: "Point", coordinates: [d.lon, d.lat] } }))));
-  const all = segs.flatMap((f) => f.geometry.coordinates).concat(pts.map((d) => [d.lon, d.lat]));
-  if (all.length) { const b = all.reduce((b, c) => b.extend(c), new maplibregl.LngLatBounds(all[0], all[0]));
-    map.fitBounds(b, { padding: pad(), maxZoom: 14.5, pitch: 60, bearing: -20, duration: RM ? 0 : 2400 }); }
+  map.getSource("sel").setData(fc(pts.map((d) => pt(d.lon, d.lat, { c: HZ[d.hazard] || "#9aa0a4" }))));
+  fit(segs.flatMap((f) => f.geometry.coordinates).concat(pts.map((d) => [d.lon, d.lat])));
   const higher = hit.filter((r) => rank(r.hazard) > rank(s.hazard));
   const bsum = hit.reduce((a, r) => a + (r.b || 0), 0);
   const out = q("MATCH (u:Dam {id: $id})-[f:FLOWS_TO]->(d:Dam) RETURN properties(f) AS f, d.name AS dn", { id })[0];
   const fails = q("MATCH (x:Dam {id: $id})-[s:FAILED_IN]->(e:Event) RETURN e.name AS event, s.source AS src", { id });
   $("card").innerHTML = `
-    <div class="kicker">What if it failed?</div>
+    <div class="kicker live">What if it failed? · live Cypher · ${ms} ms</div>
     <h3>${esc(s.name)}</h3><div class="place">${chip(s.hazard)} &nbsp;${esc(s.county)} County, ${esc(s.state)}${(s.river || "").trim() ? " · " + esc(s.river.trim()) : ""} · <span class="mono">${esc(s.id)}</span></div>
     ${dominoSvg(s, hit)}
     <p class="verdict">${hit.length ? `If it failed on a sunny day, the screen says <b>${hit.length} dam${hit.length > 1 ? "s" : ""}</b> below could follow${higher.length ? `, and ${higher.length} of them ${higher.length > 1 ? "are" : "is"} rated <b>higher</b> than this one` : ""}.` : "The screen finds no dam below that this one's failure would overwhelm, or the inputs are missing."}</p>
@@ -453,12 +418,12 @@ async function openDam(id, rowEl) {
       <div class="stat"><div class="v">${fmt((s.buildings_10km || 0) + bsum)}</div><div class="l">buildings beside the river below</div></div></div>
     ${hit.length ? `<details open><summary>The chain</summary><div class="body"><ol class="chainlist">
       <li><span class="i">0</span><span>${esc(s.name)}<br>${chip(s.hazard)}</span><span class="r">${fmt(s.buildings_10km)} bldgs</span></li>
-      ${hit.map((r, i) => `<li style="animation-delay:${(i + 1) * 45}ms"><span class="i">${r.hops}</span><span>${esc(r.name)}${r.state !== s.state ? ` (${esc(r.state)})` : ""}<br>${chip(r.hazard)}</span><span class="r">${fmt(r.km, 1)} km<br>${fmt(r.b)} bldgs</span></li>`).join("")}</ol></div></details>` : ""}
+      ${hit.map((r) => `<li><span class="i">${r.hops}</span><span>${esc(r.name)}${r.state !== s.state ? ` (${esc(r.state)})` : ""}<br>${chip(r.hazard)}</span><span class="r">${fmt(r.km, 1)} km<br>${fmt(r.b)} bldgs</span></li>`).join("")}</ol></div></details>` : ""}
     ${out ? `<details><summary>Why the screen says so</summary><div class="body"><table>
       <tr><td>Next dam below</td><td>${esc(out.dn)}</td></tr>
       <tr><td>River distance · travel at mean flow</td><td>${fmt(out.f.river_km, 1)} km · ${fmt(out.f.travel_h, 1)} h</td></tr>
       <tr><td>Released at normal pool${s.natural_lake_cap ? " (natural lake, capped)" : ""}</td><td>${fmt(s.release_af)} ac-ft</td></tr>
-      <tr><td>Breach peak (Froehlich 1995) → arriving</td><td>${out.f.qp_up_cms ? fmt(out.f.qp_up_cms) + " → " + fmt(out.f.q_arrive_cms) + " m³/s" : `<span class="missing">${esc(out.f.peak_check)}</span>`}</td></tr>
+      <tr><td>Breach peak (Froehlich 1995) → arriving</td><td>${out.f.qp_up_cms ? fmt(out.f.qp_up_cms) + " → " + fmt(out.f.q_arrive_cms) + " m³/s" : `<span class="missing">${esc(out.f.peak_check || "missing")}</span>`}</td></tr>
       <tr><td>Spillway capacity below</td><td>${out.f.q_spill_dn_cms ? fmt(out.f.q_spill_dn_cms) + " m³/s" : '<span class="missing">not recorded</span>'}</td></tr>
       <tr><td>Overwhelms the dam below</td><td>${Math.round((out.f.p_overwhelm || 0) * 100)}% of draws · ${esc(out.f.checks)}</td></tr>
       <tr><td>Height (${esc(s.height_source || "?")}) · embankment</td><td>${fmt(s.height_ft)} ft · ${esc(s.embankment)}</td></tr>
@@ -467,66 +432,59 @@ async function openDam(id, rowEl) {
     <details><summary>The Cypher behind this card</summary><div class="body"><pre>${esc(Q.whatIf)}</pre></div></details>
     <p class="note">A flag is a reason for an engineer to look, not a finding that a rating is wrong. Buildings are Overture footprints within 300 m of the 10 km of river below each dam: a proxy, not a flood map. Build: NID ${esc(N.run.nid_snapshot)}, code ${esc(N.run.code_commit)}.</p>`;
   $("drawer").classList.add("open"); $("drawer").scrollTop = 0;
-  requestAnimationFrame(() => requestAnimationFrame(() => $("card").querySelector(".dominoes")?.classList.add("go")));
+  requestAnimationFrame(() => $("card").querySelector(".dominoes")?.classList.add("go"));
 }
 
-function dominoSvg(s, hit) {  // the chain as falling dominoes; the last dam reached stays standing
-  const all = [{ name: s.name, hazard: s.hazard, b: s.buildings_10km }, ...hit].slice(0, 9); const n = all.length, W = 360;
+function dominoSvg(s, hit) {  // the chain as dominoes; the last dam reached stays standing
+  const all = [{ hazard: s.hazard, b: s.buildings_10km }, ...hit].slice(0, 9); const n = all.length, W = 360;
   const step = n > 1 ? Math.min(52, (W - 60) / (n - 1)) : 0, x0 = (W - (n - 1) * step - 17) / 2;
-  const tiles = all.map((d, i) => { const x = x0 + i * step, h = 62 + Math.min(42, Math.sqrt(d.b || 0) * 0.9);
-    return `<rect class="tile ${i < n - 1 ? "falls" : ""}" style="animation-delay:${200 + i * 170}ms;--r:${i < n - 1 ? 22 : 0}deg" x="${x}" y="${122 - h}" width="17" height="${h}" rx="2.5" fill="${HZ[d.hazard] || "#5d6670"}" stroke="#0d1a23" stroke-width="2"/>`; }).join("");
-  return `<svg class="dominoes" viewBox="0 0 ${W} 126" role="img" aria-label="Chain of ${n} dams"><line x1="0" y1="123" x2="${W}" y2="123" stroke="rgba(233,226,208,.18)"/>${tiles}</svg>
+  const tiles = all.map((d, i) => { const x = x0 + i * step, h = 54 + Math.min(40, Math.sqrt(d.b || 0) * 0.9);
+    return `<rect class="tile ${i < n - 1 ? "falls" : ""}" style="animation-delay:${i * 90}ms;--r:${i < n - 1 ? 22 : 0}deg" x="${x}" y="${108 - h}" width="17" height="${h}" rx="2.5" fill="${HZ[d.hazard] || "#9aa0a4"}" stroke="#fffdf8" stroke-width="2"/>`; }).join("");
+  return `<svg class="dominoes" viewBox="0 0 ${W} 112" role="img" aria-label="Chain of ${n} dams"><line x1="0" y1="109" x2="${W}" y2="109" stroke="#cfc7b3"/>${tiles}</svg>
     <div class="place" style="text-align:center;font-size:11px">${n > 1 ? "this dam, then each dam its failure could reach · height = buildings below" : "no dam below that the screen says it would overwhelm"}</div>`;
 }
 
 // ---------- controls ----------
-$("state").onchange = () => { closeDrawer(); loadState($("state").value); };
-$("home").onclick = () => { closeDrawer(); loadState(""); };
-$("search").oninput = render;
+$("state").onchange = () => { closeDrawer(); limit = 150; loadState($("state").value); };
+$("home").onclick = () => { closeDrawer(); limit = 150; loadState(""); };
+$("search").oninput = () => { limit = 150; render(); };
 $("close").onclick = closeDrawer;
-function closeDrawer() { $("drawer").classList.remove("open"); map.getSource("chain").setData(fc([])); map.getSource("sel").setData(fc([])); flowOn = false; document.querySelectorAll(".row.sel").forEach((x) => x.classList.remove("sel")); }
-function seg(m) {
-  const btns = [...$("seg").querySelectorAll("button")]; const b = btns.find((x) => x.dataset.mode === m);
-  btns.forEach((x) => x.classList.toggle("on", x === b)); const pill = $("seg").querySelector(".pill"); pill.style.width = b.offsetWidth + "px"; pill.style.transform = `translateX(${b.offsetLeft - 4}px)`;
-}
+function closeDrawer() { $("drawer").classList.remove("open"); map.getSource("chain").setData(fc([])); map.getSource("sel").setData(fc([])); document.querySelectorAll(".row.sel").forEach((x) => x.classList.remove("sel")); }
+function seg(m) { $("seg").querySelectorAll("button").forEach((x) => x.classList.toggle("on", x.dataset.mode === m)); }
 $("seg").querySelectorAll("button").forEach((b) => b.onclick = async () => {
   const m = b.dataset.mode; seg(m);
-  if (m === "cypher") { if (!state) await loadState("michigan"); $("console").classList.remove("hidden"); return; }
-  $("console").classList.add("hidden"); mode = m; if (m === "links" && !state) await loadState("michigan"); render();
+  if (m === "cypher") { $("console").classList.remove("hidden"); if (!state) await loadState("michigan"); return; }
+  $("console").classList.add("hidden"); mode = m; limit = 150; if (m === "links" && !state) await loadState("michigan"); else render();
 });
-$("run").onclick = () => { try { $("out").textContent = JSON.stringify(q($("q").value), null, 1); } catch (e) { $("out").textContent = "Error: " + e.message; } };
-addEventListener("keydown", (e) => { if (e.key === "Escape") { if (!$("console").classList.contains("hidden")) { seg(mode); $("console").classList.add("hidden"); } else closeDrawer(); } });
-requestAnimationFrame(() => seg("flagged"));
+$("run").onclick = async () => { $("out").textContent = "Running…"; await relateReady; if (!state) await loadState("michigan");
+  try { const t0 = performance.now(); const r = q($("q").value); $("qtime").textContent = `${r.length} rows · ${Math.round(performance.now() - t0)} ms in Relate WASM`; $("out").textContent = JSON.stringify(r, null, 1); }
+  catch (e) { $("qtime").textContent = ""; $("out").textContent = "Error: " + e.message; } };
+addEventListener("keydown", (e) => { if (e.key === "Escape") { if (!$("intro").classList.contains("gone")) endIntro(); else if (!$("console").classList.contains("hidden")) { seg(mode); $("console").classList.add("hidden"); } else closeDrawer(); } });
 
-// ---------- guided first visit ----------
+// ---------- three-card introduction (static, no camera moves) ----------
+const D = (cols) => `<svg viewBox="0 0 560 96" aria-hidden="true"><line x1="10" y1="88" x2="550" y2="88" stroke="#cfc7b3"/>${cols.map(([x, c, r = 0]) => `<rect x="${x}" y="22" width="20" height="64" rx="3" fill="${c}" transform="rotate(${r} ${x + 20} 86)"/>`).join("")}</svg>`;
 const STEPS = [
-  { k: "How it works · 1 of 3", h: `${N.totals.dams.toLocaleString()} dams. <em>Each rated alone.</em>`,
-    p: "The National Inventory of Dams gives every US dam a hazard class (Low, Significant or High) as if no other dam existed.",
-    go: async () => { $("tour").classList.remove("side"); closeDrawer(); await loadState("", { fit: false }); await fly({ center: [-96.5, 38.6], zoom: wide() ? 3.55 : 2.6, pitch: 0, bearing: 0, duration: 1200 }); await showDams(); map.setPaintProperty("dams", "circle-opacity", 0.55); } },
-  { k: "How it works · 2 of 3", h: "But rivers <em>chain them.</em>",
-    p: "October 2015, Twelve Mile Creek, South Carolina: Barr Lake Dam failed, then Gibson's Pond, then Lexington Old Mill Pond. A state study had predicted this exact cascade in 2000.",
-    go: async () => { if (wide()) $("tour").classList.add("side"); await loadState("south-carolina", { fit: false }); await openDam("SCD01717"); } },
-  { k: "How it works · 3 of 3", h: `Domino finds <em>${N.totals.under_rated_transitive}</em> dams rated below a dam they could topple.`,
-    p: `All ${N.totals.dams.toLocaleString()} dams sit on 564,458 river segments in one Relate graph. One Cypher query applies FEMA's domino rule chain by chain. Taller columns mean more buildings beside the river below.`,
-    go: async () => { $("tour").classList.remove("side"); closeDrawer(); await loadState("", { fit: false }); tween(600, (k) => map.setPaintProperty("dams", "circle-opacity", 0.55 - 0.4 * k)); await fly({ center: [-90.5, 37.4], zoom: wide() ? 3.95 : 2.9, pitch: 55, bearing: -14, duration: 2400 }); await raiseCols(); } }
+  { h: `${N.totals.dams.toLocaleString()} US dams. <em>Each rated alone.</em>`, p: "The National Inventory of Dams gives every dam a hazard class (Low, Significant or High) for what its own failure would do, as if no other dam existed.",
+    a: D([[150, HZ.Low], [270, HZ.Significant], [390, HZ.High]]) },
+  { h: "But rivers <em>chain them.</em>", p: "October 2015, Twelve Mile Creek, South Carolina: Barr Lake Dam failed, then Gibson's Pond, then Lexington Old Mill Pond. A state study had predicted this exact cascade in 2000.",
+    a: D([[150, HZ.High, 24], [270, HZ.High, 24], [390, HZ.High]]) },
+  { h: `Domino finds <em>${N.totals.under_rated_transitive}</em> dams rated below a dam they could topple.`, p: `All ${N.totals.dams.toLocaleString()} dams sit on 564,458 river segments in one Relate graph. A Cypher query applies FEMA's domino rule chain by chain. Circles on the map are these dams; bigger means more buildings beside the river below.`,
+    a: D([[150, HZ.Low, 24], [270, HZ.Significant, 24], [390, HZ.High]]) }
 ];
-let ti = 0;
-async function showStep(i) {
-  ti = i; const s = STEPS[i]; $("tstep").textContent = s.k; [...$("tdots").children].forEach((d, j) => d.classList.toggle("on", j <= i));
-  $("ttxt").innerHTML = `<h1>${s.h}</h1><p>${s.p}</p>`; $("ttxt").style.animation = "none"; void $("ttxt").offsetWidth; $("ttxt").style.animation = "";
-  $("tnext").textContent = i === STEPS.length - 1 ? "Start exploring" : "Next"; $("tnext").disabled = true; await s.go(); $("tnext").disabled = false; $("tnext").focus();
-}
-function endTour() { $("tour").classList.add("gone"); $("tour").classList.remove("side"); $("panel").classList.remove("hidden"); localStorage.setItem("domino.seen", "1"); damsUp = true; map.setPaintProperty("dams", "circle-opacity", 0.32); raiseCols(); render(); }
-$("tnext").onclick = () => ti < STEPS.length - 1 ? showStep(ti + 1) : endTour();
-$("tskip").onclick = () => { endTour(); closeDrawer(); loadState(""); };
-$("replay").onclick = () => { $("panel").classList.add("hidden"); $("console").classList.add("hidden"); $("tour").classList.remove("gone"); showStep(0); };
+let ii = 0;
+function showStep(i) { ii = i; const s = STEPS[i]; $("istep").textContent = `How it works · ${i + 1} of 3`; [...$("idots").children].forEach((d, j) => d.classList.toggle("on", j <= i));
+  $("itxt").innerHTML = `${s.a}<h1>${s.h}</h1><p>${s.p}</p>`; $("inext").textContent = i === STEPS.length - 1 ? "Start exploring" : "Next"; $("inext").focus(); }
+function endIntro() { $("intro").classList.add("gone"); $("scrim").classList.add("gone"); localStorage.setItem("domino.seen", "1"); }
+$("inext").onclick = () => ii < STEPS.length - 1 ? showStep(ii + 1) : endIntro();
+$("iskip").onclick = endIntro;
+$("scrim").onclick = endIntro;
+$("replay").onclick = () => { $("intro").classList.remove("gone"); $("scrim").classList.remove("gone"); showStep(0); };
 
 status(); render();
-$("loader").classList.add("done");
 const param = new URLSearchParams(location.search);
-if (param.get("state")) { endTour(); await loadState(param.get("state")); }
-else if (localStorage.getItem("domino.seen") && !param.has("tour")) { endTour(); map.easeTo({ pitch: 35, duration: RM ? 0 : 1400 }); }
-else { $("tour").classList.remove("gone"); showStep(0); }
+if (param.get("state")) await loadState(param.get("state"));
+else if (!localStorage.getItem("domino.seen") || param.has("tour")) { $("intro").classList.remove("gone"); $("scrim").classList.remove("gone"); showStep(0); }
+if (param.get("dam")) openDam(param.get("dam"));
 </script>
 </body>
 </html>

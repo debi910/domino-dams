@@ -62,3 +62,11 @@
 - Guided first visit in three steps (skippable, replayable with "?"); calm layout of one list and one detail drawer; the what-if drawer shows the chain as falling dominoes, with details behind disclosures.
 - Motion follows Emil Kowalski's design-engineering rules (custom ease-out curves, under 300 ms for UI, scale 0.97 on press, staggered list entry, drawer easing) and Rauno Freiberg's interface guidelines (tabular numbers, focus rings, keyboard list navigation, hover only on hover devices); `prefers-reduced-motion` turns animation off.
 - Fonts (Fraunces, IBM Plex Sans/Mono) and MapLibre are vendored; no CDN.
+
+## 2026-12-08 late night (IST): fast, light app
+- First paint now needs only `national.json` (185 KB) and MapLibre. Relate-WASM (7 MB) loads in the background and a status pill says when it is ready. Before, the page waited for WASM, a 1.5 MB national dam file, a 1.2 MB river file and 3D terrain tiles.
+- Headless Chromium on localhost: list visible in 0.3-0.5 s, Relate ready in 0.5-0.7 s; Texas (largest state) built into Relate and audited in about 3 s.
+- Per-state files slimmed (`export_app.py`: only the fields the app uses, rounded floats, nulls dropped): Texas 3.8 MB raw / 508 KB gzipped. River courses for a state load after its list, never blocking it.
+- Light paper theme; flat map (no terrain, hillshade, 3D columns or flow animation); flagged dams are circles sized by buildings below. The intro is three static cards with no camera flights. The list shows 150 rows at a time.
+- Every live result shows where it ran and how long it took: the national list says "from the national store" (precomputed by `queries/consistency.cypher` at build time), state lists, the what-if card and the console say "live Cypher in your browser" with milliseconds.
+- `?state=<slug>&dam=<NID id>` opens a dam directly (for the video).

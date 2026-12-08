@@ -11,12 +11,25 @@ import json, pathlib, re
 import relate
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
+# only what the page shows or queries (keeps the largest state file small enough to load fast)
 DAM_FIELDS = ["id", "name", "state", "county", "river", "lat", "lon", "hazard", "hazard_rank", "condition",
-              "storage_af", "normal_storage_af", "max_storage_af", "release_af", "natural_lake_cap", "flood_room_af",
-              "flood_room_note", "height_ft", "height_source", "embankment", "primary_type", "max_discharge_cfs",
-              "snap_quality", "snap_m", "buildings_10km", "year_completed", "eap"]
-LINK_FIELDS = ["up_id", "dn_id", "river_km", "travel_h", "how", "p_overwhelm", "p_volume_v2", "checks", "placement",
-               "vol_check", "peak_check", "vol_ratio", "qp_up_cms", "q_arrive_cms", "q_spill_dn_cms"]
+              "release_af", "natural_lake_cap", "height_ft", "height_source", "embankment", "snap_quality", "snap_m",
+              "buildings_10km"]
+LINK_FIELDS = ["up_id", "dn_id", "river_km", "travel_h", "p_overwhelm", "checks", "placement",
+               "peak_check", "qp_up_cms", "q_arrive_cms", "q_spill_dn_cms"]
+
+
+def slim(d):
+    out = {}
+    for k, v in d.items():
+        if v is None:
+            continue
+        if isinstance(v, float):
+            v = round(v, 5) if k in ("lat", "lon") else round(v, 2)
+        if isinstance(v, str):
+            v = v.strip()
+        out[k] = v
+    return out
 
 
 def slug(s):
@@ -26,8 +39,8 @@ def slug(s):
 def main(store=ROOT / "store/domino.rl", out=ROOT / "app/data"):
     db = relate.connect(str(store), read_only=True)
     proj = lambda v, f: "{" + ", ".join(f".{x}" for x in f) + "}"
-    dams = [r["d"] for r in db.execute(f"MATCH (d:Dam) RETURN d {proj('d', DAM_FIELDS)} AS d")]
-    links = [r["f"] for r in db.execute(f"MATCH (:Dam)-[f:FLOWS_TO]->(:Dam) RETURN f {proj('f', LINK_FIELDS)} AS f")]
+    dams = [slim(r["d"]) for r in db.execute(f"MATCH (d:Dam) RETURN d {proj('d', DAM_FIELDS)} AS d")]
+    links = [slim(r["f"]) for r in db.execute(f"MATCH (:Dam)-[f:FLOWS_TO]->(:Dam) RETURN f {proj('f', LINK_FIELDS)} AS f")]
     events = [r["e"] for r in db.execute("MATCH (e:Event) RETURN properties(e) AS e")]
     failed = [dict(r) for r in db.execute(
         "MATCH (d:Dam)-[x:FAILED_IN]->(e:Event) RETURN d.id AS dam_id, e.id AS event_id, x.source AS source")]
@@ -36,6 +49,7 @@ def main(store=ROOT / "store/domino.rl", out=ROOT / "app/data"):
     under = [dict(r) for r in db.execute(cons, {"p": 0.5, "maxKm": 150})]
     run = [r["r"] for r in db.execute("MATCH (r:Run) RETURN properties(r) AS r")][0]
     db.close()
+    dams = [d for d in dams if d.get("id")]
     by = {d["id"]: d for d in dams}
     for u in under:
         u["lat"], u["lon"] = by[u["dam"]]["lat"], by[u["dam"]]["lon"]
@@ -47,7 +61,7 @@ def main(store=ROOT / "store/domino.rl", out=ROOT / "app/data"):
     (out / "states").mkdir(parents=True, exist_ok=True)
     states = sorted({d["state"] for d in dams if d.get("state")})
     for st in states:
-        ids = {d["id"] for d in dams if d["state"] == st}
+        ids = {d["id"] for d in dams if d.get("state") == st}
         ls = [l for l in links if l["up_id"] in ids or l["dn_id"] in ids]
         # follow chains across the border: add links of out-of-state dams reached within 10 hops
         frontier = {l["dn_id"] for l in ls} - ids
@@ -73,9 +87,8 @@ def main(store=ROOT / "store/domino.rl", out=ROOT / "app/data"):
               "via_multi_hop_chain": sum(1 for u in under if u["hops"] > 1), "states": len(states)}
     (out / "national.json").write_text(json.dumps({"totals": totals, "overview": overview, "under_rated": under, "run": run},
                                                   separators=(",", ":"), default=str))
-    hz = {"High": 3, "Significant": 2, "Low": 1}
-    (out / "dams_us.json").write_text(json.dumps([[round(d["lon"], 3), round(d["lat"], 3), hz.get(d["hazard"], 0)]
-                                                  for d in dams if d.get("lat") is not None], separators=(",", ":")))
+    for f in [out / "dams_us.json"]:  # no longer used by the page
+        f.unlink(missing_ok=True)
     old = out / "graph.json"
     if old.exists():
         old.unlink()
