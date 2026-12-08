@@ -24,7 +24,10 @@ WANT = {
     "surface_acres": ["Surface Area (Acres)"],
     "da_sqmi": ["Drainage Area (Sq Miles)"],
     "max_discharge_cfs": ["Max Discharge (Cubic Ft/Second)"],
-    "height_ft": ["Hydraulic Height (Ft)", "NID Height (Ft)", "Dam Height (Ft)"],
+    "hydraulic_height_ft": ["Hydraulic Height (Ft)"],
+    "nid_height_ft": ["NID Height (Ft)"],
+    "dam_height_ft": ["Dam Height (Ft)"],
+    "primary_type": ["Primary Dam Type"],
     "dam_types": ["Dam Types"],
     "primary_purpose": ["Primary Purpose"],
     "regulated_state": ["State Regulated Dam"],
@@ -34,8 +37,10 @@ WANT = {
     "associated": ["Is Associated Structure?"],
 }
 NUMERIC = ["lat", "lon", "storage_af", "max_storage_af", "normal_storage_af", "surface_acres", "da_sqmi",
-           "max_discharge_cfs", "height_ft", "year_completed"]
+           "max_discharge_cfs", "hydraulic_height_ft", "nid_height_ft", "dam_height_ft", "year_completed"]
+EMBANKMENT = ("Earth", "Rockfill")
 PLACEHOLDER_AF = 10.0
+ROOM_MIN_FT = 0.5
 
 
 def _norm(s):
@@ -58,8 +63,36 @@ def load(path, states=None):
             out[key] = df[src]
     for c in NUMERIC:
         out[c] = pd.to_numeric(out[c], errors="coerce")
-    for c in ["storage_af", "max_storage_af", "normal_storage_af", "height_ft", "max_discharge_cfs", "da_sqmi"]:
+    for c in ["storage_af", "max_storage_af", "normal_storage_af", "hydraulic_height_ft", "nid_height_ft",
+              "dam_height_ft", "max_discharge_cfs", "da_sqmi", "surface_acres"]:
         out.loc[out[c] <= 0, c] = pd.NA
+    # head on the breach: hydraulic height when given, else NID height, else dam height (row by row)
+    out["height_ft"] = out["hydraulic_height_ft"].fillna(out["nid_height_ft"]).fillna(out["dam_height_ft"])
+    out["height_source"] = pd.Series(pd.NA, index=out.index, dtype=object)
+    for c in ["dam_height_ft", "nid_height_ft", "hydraulic_height_ft"]:
+        out.loc[out[c].notna(), "height_source"] = c.replace("_ft", "")
+    # Froehlich (1995) is a regression on embankment breaches; record whether it applies
+    types = out["primary_type"].fillna("") + ";" + out["dam_types"].fillna("")
+    out["embankment"] = pd.Series(pd.NA, index=out.index, dtype=object)
+    out.loc[types.str.strip(";") != "", "embankment"] = "no"
+    out.loc[types.str.contains("|".join(EMBANKMENT)), "embankment"] = "yes"
+    out.loc[types.str.strip(";") == "", "embankment"] = "unknown"
+    # flood room below normal pool: max - normal storage; a room under ROOM_MIN_FT of depth over the
+    # reservoir surface (incl. max == normal) is treated as a data artefact -> unknown, not zero
+    room = out["max_storage_af"] - out["normal_storage_af"]
+    depth = room / out["surface_acres"]
+    out["flood_room_af"] = room.where((room > 0) & ~(depth < ROOM_MIN_FT))
+    out["flood_room_note"] = pd.Series("ok", index=out.index, dtype=object)
+    out.loc[room.isna(), "flood_room_note"] = "missing"
+    out.loc[room.notna() & (room <= 0), "flood_room_note"] = "max equals normal"
+    out.loc[(room > 0) & (depth < ROOM_MIN_FT), "flood_room_note"] = f"under {ROOM_MIN_FT} ft of depth"
+    # releasable volume, sunny-day case: normal pool. A natural lake raised by a low dam cannot drain below
+    # its natural outlet: cap the release at surface area x dam height when storage implies a mean depth
+    # greater than the dam height.
+    base = out["normal_storage_af"].fillna(out["storage_af"])
+    cap = out["surface_acres"] * out["height_ft"]
+    out["natural_lake_cap"] = (base > cap) & cap.notna()
+    out["release_af"] = base.where(~out["natural_lake_cap"], cap)
     out["storage_placeholder"] = out["storage_af"] < PLACEHOLDER_AF
     out["hazard"] = out["hazard"].str.strip().str.title()
     out["name"] = out["name"].str.strip()

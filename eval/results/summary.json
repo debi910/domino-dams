@@ -11,12 +11,12 @@
   "links_with_failed_upstream": 30,
   "downstream_also_failed": 7,
   "domino_p_overwhelm": {
-   "auc": 0.307,
+   "auc": 0.329,
    "n_pos": 7,
    "n_neg": 23
   },
   "domino_v2_volume_attenuated": {
-   "auc": 0.407,
+   "auc": 0.41,
    "n_pos": 7,
    "n_neg": 23
   },
@@ -35,12 +35,12 @@
   "links_with_failed_upstream": 14,
   "downstream_also_failed": 1,
   "domino_p_overwhelm": {
-   "auc": 0.038,
+   "auc": 0.192,
    "n_pos": 1,
    "n_neg": 13
   },
   "domino_v2_volume_attenuated": {
-   "auc": 0.115,
+   "auc": 0.269,
    "n_pos": 1,
    "n_neg": 13
   },
@@ -83,12 +83,12 @@
   "links_with_failed_upstream": 24,
   "downstream_also_failed": 3,
   "domino_p_overwhelm": {
-   "auc": 0.46,
+   "auc": 0.524,
    "n_pos": 3,
    "n_neg": 21
   },
   "domino_v2_volume_attenuated": {
-   "auc": 0.563,
+   "auc": 0.603,
    "n_pos": 3,
    "n_neg": 21
   },
@@ -107,16 +107,16 @@
   "Michigan": {
    "links": 796,
    "rating_gaps": 277,
-   "gaps_p>=0.5": 54,
-   "gaps_p>=0.5_both_checks": 31,
-   "gaps_p>=0.5_volume_only": 23
+   "gaps_p>=0.5": 40,
+   "gaps_p>=0.5_both_checks": 23,
+   "gaps_p>=0.5_volume_only": 17
   },
   "South Carolina": {
    "links": 2122,
    "rating_gaps": 461,
-   "gaps_p>=0.5": 208,
-   "gaps_p>=0.5_both_checks": 0,
-   "gaps_p>=0.5_volume_only": 208
+   "gaps_p>=0.5": 104,
+   "gaps_p>=0.5_both_checks": 2,
+   "gaps_p>=0.5_volume_only": 102
   }
  }
 }

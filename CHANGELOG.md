@@ -26,3 +26,12 @@
 - Links carry a placement confidence (2 = both dams drainage-checked, 1 = nearest line within 150 m, 0 = weaker): 416 / 944 / 1,558 links. The app lists rating gaps the screen flags first, then by placement confidence, then by river distance, so snapping artefacts don't top the list.
 - Live demo deployed on Netlify (static app/ folder): https://celadon-crumble-6f96f3.netlify.app/ — checked: 3,420 dams, 2,918 links load, 738 audit rows, map tiles load.
 - Map tiles switched from CARTO (now asks for an API key off localhost) to OpenStreetMap standard tiles.
+
+## 2026-12-08 evening (IST): fixes from independent review
+- BUG: height loader took the first matching column name, so South Carolina showed height for ~4% of dams. Height is now filled row by row (hydraulic, then NID, then dam height) with `height_source`; coverage is ~100% in both states. The README's "4%" claim was wrong. Spillway capacity really is missing for ~3% of SC dams, so the spillway check still rarely runs there.
+- Screen is now explicitly the FEMA P-333 sunny-day case: release = normal storage (natural lakes capped at surface area x height); flood room below = max - normal, treated as MISSING when max == normal or under 0.5 ft of depth (was treated as zero = always overwhelmed; affected Sanford and Cheboygan).
+- Froehlich peak only for embankment dams upstream (`not_applicable` for gravity/concrete/arch etc.); dam type is unknown for most SC dams and then the check still runs.
+- Attenuation k documented consistently as an assumption, not fitted (screen.py said "tuned"). Per-link random seeds (hash of dam ids), so results don't depend on link order.
+- Links between two dams at the same point of a reach (< 10 m) get placement -1 and are never ranked.
+- Removed unused `domino/build.py`.
+- Re-run: SC 2015 dev v1 0.33 / v2 0.41 / distance 0.71; held-out v1 0.52 / v2 0.60 / distance 0.87. Flagged gaps: MI 40 (23 with both checks), SC 104.

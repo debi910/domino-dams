@@ -54,9 +54,8 @@ def main(nid_path, store_path=ROOT / "store/domino.rl", seed=7):
         fl = pd.concat([gpd.read_parquet(ROOT / f"data/nhd/{v}_flowlines.parquet") for v in vpus], ignore_index=True)
         s = snap_mod.snap(dams, fl, net)
         links, paths = network.dam_links(s, net)
-        rng = np.random.default_rng(seed)
         by = dams.set_index("dam_id").to_dict("index")
-        res = pd.DataFrame([screen.screen_link(by[u], by[d], km, rng)
+        res = pd.DataFrame([screen.screen_link(by[u], by[d], km, screen.link_rng(u, d, seed))
                             for u, d, km in zip(links.up_id, links.dn_id, links.river_km)])
         links = pd.concat([links.reset_index(drop=True), res], axis=1)
         links["vol_ratio"] = links.release_m3 / links.surcharge_dn_m3.where(links.surcharge_dn_m3 > 0)
@@ -68,6 +67,8 @@ def main(nid_path, store_path=ROOT / "store/domino.rl", seed=7):
             q, m = sq.at[i, "snap_quality"], sq.at[i, "snap_m"]
             return 2 if q == "da_match" else (1 if q == "nearest_only" and m <= 150 else 0)
         links["placement"] = [min(conf(u), conf(d)) for u, d in zip(links.up_id, links.dn_id)]
+        # two dams at the same point of a reach cannot be ordered: keep the link, mark it, never rank it
+        links.loc[links.river_km < 0.01, "placement"] = -1
         keep = sorted({c for p in paths.values() for c in p})
         reach = net[net.comid.isin(keep)]
         all_s.append(s); all_links.append(links); all_reach.append(reach)

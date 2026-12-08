@@ -2,9 +2,9 @@
 
     python eval/run_eval.py data/nid/nid_2026-12-08.csv.gz
 
-Fixed before scoring: event splits (SC 2015 + Midland 2020 = development; Hurricane Matthew 2016 = held-out),
-the screen's parameters (domino/screen.py, not tuned: the attenuation rate only matters where the inventory
-has dam heights, which South Carolina mostly lacks), and the metrics below.
+Fixed before scoring: event splits (SC 2015 = development; Hurricanes Matthew 2016 + Florence 2018 = held-out),
+the screen's parameters (domino/screen.py; nothing is fitted), and the metrics below.
+Caveat: dams near each other share rainfall, so co-failure in one storm partly measures shared rain.
 
 1. Path accuracy on documented chains: are the documented consecutive pairs linked in the graph?
    Domino (drainage-checked snapping) vs Y2-path (nearest-line snapping on the same network).
