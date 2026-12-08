@@ -54,3 +54,11 @@
 - `scripts/domino_mcp.py` + `queries/tools/`: fixed read-only MCP tools (find_dam, what_if, worst_chains, explain_dam, state_overview, read_cypher), each returning its Cypher, parameters and rules. Registered in `.mcp.json` as `domino-tools`.
 - App: national overview of the 622 flagged dams; per-state graphs (48 files) loaded into Relate-WASM on demand, including out-of-state dams that chains reach; "what if it failed?" card on any dam with buildings below each dam in the chain.
 - Tests: 16 (MCP tool rules, cross-region join).
+
+## 2026-12-08 late night (IST): app redesign
+- New app UI (Debi's request: professional, animated, not generic): MapLibre GL 3D terrain (Mapzen/AWS terrarium tiles) with hillshade, NHDPlus river backbone (stream order >= 7) drawn from our own data, OSM streets only as a faint grey layer when zoomed in.
+- Every screened or rating-gap link carries its real river course (`pipeline/export_geo.py`, 40,841 links, polyline-encoded, 18 MB); the selected chain glows with water animated flowing downstream.
+- Flagged dams rise as 3D columns nationally (height = buildings below the dam the chain reaches) and stand as small domino tiles up close.
+- Guided first visit in three steps (skippable, replayable with "?"); calm layout of one list and one detail drawer; the what-if drawer shows the chain as falling dominoes, with details behind disclosures.
+- Motion follows Emil Kowalski's design-engineering rules (custom ease-out curves, under 300 ms for UI, scale 0.97 on press, staggered list entry, drawer easing) and Rauno Freiberg's interface guidelines (tabular numbers, focus rings, keyboard list navigation, hover only on hover devices); `prefers-reduced-motion` turns animation off.
+- Fonts (Fraunces, IBM Plex Sans/Mono) and MapLibre are vendored; no CDN.

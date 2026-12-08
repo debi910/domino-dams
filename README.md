@@ -100,7 +100,7 @@ These samples are tiny, and dams near each other share rainfall, so co-failure i
 
 [`examples/agent_session.md`](examples/agent_session.md) shows a Claude agent answering dam-safety questions through MCP only. Bring your own LLM key; none is in this repo.
 
-**Browser (WASM).** `app/` opens on the national list of 622 flagged dams, read from the store. When you pick a state, the page loads that state's dams and links into Relate-WASM. That includes the out-of-state dams its chains reach. The page then runs the same Cypher as the MCP tools. Click any dam for a "what if it failed?" card. Every card shows its query.
+**Browser (WASM).** `app/` opens with a three-step guided introduction (every dam rated alone → the Twelve Mile Creek 2015 cascade on its real river course → the 622 national flags as 3D columns), on a MapLibre 3D terrain map with the NHDPlus river network drawn from our own data. It then shows the national list of 622 flagged dams, read from the store. When you pick a state, the page loads that state's dams and links into Relate-WASM. That includes the out-of-state dams its chains reach. The page then runs the same Cypher as the MCP tools. Click any dam for a "what if it failed?" card. Every card shows its query.
 
 **CLI check.** `bash scripts/smoke.sh` takes about 3 minutes and re-walks all 64k links.
 
@@ -165,4 +165,4 @@ Known limits:
 Claude (Anthropic), via Claude Code, wrote most of the code and docs under Debi's direction. Three independent Claude reviewers (software engineer, dam-safety engineer, hackathon judge) critiqued the build. Their findings, such as a height-loader bug and flood-room artefacts, were fixed and are logged in the CHANGELOG. Every number comes from the committed code and data.
 
 ## License
-Apache-2.0. Vendored: Relate-WASM (Apache-2.0), Leaflet (BSD-2-Clause). Map tiles © OpenStreetMap contributors. Building footprints © Overture Maps Foundation and contributors.
+Apache-2.0. Vendored: Relate-WASM (Apache-2.0), MapLibre GL JS (BSD-3-Clause), Fraunces and IBM Plex fonts (SIL OFL 1.1). Terrain: Mapzen/AWS Terrain Tiles. Map tiles © OpenStreetMap contributors. Building footprints © Overture Maps Foundation and contributors.

@@ -73,6 +73,9 @@ def main(store=ROOT / "store/domino.rl", out=ROOT / "app/data"):
               "via_multi_hop_chain": sum(1 for u in under if u["hops"] > 1), "states": len(states)}
     (out / "national.json").write_text(json.dumps({"totals": totals, "overview": overview, "under_rated": under, "run": run},
                                                   separators=(",", ":"), default=str))
+    hz = {"High": 3, "Significant": 2, "Low": 1}
+    (out / "dams_us.json").write_text(json.dumps([[round(d["lon"], 3), round(d["lat"], 3), hz.get(d["hazard"], 0)]
+                                                  for d in dams if d.get("lat") is not None], separators=(",", ":")))
     old = out / "graph.json"
     if old.exists():
         old.unlink()
