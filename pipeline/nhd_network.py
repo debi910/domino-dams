@@ -18,7 +18,9 @@ from dbfread import DBF
 
 
 def dbf(path, cols):
-    return pd.DataFrame(iter(DBF(str(path), load=False)))[cols]
+    df = pd.DataFrame(iter(DBF(str(path), load=False)))
+    low = {c.lower(): c for c in df.columns}  # some VPUs use different case
+    return df[[low[c.lower()] for c in cols]].set_axis(cols, axis=1)
 
 
 def main(vpu_dir: str, vpu: str, out_dir: str):
@@ -30,6 +32,7 @@ def main(vpu_dir: str, vpu: str, out_dir: str):
     erom_path = next((d / "EROMExtension").glob("EROM_MA0001.DBF"))
     erom = dbf(erom_path, ["ComID", "Q0001E", "V0001E"])
     fl = gpd.read_file(d / "NHDSnapshot/Hydrography/NHDFlowline.shp", engine="pyogrio")
+    fl = fl.rename(columns={c: c.upper() for c in fl.columns if c != "geometry"})  # some VPUs use lower case
     fl = fl[["COMID", "GNIS_NAME", "WBAREACOMI", "FTYPE", "geometry"]].rename(columns={"COMID": "ComID"})
 
     net = vaa.merge(erom, on="ComID", how="left").merge(fl.drop(columns="geometry"), on="ComID", how="left")

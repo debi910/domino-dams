@@ -39,9 +39,9 @@
    "(5.0, 10.0] | upstream": "0/8"
   },
   "MH_odds_ratio_downstream_vs_none": 3.81,
-  "perm_p_downstream": 0.003,
+  "perm_p_downstream": 0.0029,
   "MH_odds_ratio_upstream_vs_none": 2.63,
-  "perm_p_upstream": 0.0195,
+  "perm_p_upstream": 0.0207,
   "leave_one_event_out": {
    "sc2015": {
     "pairs": 3390,
@@ -94,9 +94,9 @@
    "(5.0, 10.0] | upstream": "0/8"
   },
   "MH_odds_ratio_downstream_vs_none": 4.59,
-  "perm_p_downstream": 0.0005,
+  "perm_p_downstream": 0.0015,
   "MH_odds_ratio_upstream_vs_none": 2.76,
-  "perm_p_upstream": 0.0145,
+  "perm_p_upstream": 0.0165,
   "leave_one_event_out": {
    "sc2015": {
     "pairs": 632,
@@ -155,9 +155,9 @@
    "(5.0, 10.0] | upstream": "0/8"
   },
   "MH_odds_ratio_downstream_vs_none": 3.02,
-  "perm_p_downstream": 0.008,
+  "perm_p_downstream": 0.0095,
   "MH_odds_ratio_upstream_vs_none": 2.1,
-  "perm_p_upstream": 0.0365,
+  "perm_p_upstream": 0.047,
   "leave_one_event_out": {
    "sc2015": {
     "pairs": 12279,

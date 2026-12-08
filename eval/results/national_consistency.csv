@@ -1,0 +1,623 @@
+state,dam,name,nid_hazard,chain_reaches,reaches_dam,river_km,hops,chain,buildings_below_dam,buildings_below_reached_dam
+Alabama,AL83454,Imp No.1,Low,Significant,AL83456,0.012,1,"[""AL83454"", ""AL83456""]",43.0,43.0
+Alabama,AL02199,William Dale,Low,Significant,AL01566,0.127,1,"[""AL02199"", ""AL01566""]",38.0,38.0
+Alabama,AL01505,Chetopa Mine - Impoundment #2,Low,Significant,AL83453,0.142,1,"[""AL01505"", ""AL83453""]",22.0,22.0
+Alabama,AL02323,Harry Horn No. 2,Low,Significant,AL01569,0.152,1,"[""AL02323"", ""AL01569""]",24.0,16.0
+Alabama,AL02008,W D Harrigan,Low,Significant,AL00052,0.308,1,"[""AL02008"", ""AL00052""]",2.0,0.0
+Alabama,AL01591,Wyatt Lake Dam,Significant,High,AL01461,0.489,1,"[""AL01591"", ""AL01461""]",1038.0,975.0
+Alabama,AL01113,Jack Duke Lake Dam,Low,Significant,AL01446,0.603,1,"[""AL01113"", ""AL01446""]",167.0,160.0
+Alabama,AL00165,John Mcshan Number Two,Low,High,AL00164,0.802,1,"[""AL00165"", ""AL00164""]",34.0,30.0
+Alabama,AL00780,Flowers,Low,Significant,AL01735,0.942,1,"[""AL00780"", ""AL01735""]",2.0,0.0
+Alabama,AL01506,Woodhaven Lake,Significant,High,AL01202,1.055,1,"[""AL01506"", ""AL01202""]",171.0,106.0
+Alabama,AL00107,B B Box Dam,Low,Significant,AL00110,1.239,1,"[""AL00107"", ""AL00110""]",29.0,28.0
+Alabama,AL01437,Cain Lake Dam Number 3,Low,Significant,AL01446,1.526,2,"[""AL01437"", ""AL01113"", ""AL01446""]",169.0,160.0
+Alabama,AL01132,Echo Lake Dam,Low,High,AL01133,1.703,1,"[""AL01132"", ""AL01133""]",217.0,180.0
+Alabama,AL01568,Lewis Lawson Dam (3.4,Low,Significant,AL00359,2.52,1,"[""AL01568"", ""AL00359""]",10.0,0.0
+Alabama,AL02083,Bubba Drury #2,Low,Significant,AL00359,2.554,2,"[""AL02083"", ""AL01568"", ""AL00359""]",10.0,0.0
+Alabama,AL01523,Windsong Lake,Low,Significant,AL01048,4.91,1,"[""AL01523"", ""AL01048""]",174.0,55.0
+Alabama,AL00905,R M Pendergrass,Significant,High,AL00898,11.919,1,"[""AL00905"", ""AL00898""]",114.0,172.0
+Alabama,AL00549,Jeff Beard,Low,Significant,AL00550,12.272,1,"[""AL00549"", ""AL00550""]",7.0,2.0
+Alabama,AL01263,Jefferson Memorial Gardens,Low,Significant,AL01048,12.89,1,"[""AL01263"", ""AL01048""]",674.0,55.0
+Alabama,AL00463,Bowling,Low,Significant,AL01735,16.193,1,"[""AL00463"", ""AL01735""]",3.0,0.0
+Alabama,AL01738,Lila Rebecca Webster Lake Dam,Low,Significant,AL01735,17.448,1,"[""AL01738"", ""AL01735""]",4.0,0.0
+Alabama,AL00469,Suggs,Low,Significant,AL01735,17.828,1,"[""AL00469"", ""AL01735""]",3.0,0.0
+Alabama,AL01150,Lake Harris Dam,Low,Significant,AL01981,18.448,1,"[""AL01150"", ""AL01981""]",91.0,84.0
+Alabama,AL01281,Cahaba River Lake,Low,Significant,AL01048,18.828,1,"[""AL01281"", ""AL01048""]",523.0,55.0
+Alabama,AL01111,Lake Nicol Dam,Low,Significant,AL01981,22.694,1,"[""AL01111"", ""AL01981""]",26.0,84.0
+Alabama,AL00473,Frank Davis,Low,Significant,AL01735,26.217,1,"[""AL00473"", ""AL01735""]",40.0,0.0
+Alabama,AL02233,Ray Scott Pond,Low,Significant,AL01735,29.217,1,"[""AL02233"", ""AL01735""]",23.0,0.0
+Alabama,AL00478,Lassiter,Low,Significant,AL01735,30.61,1,"[""AL00478"", ""AL01735""]",6.0,0.0
+Alabama,AL01456,Cunningham No 1,Low,Significant,AL01981,33.923,2,"[""AL01456"", ""AL01111"", ""AL01981""]",26.0,84.0
+Alabama,AL00443,Davis No 1,Low,Significant,AL01735,36.214,1,"[""AL00443"", ""AL01735""]",29.0,0.0
+Alabama,AL00446,Hill & Hill,Low,Significant,AL01735,43.425,1,"[""AL00446"", ""AL01735""]",18.0,0.0
+Alabama,AL00450,Weil,Low,Significant,AL01735,44.359,1,"[""AL00450"", ""AL01735""]",21.0,0.0
+Alabama,AL00470,Maddox,Low,Significant,AL01735,45.403,1,"[""AL00470"", ""AL01735""]",52.0,0.0
+Alabama,AL00459,Hill,Low,Significant,AL01735,47.809,1,"[""AL00459"", ""AL01735""]",39.0,0.0
+Alabama,AL00461,Mize,Low,Significant,AL01735,51.335,1,"[""AL00461"", ""AL01735""]",7.0,0.0
+Alabama,AL02454,High Ridge Lake,Low,Significant,AL00779,55.566,1,"[""AL02454"", ""AL00779""]",11.0,12.0
+Alabama,AL00792,Grant Dam,Low,Significant,AL00779,58.683,1,"[""AL00792"", ""AL00779""]",14.0,12.0
+Alabama,AL00798,Ben Spear Dam,Low,Significant,AL00779,59.161,1,"[""AL00798"", ""AL00779""]",7.0,12.0
+Alabama,AL00782,Browns Dam,Low,Significant,AL01735,59.915,1,"[""AL00782"", ""AL01735""]",11.0,0.0
+Alabama,AL00788,Hammond Number One Dam,Low,Significant,AL00779,65.594,1,"[""AL00788"", ""AL00779""]",1.0,12.0
+Alabama,AL00791,Paynes Dam,Low,Significant,AL00779,70.985,2,"[""AL00791"", ""AL00788"", ""AL00779""]",1.0,12.0
+Arizona,AZ00033,Lee Valley,Significant,High,AZ00009,1.986,1,"[""AZ00033"", ""AZ00009""]",2.0,111.0
+Arizona,AZ00132,Lower Rose Canyon,Low,Significant,AZ82410,7.85,1,"[""AZ00132"", ""AZ82410""]",0.0,137.0
+Arkansas,AR01457,Poinsett Wid Site 117,Low,Significant,AR01548,0.261,1,"[""AR01457"", ""AR01548""]",27.0,25.0
+Arkansas,AR00468,J L Craft Pond Dam,Low,High,AR01621,0.312,1,"[""AR00468"", ""AR01621""]",58.0,46.0
+Arkansas,AR00396,Robinson Lake Dam,Significant,High,AR00398,2.106,1,"[""AR00396"", ""AR00398""]",43.0,28.0
+Arkansas,AR00722,Big Lake Dam,Low,Significant,AR00721,2.483,1,"[""AR00722"", ""AR00721""]",420.0,440.0
+Arkansas,AR01102,Lake Brittany Dam,Significant,High,AR00264,3.542,1,"[""AR01102"", ""AR00264""]",638.0,452.0
+Arkansas,AR00228,Diamond Lake Dam,Low,Significant,AR00232,3.757,1,"[""AR00228"", ""AR00232""]",92.0,24.0
+Arkansas,AR01217,Lake Coronado Dam,Significant,High,AR01451,7.784,1,"[""AR01217"", ""AR01451""]",343.0,110.0
+Arkansas,AR01527,Mountain Brook Dam,Low,Significant,AR00190,12.171,1,"[""AR01527"", ""AR00190""]",262.0,640.0
+Arkansas,AR00979,Walnut Lake Dam,Low,Significant,AR00580,38.612,1,"[""AR00979"", ""AR00580""]",12.0,34.0
+Arkansas,AR00156,Lock and Dam No 8,Low,Significant,AR01514,87.563,1,"[""AR00156"", ""AR01514""]",6.0,15.0
+California,CA00624,Fly-In-Acres,Significant,High,CA00423,6.375,1,"[""CA00624"", ""CA00423""]",436.0,77.0
+California,CA00430,Big Creek Dam No. 4,Low,Significant,CA00431,6.936,1,"[""CA00430"", ""CA00431""]",82.0,11.0
+California,CA00818,Gerle Creek,Low,High,CA00859,47.245,1,"[""CA00818"", ""CA00859""]",1.0,7.0
+California,CA00820,Loon Lake Main,Significant,High,CA00859,61.8,2,"[""CA00820"", ""CA00818"", ""CA00859""]",2.0,7.0
+Colorado,CO02839,Beaver Park East,Low,High,CO01200,0.01,1,"[""CO02839"", ""CO01200""]",93.0,93.0
+Colorado,CO00698,Barton Porter East,Significant,High,CO02861,0.308,1,"[""CO00698"", ""CO02861""]",40.0,40.0
+Colorado,CO00190,Upper Chinns,Low,High,CO00191,0.42,1,"[""CO00190"", ""CO00191""]",58.0,61.0
+Colorado,CO00334,Arch Slough,Low,High,CO00572,0.899,1,"[""CO00334"", ""CO00572""]",76.0,40.0
+Colorado,CO00641,Upper Hotel Lake,Low,High,CO00572,1.106,1,"[""CO00641"", ""CO00572""]",76.0,40.0
+Colorado,CO00620,Reed,Significant,High,CO00582,1.131,1,"[""CO00620"", ""CO00582""]",98.0,112.0
+Colorado,CO00568,Donnelly #1,Significant,High,CO00582,1.333,2,"[""CO00568"", ""CO00620"", ""CO00582""]",96.0,112.0
+Colorado,CO00174,Joder,Low,Significant,CO00941,1.729,1,"[""CO00174"", ""CO00941""]",227.0,211.0
+Colorado,CO01043,Monument #2,Low,Significant,CO01042,1.941,1,"[""CO01043"", ""CO01042""]",0.0,0.0
+Colorado,CO01249,Green Lake,Significant,High,CO02379,2.037,1,"[""CO01249"", ""CO02379""]",778.0,838.0
+Colorado,CO00967,Bull Basin #1,Low,Significant,CO00947,2.076,1,"[""CO00967"", ""CO00947""]",20.0,45.0
+Colorado,CO00833,Parker Basin #1,Low,High,CO00806,2.508,1,"[""CO00833"", ""CO00806""]",2.0,17.0
+Colorado,CO00915,Bull Creek #1,Low,Significant,CO00947,2.587,2,"[""CO00915"", ""CO00967"", ""CO00947""]",17.0,45.0
+Colorado,CO00211,Upper Urad,Low,High,CO00210,3.58,1,"[""CO00211"", ""CO00210""]",71.0,122.0
+Colorado,CO00979,Hermit #1,Low,Significant,CO00812,4.067,1,"[""CO00979"", ""CO00812""]",1.0,1.0
+Colorado,CO01929,Lake Isabelle,Low,Significant,CO01201,4.155,1,"[""CO01929"", ""CO01201""]",27.0,131.0
+Colorado,CO01920,Kelly Pond,Low,Significant,CO02843,5.054,1,"[""CO01920"", ""CO02843""]",499.0,636.0
+Colorado,CO01024,Martin,Low,High,CO02702,5.198,1,"[""CO01024"", ""CO02702""]",26.0,8.0
+Colorado,CO00083,Grand Mesa #6,Low,High,CO00088,5.507,1,"[""CO00083"", ""CO00088""]",0.0,0.0
+Colorado,CO01801,Hermit #2,Low,Significant,CO00812,5.978,2,"[""CO01801"", ""CO00979"", ""CO00812""]",17.0,1.0
+Colorado,CO00828,Grand Mesa #9,Low,High,CO00088,6.323,1,"[""CO00828"", ""CO00088""]",0.0,0.0
+Colorado,CO02139,Big Horn,Low,Significant,CO02161,6.364,1,"[""CO02139"", ""CO02161""]",3.0,25.0
+Colorado,CO01151,H. H. Moore Divide,Low,Significant,CO01793,6.877,1,"[""CO01151"", ""CO01793""]",129.0,68.0
+Colorado,CO01947,Overman,Low,High,CO02702,7.321,1,"[""CO01947"", ""CO02702""]",13.0,8.0
+Colorado,CO00827,Grand Mesa #8,Significant,High,CO00088,8.387,2,"[""CO00827"", ""CO00828"", ""CO00088""]",0.0,0.0
+Colorado,CO00708,East Branch,Significant,High,CO00717,28.768,1,"[""CO00708"", ""CO00717""]",9.0,78.0
+Colorado,CO01035,Whiteley-Nelson,Low,High,CO02702,28.944,1,"[""CO01035"", ""CO02702""]",37.0,8.0
+Colorado,CO01366,Ute Creek,Low,High,CO00717,29.191,1,"[""CO01366"", ""CO00717""]",8.0,78.0
+Colorado,CO01023,Lake Creek,Significant,High,CO02702,33.854,1,"[""CO01023"", ""CO02702""]",49.0,8.0
+Colorado,CO01018,Allen Basin,Significant,High,CO02702,34.927,1,"[""CO01018"", ""CO02702""]",24.0,8.0
+Colorado,CO01029,Simon #1,Low,High,CO02702,35.538,1,"[""CO01029"", ""CO02702""]",24.0,8.0
+Colorado,CO00891,Crowner,Low,High,CO02702,43.579,1,"[""CO00891"", ""CO02702""]",19.0,8.0
+Colorado,CO01025,Mcchivvis,Low,High,CO02702,43.671,1,"[""CO01025"", ""CO02702""]",2.0,8.0
+Colorado,CO01916,Heart Lake,Low,High,CO02702,45.313,2,"[""CO01916"", ""CO01025"", ""CO02702""]",2.0,8.0
+Colorado,CO01765,Worster,Significant,High,CO01169,46.038,1,"[""CO01765"", ""CO01169""]",12.0,1.0
+Colorado,CO02889,Heart Lake North Dike,Low,High,CO02955,46.608,1,"[""CO02889"", ""CO02955""]",5.0,5.0
+Connecticut,CT00998,Bear Hill Pond Dam,Significant,High,CT00172,0.219,1,"[""CT00998"", ""CT00172""]",830.0,926.0
+Connecticut,CT00113,Maltby Lake West Dam #3,Significant,High,CT00111,0.377,1,"[""CT00113"", ""CT00111""]",1866.0,1921.0
+Connecticut,CT00112,Maltby #2 Dam,Significant,High,CT00111,0.465,1,"[""CT00112"", ""CT00111""]",1840.0,1921.0
+Connecticut,CT00208,Bog Meadow Reservoir Dam,Significant,High,CT00205,0.899,1,"[""CT00208"", ""CT00205""]",1268.0,1271.0
+Connecticut,CT00253,Paper Goods Pond Dam,Significant,High,CT00250,0.907,1,"[""CT00253"", ""CT00250""]",971.0,863.0
+Connecticut,CT00660,Lake Nova,Low,Significant,CT00572,0.991,1,"[""CT00660"", ""CT00572""]",120.0,125.0
+Connecticut,CT00094,Shelton Reservoir #3 Dam,Significant,High,CT00093,1.625,1,"[""CT00094"", ""CT00093""]",1342.0,1275.0
+Connecticut,CT00594,Riga Lake Dam,Significant,High,CT00592,1.984,1,"[""CT00594"", ""CT00592""]",244.0,233.0
+Connecticut,CT00446,Wood Creek Pond Dam,Significant,High,CT00486,2.793,1,"[""CT00446"", ""CT00486""]",443.0,523.0
+Connecticut,CT01689,Boggs Pond Dam,Significant,High,CT00070,2.948,1,"[""CT01689"", ""CT00070""]",2258.0,3052.0
+Connecticut,CT00429,Tower Hill Lake Dam,Low,High,CT00392,3.03,1,"[""CT00429"", ""CT00392""]",617.0,996.0
+Connecticut,CT00155,Powers Lake Dam,Significant,High,CT00159,3.238,1,"[""CT00155"", ""CT00159""]",1077.0,1292.0
+Connecticut,CT00519,Pine Meadows Park Pond Pond Dam,Low,Significant,CT00348,3.245,1,"[""CT00519"", ""CT00348""]",118.0,143.0
+Connecticut,CT00438,Hopeville Pond Dam,Significant,High,CT00437,3.444,1,"[""CT00438"", ""CT00437""]",797.0,690.0
+Connecticut,CT00462,Ashford Lake Dam,Significant,High,CT00465,3.536,1,"[""CT00462"", ""CT00465""]",279.0,323.0
+Connecticut,CT00413,Lane Pond Dam,Significant,High,CT00408,4.276,1,"[""CT00413"", ""CT00408""]",334.0,683.0
+Connecticut,CT00326,Towantic Pond Dam,Significant,High,CT00129,5.444,1,"[""CT00326"", ""CT00129""]",1342.0,1389.0
+Connecticut,CT00233,Ledyard Reservoir Dam,Significant,High,CT00231,6.396,1,"[""CT00233"", ""CT00231""]",351.0,237.0
+Connecticut,CT00295,Cedar Lake Dam,Significant,High,CT00294,7.275,1,"[""CT00295"", ""CT00294""]",941.0,2854.0
+Connecticut,CT00651,Corbin Wildlife Marsh Dam,Low,Significant,CT00468,8.017,1,"[""CT00651"", ""CT00468""]",186.0,402.0
+Connecticut,CT00169,Dayville Dike,Low,Significant,CT00550,8.264,1,"[""CT00169"", ""CT00550""]",1055.0,831.0
+Connecticut,CT00436,Stone Hill Reservoir Dam,Significant,High,CT00578,8.325,1,"[""CT00436"", ""CT00578""]",115.0,153.0
+Connecticut,CT00278,Shaker Pond Dam,Significant,High,CT00279,8.499,1,"[""CT00278"", ""CT00279""]",1362.0,532.0
+Connecticut,CT00277,Crescent Lake Dam,Significant,High,CT00279,9.569,1,"[""CT00277"", ""CT00279""]",1143.0,532.0
+Connecticut,CT00052,Saddle Pond Dam,Significant,High,CT00040,10.919,1,"[""CT00052"", ""CT00040""]",924.0,1754.0
+Connecticut,CT01696,Ivy Mountain Dam,Low,Significant,CT01665,10.959,1,"[""CT01696"", ""CT01665""]",58.0,271.0
+Connecticut,CT00300,Moss Farm Aka Lake Percivel Dam,Significant,High,CT00301,13.381,1,"[""CT00300"", ""CT00301""]",788.0,1434.0
+Delaware,DE00029,Masseys Mill Pond Dam,Low,High,DE00030,3.057,1,"[""DE00029"", ""DE00030""]",366.0,215.0
+Delaware,DE00023,Hudson Pond Dam,Low,High,DE00085,3.591,1,"[""DE00023"", ""DE00085""]",354.0,259.0
+Delaware,DE00067,Morris Millpond Dam,Significant,High,DE00018,6.468,1,"[""DE00067"", ""DE00018""]",395.0,352.0
+Florida,FL00077,Dogwood Lakes Estates Dam No.2,Significant,High,FL00078,0.018,1,"[""FL00077"", ""FL00078""]",38.0,38.0
+Florida,FL12004,Coronet No. 5,Low,Significant,FL12005,0.55,1,"[""FL12004"", ""FL12005""]",370.0,370.0
+Florida,FL00163,Control Structure 6,Low,High,FL00162,2.398,1,"[""FL00163"", ""FL00162""]",1804.0,1326.0
+Florida,FL00707,M-6a,Low,Significant,FL20502,5.123,1,"[""FL00707"", ""FL20502""]",448.0,976.0
+Florida,FL78002,Alligator Lake Weir,Significant,High,FL78001,9.176,1,"[""FL78002"", ""FL78001""]",1004.0,1432.0
+Florida,FL00173,S-160,Low,Significant,FL10032,25.551,1,"[""FL00173"", ""FL10032""]",549.0,38.0
+Florida,FL11074,South Pasture Isa,Significant,High,FL00439,81.743,1,"[""FL11074"", ""FL00439""]",0.0,53.0
+Florida,FL11048,Sfm5 Mosaic,Significant,High,FL00439,109.347,1,"[""FL11048"", ""FL00439""]",11.0,53.0
+Florida,FL11047,Sfm1 Mosaic,Significant,High,FL00439,110.741,1,"[""FL11047"", ""FL00439""]",0.0,53.0
+Florida,FL11062,Sah Fort Mead,Significant,High,FL00439,112.339,1,"[""FL11062"", ""FL00439""]",87.0,53.0
+Florida,FL11064,S9 Fort Meade,Significant,High,FL00439,114.927,1,"[""FL11064"", ""FL00439""]",17.0,53.0
+Florida,FL11046,Sfm2 Mosaic,Significant,High,FL00439,116.982,1,"[""FL11046"", ""FL00439""]",3.0,53.0
+Georgia,GA04193,4-J Farms (Upper) Lake Dam,Low,High,GA03131,0.491,1,"[""GA04193"", ""GA03131""]",55.0,50.0
+Georgia,GA02502,Bartholomew Lake Dam,Low,High,GA00053,4.983,1,"[""GA02502"", ""GA00053""]",106.0,105.0
+Georgia,GA01809,Lionel Lake Dam,Low,High,GA04516,8.347,1,"[""GA01809"", ""GA04516""]",1582.0,1160.0
+Georgia,GA05534,Densmore Lake Dam,Low,High,GA00053,13.983,1,"[""GA05534"", ""GA00053""]",14.0,105.0
+Georgia,GA00561,Settingdown Creek WS Str # 26,Low,High,GA00053,25.284,1,"[""GA00561"", ""GA00053""]",316.0,105.0
+Georgia,GA04927,Ledbetter Lake Dam,Low,High,GA00053,30.581,1,"[""GA04927"", ""GA00053""]",139.0,105.0
+Georgia,GA00316,Waterford Dam No. 1,Low,High,GA00053,36.497,1,"[""GA00316"", ""GA00053""]",231.0,105.0
+Idaho,ID00002,Deep Creek Upper,Significant,High,ID00005,3.349,1,"[""ID00002"", ""ID00005""]",54.0,40.0
+Idaho,ID00201,Hall,Significant,High,ID00202,3.768,1,"[""ID00201"", ""ID00202""]",10.0,10.0
+Idaho,ID00260,Twin Granite,Low,High,ID00259,5.557,1,"[""ID00260"", ""ID00259""]",5.0,5.0
+Idaho,ID00396,Bruce,Significant,High,ID00135,13.854,1,"[""ID00396"", ""ID00135""]",0.0,1.0
+Idaho,ID00419,Soulen Main Dam,Significant,High,ID00135,19.94,1,"[""ID00419"", ""ID00135""]",24.0,1.0
+Idaho,ID00032,Lake Cleveland,Low,Significant,ID00505,21.979,1,"[""ID00032"", ""ID00505""]",23.0,28.0
+Illinois,IL00041,Little Cache Structure 5 Dam,Low,Significant,IL50384,0.427,1,"[""IL00041"", ""IL50384""]",8.0,10.0
+Illinois,IL01004,Lake In The Hills 2 Dam,Significant,High,IL50356,0.679,1,"[""IL01004"", ""IL50356""]",1029.0,1125.0
+Illinois,IL00466,Valley View Club Lake Dam,Low,Significant,IL50659,43.063,1,"[""IL00466"", ""IL50659""]",18.0,5.0
+Illinois,IL01133,Nystrom Lake Dam,Low,Significant,IL50659,44.301,1,"[""IL01133"", ""IL50659""]",11.0,5.0
+Illinois,IL00484,Thompson Pond Dam,Low,Significant,IL50659,47.807,1,"[""IL00484"", ""IL50659""]",5.0,5.0
+Indiana,IN03938,Kenneth Layton Dam,Low,Significant,IN03608,0.064,1,"[""IN03938"", ""IN03608""]",78.0,78.0
+Indiana,IN00708,Staley Lake Dam,Low,Significant,IN00707,0.137,1,"[""IN00708"", ""IN00707""]",49.0,49.0
+Indiana,IN03266,Dogwood Springs Lake #2,Low,Significant,IN00707,0.499,2,"[""IN03266"", ""IN00708"", ""IN00707""]",50.0,49.0
+Iowa,IA01464,Troublesome Cr Watershed Site 84-2,Low,Significant,IA01463,0.911,1,"[""IA01464"", ""IA01463""]",12.0,16.0
+Kansas,KS04471,Dam No 2,Low,High,KS02989,0.818,1,"[""KS04471"", ""KS02989""]",484.0,440.0
+Kansas,KS04331,Frd No 22,Low,Significant,KS02472,2.842,1,"[""KS04331"", ""KS02472""]",12.0,10.0
+Louisiana,LA00719,Loch Mcgregor Dam,Low,Significant,LA00718,0.602,1,"[""LA00719"", ""LA00718""]",207.0,189.0
+Maine,ME00382,Village,Low,Significant,ME00381,1.883,1,"[""ME00382"", ""ME00381""]",84.0,34.0
+Maine,ME00036,Bonny Eagle,Low,Significant,ME00035,2.696,1,"[""ME00036"", ""ME00035""]",204.0,251.0
+Maine,ME00272,Upper West Bay Pond,Low,High,ME00703,2.798,1,"[""ME00272"", ""ME00703""]",113.0,95.0
+Maine,ME96124,Madawaska Marsh,Low,Significant,ME00111,4.473,1,"[""ME96124"", ""ME00111""]",424.0,407.0
+Maine,ME00310,North Pond,Low,Significant,ME00017,9.517,1,"[""ME00310"", ""ME00017""]",372.0,610.0
+Maine,ME96182,Hatfield Lake,Low,Significant,NH00127,13.863,1,"[""ME96182"", ""NH00127""]",185.0,948.0
+Maine,ME00582,Sandy Point G.M.A.,Low,Significant,ME96076,14.966,1,"[""ME00582"", ""ME96076""]",442.0,190.0
+Maine,ME00149,Frankfort,Low,Significant,ME96076,16.335,1,"[""ME00149"", ""ME96076""]",85.0,190.0
+Maine,ME00117,Indian Pond,Low,Significant,ME00111,17.314,1,"[""ME00117"", ""ME00111""]",233.0,407.0
+Maine,ME00091,Moosehead - East Outlet,Significant,High,ME00090,19.567,1,"[""ME00091"", ""ME00090""]",24.0,2.0
+Maine,ME00400,Tacoma Lakes,Low,High,ME00095,20.861,1,"[""ME00400"", ""ME00095""]",265.0,753.0
+Maine,ME96061,Half Moon Pond,Low,Significant,ME96076,33.033,1,"[""ME96061"", ""ME96076""]",49.0,190.0
+Maine,ME00223,West Grand Lake,Significant,High,ME00219,34.511,1,"[""ME00223"", ""ME00219""]",123.0,7.0
+Maine,ME00197,Telos,Low,High,ME00180,35.798,1,"[""ME00197"", ""ME00180""]",1.0,24.0
+Maine,ME00150,Brewer Lake,Low,Significant,ME96076,44.321,1,"[""ME00150"", ""ME96076""]",428.0,190.0
+Maine,ME00601,Farm Cove,Low,High,ME00219,45.754,1,"[""ME00601"", ""ME00219""]",2.0,7.0
+Maine,ME00138,Orono,Low,Significant,ME96076,52.854,1,"[""ME00138"", ""ME96076""]",555.0,190.0
+Maine,ME00220,Vanceboro,Significant,High,ME00219,54.1,1,"[""ME00220"", ""ME00219""]",61.0,7.0
+Maine,ME00577,Gilman Mill,Low,Significant,ME96076,54.298,1,"[""ME00577"", ""ME96076""]",538.0,190.0
+Maine,ME96077,Leonards Mill,Low,Significant,ME96076,56.519000000000005,2,"[""ME96077"", ""ME00577"", ""ME96076""]",371.0,190.0
+Maine,ME00592,Mill Brook,Low,Significant,ME96076,57.166,1,"[""ME00592"", ""ME96076""]",363.0,190.0
+Maine,ME83023,Foss Mill,Low,Significant,ME96076,58.255,2,"[""ME83023"", ""ME00149"", ""ME96076""]",217.0,190.0
+Maine,ME00141,Milford,Low,Significant,ME96076,61.097,1,"[""ME00141"", ""ME96076""]",932.0,190.0
+Maine,ME00198,Lock,Low,High,ME00180,63.579,2,"[""ME00198"", ""ME00197"", ""ME00180""]",0.0,24.0
+Maine,ME00594,Cmp,Low,Significant,ME96076,66.535,1,"[""ME00594"", ""ME96076""]",491.0,190.0
+Maine,ME00152,Garland Pond,Low,Significant,ME96076,94.473,1,"[""ME00152"", ""ME96076""]",105.0,190.0
+Maine,ME11001,Garland Pond Dike,Low,Significant,ME96076,94.876,1,"[""ME11001"", ""ME96076""]",111.0,190.0
+Maine,ME00282,Pitcher Pond,Low,Significant,ME96076,98.521,1,"[""ME00282"", ""ME96076""]",140.0,190.0
+Maine,ME00442,Coleman Pond,Low,Significant,ME96076,99.027,1,"[""ME00442"", ""ME96076""]",148.0,190.0
+Maryland,MD00101,Priestford Hills,Low,Significant,MD00387,0.775,1,"[""MD00101"", ""MD00387""]",353.0,247.0
+Massachusetts,MA02269,Fernwood Lake South Dike,Significant,High,MA01337,0.108,1,"[""MA02269"", ""MA01337""]",472.0,471.0
+Massachusetts,MA02415,Beaumont Pond Dam,Low,Significant,MA02431,0.229,1,"[""MA02415"", ""MA02431""]",514.0,515.0
+Massachusetts,MA01295,Mountain Street Reservoir Dikes,Low,High,MA00082,0.336,1,"[""MA01295"", ""MA00082""]",580.0,602.0
+Massachusetts,MA00596,Pine Island Lake Dike,Significant,High,MA00595,0.532,1,"[""MA00596"", ""MA00595""]",429.0,409.0
+Massachusetts,MA00943,Carpenter Reservoir Dike,Low,Significant,MA00893,0.532,1,"[""MA00943"", ""MA00893""]",1243.0,1379.0
+Massachusetts,MA01282,Goodfellow Pond Dam,Low,Significant,MA00874,0.537,1,"[""MA01282"", ""MA00874""]",2146.0,2142.0
+Massachusetts,MA00987,Waite Pond Dam,Significant,High,MA02805,0.801,1,"[""MA00987"", ""MA02805""]",2030.0,2068.0
+Massachusetts,MA01125,Wedge Pond Dam,Low,High,MA03560,0.864,1,"[""MA01125"", ""MA03560""]",3875.0,3679.0
+Massachusetts,MA00059,Upper Highland Lake Dike,Significant,High,MA00058,0.869,1,"[""MA00059"", ""MA00058""]",247.0,279.0
+Massachusetts,MA00104,Jones Pond Dam,Low,Significant,MA01827,0.947,1,"[""MA00104"", ""MA01827""]",456.0,443.0
+Massachusetts,MA02787,Windle Pond Dam,Significant,High,MA00581,1.108,1,"[""MA02787"", ""MA00581""]",1197.0,1206.0
+Massachusetts,MA00786,Brockton Reservoir Dam,Significant,High,MA00426,1.359,1,"[""MA00786"", ""MA00426""]",3332.0,3482.0
+Massachusetts,MA00580,Irish Dam,Significant,High,MA02785,1.403,1,"[""MA00580"", ""MA02785""]",1169.0,1208.0
+Massachusetts,MA03137,Neponset River Dam,Low,Significant,MA03222,1.499,1,"[""MA03137"", ""MA03222""]",2137.0,1818.0
+Massachusetts,MA00890,Lee Reservoir Dam,Low,Significant,MA00891,1.574,1,"[""MA00890"", ""MA00891""]",594.0,663.0
+Massachusetts,MA01159,Foundry Lake Dam,Low,Significant,MA02419,1.849,1,"[""MA01159"", ""MA02419""]",772.0,798.0
+Massachusetts,MA01124,Horn Pond Dam,Significant,High,MA03560,2.504,1,"[""MA01124"", ""MA03560""]",4049.0,3679.0
+Massachusetts,MA00880,Morse Reservoir Dam,Significant,High,MA00882,3.117,1,"[""MA00880"", ""MA00882""]",1698.0,1356.0
+Massachusetts,MA00273,Emerson Brook Dam,Low,Significant,MA03006,3.193,1,"[""MA00273"", ""MA03006""]",409.0,305.0
+Massachusetts,MA01110,Bleachery Dam,Low,Significant,MA00456,3.211,1,"[""MA01110"", ""MA00456""]",2642.0,1969.0
+Massachusetts,MA00171,Langwater Pond Dam,Significant,High,MA00785,3.227,1,"[""MA00171"", ""MA00785""]",731.0,500.0
+Massachusetts,MA00130,Murray Printing Company Dam,Low,Significant,MA00132,3.421,1,"[""MA00130"", ""MA00132""]",1068.0,1054.0
+Massachusetts,MA01018,Meetinghouse Pond Reservoir Dam,Significant,High,MA00641,3.495,1,"[""MA01018"", ""MA00641""]",639.0,1323.0
+Massachusetts,MA02522,Stringer Dam,Low,High,MA02785,3.833,2,"[""MA02522"", ""MA00580"", ""MA02785""]",1220.0,1208.0
+Massachusetts,MA00652,Brown Pond Dam,Low,Significant,MA00651,3.987,1,"[""MA00652"", ""MA00651""]",31.0,19.0
+Massachusetts,MA00014,Riceville Pond Dam,Low,Significant,MA00215,4.07,1,"[""MA00014"", ""MA00215""]",277.0,651.0
+Massachusetts,MA00881,Haynes Reservoir Dam,Significant,High,MA00882,4.157,1,"[""MA00881"", ""MA00882""]",1665.0,1356.0
+Massachusetts,MA03427,Woods Pond Dam,Low,Significant,MA00807,5.052,1,"[""MA03427"", ""MA00807""]",1547.0,787.0
+Massachusetts,MA03036,Leach Pond Dam,Low,Significant,MA00779,5.188,1,"[""MA03036"", ""MA00779""]",396.0,422.0
+Massachusetts,MA01234,Northborough Reservoir Dam,Significant,High,MA00996,5.589,1,"[""MA01234"", ""MA00996""]",1097.0,1096.0
+Massachusetts,MA03154,Assawompset Pond Dam,Low,Significant,MA00015,5.639,1,"[""MA03154"", ""MA00015""]",641.0,640.0
+Massachusetts,MA01269,Wade Lake Dam,Significant,High,MA00583,7.395,1,"[""MA01269"", ""MA00583""]",695.0,568.0
+Massachusetts,MA00916,Russell Mill Pond,Low,Significant,MA00907,7.412,2,"[""MA00916"", ""MA00915"", ""MA00907""]",1282.0,1496.0
+Massachusetts,MA00681,Rawson Hill Brook Dam,Significant,High,MA00996,7.452,2,"[""MA00681"", ""MA01234"", ""MA00996""]",958.0,1096.0
+Massachusetts,MA00496,Fitzgerald Lake Dam,Low,Significant,MA00493,8.757,1,"[""MA00496"", ""MA00493""]",449.0,341.0
+Massachusetts,MA00589,Quabbin Spillway,Low,Significant,MA00560,9.171,1,"[""MA00589"", ""MA00560""]",389.0,1086.0
+Massachusetts,MA00533,Wetstone Tobacco Company No. 3 Dam,Low,High,CT00279,10.225000000000001,2,"[""MA00533"", ""CT00278"", ""CT00279""]",1437.0,532.0
+Massachusetts,MA02947,Waseeka Sanctuary Dam,Low,Significant,MA03119,10.369,1,"[""MA02947"", ""MA03119""]",707.0,1132.0
+Massachusetts,MA01040,Johns Pond Dam,Low,Significant,MA01037,13.643,1,"[""MA01040"", ""MA01037""]",576.0,477.0
+Michigan,WI00875,Menominee,Low,High,MI00532,0.059,1,"[""WI00875"", ""MI00532""]",1127.0,1145.0
+Michigan,MI00101,Empire Mine Tertiary Pond Dam,Low,Significant,MI00810,2.486,1,"[""MI00101"", ""MI00810""]",2.0,14.0
+Michigan,MI00491,Plainwell Dam #1,Low,High,MI00522,2.685,1,"[""MI00491"", ""MI00522""]",657.0,581.0
+Michigan,MI00982,Carrier Creek Structure F,Low,High,MI00981,3.797,1,"[""MI00982"", ""MI00981""]",972.0,971.0
+Michigan,MI00783,Vhay Lake Dam,Low,Significant,MI00684,4.662,1,"[""MI00783"", ""MI00684""]",1730.0,1907.0
+Michigan,MI00411,Walker Creek Dam #1,Low,Significant,MI00655,4.742,1,"[""MI00411"", ""MI00655""]",349.0,446.0
+Michigan,MI00444,Lower Crystal Lake Dam,Low,Significant,MI00013,4.915,1,"[""MI00444"", ""MI00013""]",282.0,290.0
+Michigan,MI00019,Dingman Marsh Flooding Dam,Low,Significant,MI01513,5.907,1,"[""MI00019"", ""MI01513""]",188.0,450.0
+Michigan,MI00565,Gull Lake Dam,Low,Significant,MI00141,6.537,1,"[""MI00565"", ""MI00141""]",134.0,254.0
+Michigan,MI01961,Farwell & Pinehill Level Control Dam,Low,Significant,MI00124,8.505,1,"[""MI01961"", ""MI00124""]",189.0,145.0
+Michigan,MI00031,Lagrange Lake Dam,Significant,High,MI00035,8.999,1,"[""MI00031"", ""MI00035""]",373.0,832.0
+Michigan,MI00058,Fenton Water Dam,Significant,High,MI00062,9.194,1,"[""MI00058"", ""MI00062""]",1802.0,787.0
+Michigan,MI00069,Misteguay Creek 3a,Low,High,MI00067,9.991,1,"[""MI00069"", ""MI00067""]",102.0,70.0
+Michigan,MI00521,Alverno,Low,High,MI00520,12.632,1,"[""MI00521"", ""MI00520""]",434.0,773.0
+Michigan,MI00392,Iron Lake Dam,Low,High,MI00588,12.994,1,"[""MI00392"", ""MI00588""]",105.0,374.0
+Michigan,MI00497,Ceresco Dam,Low,Significant,MI00299,14.998,1,"[""MI00497"", ""MI00299""]",218.0,529.0
+Michigan,MI00380,Shiawassee Town Dam,Low,Significant,MI00379,17.725,1,"[""MI00380"", ""MI00379""]",123.0,2258.0
+Michigan,MI00253,Holly Dam,Significant,High,MI00062,18.332,2,"[""MI00253"", ""MI00058"", ""MI00062""]",1467.0,787.0
+Michigan,MI00043,Mckays Dam,Low,High,MI00622,19.769,1,"[""MI00043"", ""MI00622""]",207.0,215.0
+Michigan,MI00104,Misteguay Creek 2a,Low,High,MI00067,22.356,2,"[""MI00104"", ""MI00069"", ""MI00067""]",168.0,70.0
+Michigan,MI00694,Braemar Lake Dam,Low,High,MI00062,24.336,3,"[""MI00694"", ""MI00253"", ""MI00058"", ""MI00062""]",867.0,787.0
+Michigan,MI00092,Bowen Mill Dam,Low,High,MI00522,32.903,1,"[""MI00092"", ""MI00522""]",584.0,581.0
+Michigan,MI00441,Loch Erin Dam,Significant,High,MI00594,36.21,1,"[""MI00441"", ""MI00594""]",152.0,317.0
+Michigan,MI00706,Lake Camelot Dam,Low,High,MI02675,44.643,1,"[""MI00706"", ""MI02675""]",292.0,199.0
+Michigan,MI00551,St Louis,Significant,High,MI02675,60.377,1,"[""MI00551"", ""MI02675""]",510.0,199.0
+Michigan,MI00642,Delta Creek Pool Dam,Low,High,MI00377,87.971,1,"[""MI00642"", ""MI00377""]",0.0,388.0
+Minnesota,MN00163,Eagle Lake,Low,Significant,MN00165,6.877,1,"[""MN00163"", ""MN00165""]",36.0,43.0
+Minnesota,MN00185,Portage Lake,Low,Significant,MN00234,7.117,1,"[""MN00185"", ""MN00234""]",786.0,338.0
+Minnesota,MN00186,Potato Lake,Low,Significant,MN00234,8.731,1,"[""MN00186"", ""MN00234""]",726.0,338.0
+Minnesota,MN00549,Rum River,Low,Significant,MN00507,9.644,1,"[""MN00549"", ""MN00507""]",1296.0,1008.0
+Minnesota,MN00364,Mayowood Lake,Low,Significant,MN00515,9.867,1,"[""MN00364"", ""MN00515""]",1223.0,922.0
+Minnesota,MN00611,Boulder Lake Main Dam,Low,High,MN00612,10.949,1,"[""MN00611"", ""MN00612""]",128.0,47.0
+Minnesota,MN00576,Reservation Dam,Low,High,MN00577,11.678,1,"[""MN00576"", ""MN00577""]",0.0,13.0
+Minnesota,MN00209,Otter Tail Lake,Low,Significant,MN00202,12.077,1,"[""MN00209"", ""MN00202""]",199.0,75.0
+Minnesota,MN00366,Rice Lake,Low,Significant,MN00520,13.052,1,"[""MN00366"", ""MN00520""]",259.0,1023.0
+Minnesota,MN01138,Pomme De Terre,Low,Significant,MN00028,13.273,1,"[""MN01138"", ""MN00028""]",10.0,54.0
+Minnesota,MN01611,French Lake,Low,Significant,MN00354,15.608,1,"[""MN01611"", ""MN00354""]",147.0,167.0
+Minnesota,MN00613,Wild Rice Lake Main Dam,Low,High,MN00614,16.487,1,"[""MN00613"", ""MN00614""]",82.0,51.0
+Minnesota,MN00253,Glenwood 26,Low,Significant,MN00559,17.397,1,"[""MN00253"", ""MN00559""]",40.0,107.0
+Minnesota,MN00206,Dead Lake East,Low,Significant,MN00202,29.652,2,"[""MN00206"", ""MN00209"", ""MN00202""]",97.0,75.0
+Minnesota,MN00201,Ten Mile Lake,Low,Significant,MN00028,30.134999999999998,2,"[""MN00201"", ""MN01138"", ""MN00028""]",23.0,54.0
+Minnesota,MN00499,Peltier Lake,Low,Significant,MN00590,67.626,1,"[""MN00499"", ""MN00590""]",375.0,1175.0
+Minnesota,MN00565,Bald Eagle Lake,Low,Significant,MN00590,77.051,2,"[""MN00565"", ""MN00499"", ""MN00590""]",988.0,1175.0
+Minnesota,MN00063,Little Kandiyohi Lake,Low,Significant,MN00158,80.063,1,"[""MN00063"", ""MN00158""]",72.0,489.0
+Minnesota,MN00402,Deer Lake,Low,Significant,MN00507,87.078,1,"[""MN00402"", ""MN00507""]",123.0,1008.0
+Minnesota,MN00403,Little Waverly Lake,Low,Significant,MN00507,101.978,1,"[""MN00403"", ""MN00507""]",85.0,1008.0
+Minnesota,MN00407,Eagle Lake,Low,Significant,MN00507,110.102,1,"[""MN00407"", ""MN00507""]",67.0,1008.0
+Minnesota,MN00159,Winsted Lake,Low,Significant,MN00507,111.633,1,"[""MN00159"", ""MN00507""]",99.0,1008.0
+Minnesota,MN00528,South Stanchfield Lake,Low,Significant,MN00507,138.348,2,"[""MN00528"", ""MN00549"", ""MN00507""]",50.0,1008.0
+Mississippi,MS03956,Ms03956 Lake Dam,Low,Significant,MS03696,0.013,1,"[""MS03956"", ""MS03696""]",31.0,31.0
+Mississippi,MS03702,Rainbow Lakes # 4 Dam,Low,High,MS03699,0.049,1,"[""MS03702"", ""MS03699""]",153.0,152.0
+Mississippi,MS03447,Kickapoo Lake Number 2a Dam,Low,High,MS01713,0.261,1,"[""MS03447"", ""MS01713""]",65.0,62.0
+Mississippi,MS02673,B Hardy Pond Dam,Low,High,MS02667,0.399,1,"[""MS02673"", ""MS02667""]",332.0,334.0
+Missouri,MO30355,Turkey Creek Dam #2,Low,High,MO30357,0.199,1,"[""MO30355"", ""MO30357""]",50.0,46.0
+Missouri,MO31724,Koepke Lake Dam South,Significant,High,MO30515,0.282,1,"[""MO31724"", ""MO30515""]",33.0,37.0
+Missouri,MO12101,Sielfleisch Dam,Significant,High,MO31276,0.387,1,"[""MO12101"", ""MO31276""]",44.0,42.0
+Missouri,MO31852,Seven Lakes Dam #4,Low,High,MO30347,0.432,1,"[""MO31852"", ""MO30347""]",140.0,140.0
+Missouri,MO31612,Burton Duenke Dam #6,Low,High,MO31713,0.576,1,"[""MO31612"", ""MO31713""]",169.0,167.0
+Missouri,MO10398,Milan Lake Dam South,Low,High,MO11093,1.782,1,"[""MO10398"", ""MO11093""]",19.0,7.0
+Missouri,MO41001,Lake Lotawana Sediment Pond Dam,Significant,High,MO20040,3.088,1,"[""MO41001"", ""MO20040""]",458.0,105.0
+Missouri,MO30105,Cedar Lake Dam,Low,High,MO30157,15.383,1,"[""MO30105"", ""MO30157""]",120.0,48.0
+Missouri,MO40032,Strobel Lake Dam,Low,High,MO40042,23.742,1,"[""MO40032"", ""MO40042""]",6.0,29.0
+Missouri,MO40187,Walnut Glen Lake Dam,Significant,High,MO30197,125.01,1,"[""MO40187"", ""MO30197""]",34.0,38.0
+Montana,MT01172,Wyant Lake,Low,High,MT01173,0.594,1,"[""MT01172"", ""MT01173""]",35.0,58.0
+Montana,MT00059,Hook #55,Low,Significant,MT01764,0.907,1,"[""MT00059"", ""MT01764""]",9.0,9.0
+Montana,MT00822,Tub Lake Dam,Significant,High,MT00820,1.048,1,"[""MT00822"", ""MT00820""]",4.0,4.0
+Montana,MT00653,Lebo #2 Ne Dam,Significant,High,MT00073,1.409,1,"[""MT00653"", ""MT00073""]",11.0,11.0
+Montana,MT00480,Hays,Low,Significant,MT01239,1.9,1,"[""MT00480"", ""MT01239""]",9.0,9.0
+Montana,MT03044,Bum Lamb,Low,Significant,MT02403,2.385,1,"[""MT03044"", ""MT02403""]",26.0,31.0
+Montana,MT00868,Basin Creek Dam #2,Significant,High,MT00374,2.571,1,"[""MT00868"", ""MT00374""]",38.0,82.0
+Montana,MT03860,Deadmans Basin Water Supply Canal Storage Reservoir #2,Low,Significant,MT03861,2.83,1,"[""MT03860"", ""MT03861""]",23.0,22.0
+Montana,MT02275,Claribell #5,Low,Significant,MT01239,2.874,1,"[""MT02275"", ""MT01239""]",10.0,9.0
+Montana,MT00481,Binion #4,Low,Significant,MT01239,3.767,1,"[""MT00481"", ""MT01239""]",9.0,9.0
+Montana,MT03671,Onion Head,Low,Significant,MT03207,8.831,1,"[""MT03671"", ""MT03207""]",0.0,22.0
+Montana,MT03279,Thiellis,Low,High,MT00001,41.888,1,"[""MT03279"", ""MT00001""]",36.0,33.0
+Nevada,NV00193,Duck Creek West Dam,Low,High,NV00194,0.103,1,"[""NV00193"", ""NV00194""]",12.0,12.0
+Nevada,NV00023,Wall Creek Dam Upper,Low,Significant,NV00022,9.566,1,"[""NV00023"", ""NV00022""]",0.0,4.0
+Nevada,NV00068,Hobart Creek Reservoir Dam,Significant,High,NV10472,22.13,1,"[""NV00068"", ""NV10472""]",4.0,720.0
+Nevada,NV00108,Crittenden Dam,Low,Significant,NV00109,36.007,1,"[""NV00108"", ""NV00109""]",2.0,1.0
+Nevada,NV10850,Tcr Spring Creek Dam,Low,High,ID00233,61.21,1,"[""NV10850"", ""ID00233""]",18.0,4.0
+New Hampshire,NH00067,Cheshire Mills,Significant,High,NH02080,0.053,1,"[""NH00067"", ""NH02080""]",166.0,160.0
+New Hampshire,NH01011,Pawtuckaway Lake/ Drowns Dike,Low,Significant,NH00136,0.09,1,"[""NH01011"", ""NH00136""]",187.0,187.0
+New Hampshire,NH00524,New Pond Dam,Low,Significant,NH00331,0.153,1,"[""NH00524"", ""NH00331""]",135.0,121.0
+New Hampshire,NH00377,Pembroke,Low,High,NH00023,0.224,1,"[""NH00377"", ""NH00023""]",752.0,646.0
+New Hampshire,NH01004,Dole Reservoir Dike,Significant,High,NH00143,0.233,1,"[""NH01004"", ""NH00143""]",1101.0,1099.0
+New Hampshire,NH00184,Ballard Pond Upper Dam,Low,Significant,NH00183,0.276,1,"[""NH00184"", ""NH00183""]",1287.0,1307.0
+New Hampshire,NH00027,Arlington Mill Res Evergreen Dike,Significant,High,NH00028,0.35,1,"[""NH00027"", ""NH00028""]",1374.0,1329.0
+New Hampshire,NH00062,Silver Lake Dam,Low,High,NH00094,0.646,1,"[""NH00062"", ""NH00094""]",33.0,31.0
+New Hampshire,NH00190,Upper Mountain Lake Dam,Low,Significant,NH00195,0.872,1,"[""NH00190"", ""NH00195""]",226.0,242.0
+New Hampshire,NH00098,Contoocook Lake Dam,Low,Significant,NH00733,1.52,1,"[""NH00098"", ""NH00733""]",630.0,541.0
+New Hampshire,NH02746,Wildlife Pond Dam,Low,Significant,NH00810,1.859,1,"[""NH02746"", ""NH00810""]",195.0,160.0
+New Hampshire,NH00236,Millen Lake Dam,Significant,High,NH00237,3.013,1,"[""NH00236"", ""NH00237""]",139.0,166.0
+New Hampshire,NH00324,Rockwood Pond Dam,Low,Significant,NH01096,3.133,1,"[""NH00324"", ""NH01096""]",406.0,468.0
+New Hampshire,NH00569,Dan Hole River Dam,Significant,High,NH00819,3.182,1,"[""NH00569"", ""NH00819""]",163.0,209.0
+New Hampshire,NH00339,Nubanusit Lake Dam,Significant,High,NH00065,4.788,1,"[""NH00339"", ""NH00065""]",204.0,177.0
+New Hampshire,NH01103,Riverdale Dam,Low,Significant,NH00020,5.265,1,"[""NH01103"", ""NH00020""]",775.0,1020.0
+New Hampshire,NH00383,Pearly Pond Dam,Low,High,NH00382,5.347,1,"[""NH00383"", ""NH00382""]",208.0,174.0
+New Hampshire,NH00884,Perkins Pond Dam,Low,Significant,NH00886,5.675,1,"[""NH00884"", ""NH00886""]",281.0,194.0
+New Hampshire,NH00376,Big Dan Hole Pond Dam,Significant,High,NH00819,7.407,2,"[""NH00376"", ""NH00569"", ""NH00819""]",212.0,209.0
+New Hampshire,NH00119,Grafton Pond Dam,Low,Significant,NH00269,7.869,1,"[""NH00119"", ""NH00269""]",90.0,219.0
+New Hampshire,NH00015,Lochmere,Low,Significant,NH00882,8.487,1,"[""NH00015"", ""NH00882""]",745.0,978.0
+New Hampshire,NH00353,Kingswood Lake Dam,Low,Significant,NH00222,10.493,1,"[""NH00353"", ""NH00222""]",145.0,267.0
+New Hampshire,NH00367,Knowles Pond Dam,Low,Significant,NH83010,10.721,1,"[""NH00367"", ""NH83010""]",458.0,527.0
+New Hampshire,NH00273,Baltic Mills Dam,Low,Significant,NH01068,11.589,1,"[""NH00273"", ""NH01068""]",573.0,1026.0
+New Hampshire,NH00242,Daniels Lake Dam,Low,Significant,NH00020,11.639,1,"[""NH00242"", ""NH00020""]",205.0,1020.0
+New Hampshire,NH00915,Marston Finn Conservation Dam,Low,Significant,MA00839,12.979,1,"[""NH00915"", ""MA00839""]",403.0,2484.0
+New Hampshire,NH00787,Waumbek Dam,Low,Significant,NH00316,14.262,1,"[""NH00787"", ""NH00316""]",275.0,1059.0
+New Hampshire,NH00017,Rollins Pond Dam,Low,Significant,NH02884,14.456,1,"[""NH00017"", ""NH02884""]",95.0,199.0
+New Hampshire,NH00323,Rowe Dam,Low,Significant,NH00316,15.597000000000001,2,"[""NH00323"", ""NH00787"", ""NH00316""]",245.0,1059.0
+New Hampshire,NH00029,Arlington Mills Res West Dike,Low,Significant,MA00178,15.625,1,"[""NH00029"", ""MA00178""]",1292.0,2970.0
+New Hampshire,NH00215,Lower Beech Pond Dam,Low,High,NH00819,16.691,1,"[""NH00215"", ""NH00819""]",88.0,209.0
+New Hampshire,NH00438,Onway Lake Dam,Low,Significant,NH03821,20.193,1,"[""NH00438"", ""NH03821""]",568.0,194.0
+New Hampshire,NH00482,Perkins Pond Marsh Dam,Low,Significant,NH00020,21.164,1,"[""NH00482"", ""NH00020""]",209.0,1020.0
+New Hampshire,NH01069,High View Wildlife Pond Dam,Low,Significant,NH00810,22.959,1,"[""NH01069"", ""NH00810""]",212.0,160.0
+New Hampshire,NH01030,Socha Dam,Low,Significant,NH03821,31.279,1,"[""NH01030"", ""NH03821""]",186.0,194.0
+New Hampshire,NH00922,Canaan Street Lake Dam,Low,Significant,NH01068,34.095,2,"[""NH00922"", ""NH00273"", ""NH01068""]",260.0,1026.0
+New Hampshire,NH00472,Freeses Pond Dam,Low,Significant,NH03821,35.117,1,"[""NH00472"", ""NH03821""]",255.0,194.0
+New Hampshire,NH00461,Reservoir Pond Dam,Low,Significant,NH01068,42.072,2,"[""NH00461"", ""NH00273"", ""NH01068""]",13.0,1026.0
+New Hampshire,NH00462,Cummins Pond Dam,Low,Significant,NH01068,42.575,2,"[""NH00462"", ""NH00273"", ""NH01068""]",16.0,1026.0
+New Jersey,NJ00922,Saipe Lake Dam,Significant,High,NJ00583,0.332,1,"[""NJ00922"", ""NJ00583""]",1439.0,1340.0
+New Jersey,NJ00477,New Jersey No Name # 21 Dam,Low,Significant,NJ00478,0.549,1,"[""NJ00477"", ""NJ00478""]",132.0,64.0
+New Jersey,NJ00967,Kenilworth #2 (Flamingo Road) Dam,Low,Significant,NJ00408,0.589,1,"[""NJ00967"", ""NJ00408""]",520.0,541.0
+New Jersey,NJ00029,Lake Arcadia Dam #2,Significant,High,NJ00225,0.82,1,"[""NJ00029"", ""NJ00225""]",1920.0,2203.0
+New Jersey,NJ00417,Birchwood Lake Dam,Significant,High,NJ00416,0.959,1,"[""NJ00417"", ""NJ00416""]",1095.0,912.0
+New Jersey,NJ00499,Johnson Lake Dam,Low,High,NJ00325,1.554,1,"[""NJ00499"", ""NJ00325""]",289.0,173.0
+New Jersey,NJ01030,Oxycocus East Dike #1,Low,Significant,NJ00057,1.596,1,"[""NJ01030"", ""NJ00057""]",2403.0,2532.0
+New Jersey,NJ00456,Lahaway Plantation Dam,Low,High,NJ00455,1.699,1,"[""NJ00456"", ""NJ00455""]",243.0,158.0
+New Jersey,NJ00412,New Camp Site Dam,Low,High,NJ00410,1.931,1,"[""NJ00412"", ""NJ00410""]",2135.0,2263.0
+New Jersey,NJ00811,Wildwood Dike,Low,Significant,NJ01026,2.196,1,"[""NJ00811"", ""NJ01026""]",1398.0,1018.0
+New Jersey,NJ00894,Matrix Detention Basin,Low,Significant,NJ00188,2.255,1,"[""NJ00894"", ""NJ00188""]",452.0,614.0
+New Jersey,NJ00031,Hidden Valley Lake Dam,Significant,High,NJ00019,2.457,1,"[""NJ00031"", ""NJ00019""]",470.0,368.0
+New Jersey,NJ00104,Lake Sycamore Dam,Low,Significant,NJ00038,2.509,1,"[""NJ00104"", ""NJ00038""]",378.0,328.0
+New Jersey,NJ00423,Braddocks Mill Dam,Significant,High,NJ00424,2.558,1,"[""NJ00423"", ""NJ00424""]",1159.0,1339.0
+New Jersey,NJ00418,Lower Aetna Lake Dam,Significant,High,NJ00416,2.559,2,"[""NJ00418"", ""NJ00417"", ""NJ00416""]",1441.0,912.0
+New Jersey,NJ00435,Kandle Lake Dam,Significant,High,NJ00433,2.56,1,"[""NJ00435"", ""NJ00433""]",922.0,1019.0
+New Jersey,NJ00037,Woodmere Dam,Low,Significant,NJ00064,2.621,1,"[""NJ00037"", ""NJ00064""]",116.0,99.0
+New Jersey,NJ00585,Patcong Lake Dam,Low,Significant,NJ00960,2.629,1,"[""NJ00585"", ""NJ00960""]",668.0,463.0
+New Jersey,NJ00693,Upper Lummis Pond Dam,Low,Significant,NJ00069,2.976,1,"[""NJ00693"", ""NJ00069""]",177.0,135.0
+New Jersey,NJ00106,Camp Karney Dam,Low,Significant,NJ00108,2.981,1,"[""NJ00106"", ""NJ00108""]",652.0,574.0
+New Jersey,NJ00097,Waddill Lake Dam,Significant,High,NJ00092,3.119,1,"[""NJ00097"", ""NJ00092""]",1645.0,1409.0
+New Jersey,NJ00420,Upper Aetna Lake Dam,Significant,High,NJ00416,3.406,3,"[""NJ00420"", ""NJ00418"", ""NJ00417"", ""NJ00416""]",1583.0,912.0
+New Jersey,NJ00730,Emma Lake Dam,Low,Significant,NJ00336,3.468,1,"[""NJ00730"", ""NJ00336""]",609.0,936.0
+New Jersey,NJ00502,Deer Park Pond Dam,Significant,High,NJ00277,3.512,1,"[""NJ00502"", ""NJ00277""]",583.0,904.0
+New Jersey,NJ00061,Holiday Lake Dam,Low,Significant,NJ00057,4.518000000000001,2,"[""NJ00061"", ""NJ01030"", ""NJ00057""]",1830.0,2532.0
+New Jersey,NJ00331,Kopycinski Pond Dam,Low,High,NJ00774,4.713,1,"[""NJ00331"", ""NJ00774""]",554.0,454.0
+New Jersey,NJ00276,Upper Waterloo Lake Dam,Low,High,NJ00277,5.733,1,"[""NJ00276"", ""NJ00277""]",299.0,904.0
+New Jersey,NJ00309,Cozy Lake Dam,Low,High,NJ00333,5.977,1,"[""NJ00309"", ""NJ00333""]",619.0,153.0
+New Jersey,NJ00335,Green Pond Reservoir Dam,Low,High,NJ00002 ,6.447,1,"[""NJ00335"", ""NJ00002 ""]",198.0,1225.0
+New Jersey,NJ00319,Camp Nyoda Dam,Significant,High,NJ00333,6.479,2,"[""NJ00319"", ""NJ00309"", ""NJ00333""]",690.0,153.0
+New Jersey,NJ00281,Moose Pac Lake Dam,Significant,High,NJ00333,6.965,1,"[""NJ00281"", ""NJ00333""]",651.0,153.0
+New Jersey,NJ00218,Imlaystown Lake Dam,Significant,High,NJ00308,7.227,1,"[""NJ00218"", ""NJ00308""]",529.0,744.0
+New Jersey,NJ00670,Jefferson Lake Dike,Low,High,NJ00277,7.749,2,"[""NJ00670"", ""NJ00276"", ""NJ00277""]",98.0,904.0
+New Jersey,NJ00707,New Jersey No Name # 107 Dam,Low,Significant,NJ00046,9.061,1,"[""NJ00707"", ""NJ00046""]",1.0,0.0
+New Jersey,NJ00536,Dawns Dam,Low,High,NJ00308,10.737,2,"[""NJ00536"", ""NJ00218"", ""NJ00308""]",187.0,744.0
+New Jersey,NJ00454,Red Valley Dam,Significant,High,NJ00308,11.806000000000001,2,"[""NJ00454"", ""NJ00218"", ""NJ00308""]",165.0,744.0
+New Jersey,NJ00171,Swartswood Lake Dam,Low,Significant,NJ00170,14.188,1,"[""NJ00171"", ""NJ00170""]",125.0,502.0
+New Mexico,NM00297,Jaritas Dam No. 2,Low,High,NM00661,14.841,1,"[""NM00297"", ""NM00661""]",0.0,16.0
+New York,NY00975,Pine Meadow Brook Dam,Low,Significant,NY00091,0.273,1,"[""NY00975"", ""NY00091""]",455.0,464.0
+New York,NY16220,Monhagen Lake Dam,Significant,High,NY00070,0.316,1,"[""NY16220"", ""NY00070""]",2040.0,2046.0
+New York,NY01359,Burden Pond Dam,Low,Significant,NY13738,0.379,1,"[""NY01359"", ""NY13738""]",409.0,357.0
+New York,NY00062,Middle Warwick Dam,Low,High,NY00059,0.383,1,"[""NY00062"", ""NY00059""]",1329.0,1347.0
+New York,NY01616,Clover Lake Estates Dam,Low,Significant,NY13918,0.72,1,"[""NY01616"", ""NY13918""]",126.0,125.0
+New York,NY01310,Harold Toppel Dam,Low,Significant,NY00732,0.729,1,"[""NY01310"", ""NY00732""]",173.0,194.0
+New York,NY00859,Clark-Lawall Marsh Dam,Low,Significant,NY00447,0.961,1,"[""NY00859"", ""NY00447""]",140.0,118.0
+New York,NY00025,Upper Wee-Wah Lake Dam,Low,High,NY00023,1.184,1,"[""NY00025"", ""NY00023""]",866.0,867.0
+New York,NY01413,White Hollow Dam,Significant,High,NY01343,1.216,1,"[""NY01413"", ""NY01343""]",379.0,370.0
+New York,NY12196,Fowler #7 - Dam No. 1,Low,Significant,NY01241,1.264,1,"[""NY12196"", ""NY01241""]",937.0,969.0
+New York,NY01532,Second Reservoir Dam,Significant,High,NY01531,1.588,1,"[""NY01532"", ""NY01531""]",915.0,1361.0
+New York,NY00014,Tuxedo Lake Dam,Significant,High,NY00023,1.831,2,"[""NY00014"", ""NY00025"", ""NY00023""]",854.0,867.0
+New York,NY01430,Third Reservoir Spillway and Dam,Significant,High,NY01531,2.372,2,"[""NY01430"", ""NY01532"", ""NY01531""]",644.0,1361.0
+New York,NY00716,Genegantslet Creek Project Dam 2a,Significant,High,NY00771,2.441,1,"[""NY00716"", ""NY00771""]",282.0,264.0
+New York,NY01525,Lake Skannatati Dams A B & C,Low,High,NY00058,2.498,1,"[""NY01525"", ""NY00058""]",67.0,275.0
+New York,NY00311,Stillwater Pond Dam,Low,High,NY00427,2.503,1,"[""NY00311"", ""NY00427""]",203.0,272.0
+New York,NY16179,Hollowbrook Golf Club Pond #2 Dam,Low,Significant,NY14177,2.578,1,"[""NY16179"", ""NY14177""]",640.0,385.0
+New York,NY01516,New Mill Pond Dam,Low,Significant,NY14092,2.588,1,"[""NY01516"", ""NY14092""]",476.0,434.0
+New York,NY01570,Gananda Golf Course Dam,Low,Significant,NY14876,2.622,1,"[""NY01570"", ""NY14876""]",371.0,291.0
+New York,NY01101,Arrow Park Rec Dam,Low,High,NY01453,2.774,1,"[""NY01101"", ""NY01453""]",104.0,306.0
+New York,NY00385,Newton Falls Stabilization Pond #4 Dam,Low,High,NY00762,2.952,1,"[""NY00385"", ""NY00762""]",28.0,44.0
+New York,NY00491,Lake Askoti Dam,Low,High,NY00058,3.011,2,"[""NY00491"", ""NY01525"", ""NY00058""]",64.0,275.0
+New York,NY00143,Feeder Dam,Low,Significant,NY00140,3.445,1,"[""NY00143"", ""NY00140""]",584.0,565.0
+New York,NY00531,Kelso Brook Dam,Low,Significant,NY13305,3.849,1,"[""NY00531"", ""NY13305""]",159.0,155.0
+New York,NY00841,Mills Mills Dam,Low,Significant,NY00461,3.931,1,"[""NY00841"", ""NY00461""]",151.0,126.0
+New York,NY00017,Treadwell Mills,Significant,High,NY00262,4.093,1,"[""NY00017"", ""NY00262""]",1150.0,1119.0
+New York,NY00916,Minerva Lake Dam,Low,Significant,NY13305,5.386,1,"[""NY00916"", ""NY13305""]",171.0,155.0
+New York,NY00836,Philmont Reservoir Dam,Significant,High,NY00847,5.451,1,"[""NY00836"", ""NY00847""]",544.0,554.0
+New York,NY00806,Lake Edward Dam,Low,High,NY00166,7.355,1,"[""NY00806"", ""NY00166""]",61.0,138.0
+New York,NY00818,Engleville Pond Dam,Low,Significant,NY12691,8.596,1,"[""NY00818"", ""NY12691""]",130.0,135.0
+New York,NY00728,Henry Becker Pond Dam,Low,Significant,NY00461,32.343,1,"[""NY00728"", ""NY00461""]",126.0,126.0
+New York,NY00676,Iroquois,Significant,High,NY01437,34.149,1,"[""NY00676"", ""NY01437""]",59.0,5.0
+New York,NY00494,Camp Weona Dam,Low,Significant,NY00461,34.705,1,"[""NY00494"", ""NY00461""]",160.0,126.0
+North Carolina,NC00878,Wake Stone Dam,Low,Significant,NC00871,0.061,1,"[""NC00878"", ""NC00871""]",573.0,581.0
+North Carolina,NC01429,Deaver Millpond Dam,Low,Significant,NC01157,0.097,1,"[""NC01429"", ""NC01157""]",8.0,7.0
+North Carolina,NC01422,Glossen Lake Dam #3,Low,High,NC01395,0.188,1,"[""NC01422"", ""NC01395""]",200.0,165.0
+North Carolina,NC05040,Bill Millis Dam,Low,High,NC00179,0.262,1,"[""NC05040"", ""NC00179""]",249.0,222.0
+North Carolina,NC00578,Vinson Lake Dam,Low,Significant,NC04963,0.3,1,"[""NC00578"", ""NC04963""]",69.0,68.0
+North Carolina,NC00765,Harris Lake Dam #2,Low,High,NC00764,0.338,1,"[""NC00765"", ""NC00764""]",50.0,47.0
+North Carolina,NC04570,Snyder Dam,Low,High,NC00873,0.389,1,"[""NC04570"", ""NC00873""]",1259.0,1046.0
+North Carolina,NC00116,Foote Mineral Tailings Dam,Low,High,NC00127,0.417,1,"[""NC00116"", ""NC00127""]",86.0,89.0
+North Carolina,NC01380,Boot Lake Dam,Significant,High,NC00190,0.472,1,"[""NC01380"", ""NC00190""]",310.0,283.0
+North Carolina,NC01446,Babcock Lake Dam,Low,High,NC00994,0.504,1,"[""NC01446"", ""NC00994""]",1178.0,1096.0
+North Carolina,NC00617,Clapp Lake Dam,Low,High,NC00619,0.56,1,"[""NC00617"", ""NC00619""]",113.0,112.0
+North Carolina,NC01252,Taylor Lake Dam,Low,Significant,NC01901,0.59,1,"[""NC01252"", ""NC01901""]",261.0,244.0
+North Carolina,NC00010,Roberts Lake Dam,Significant,High,NC00007,0.593,1,"[""NC00010"", ""NC00007""]",126.0,118.0
+North Carolina,NC00440,Colonial Country Club Dam Middle,Low,High,NC00439,0.594,1,"[""NC00440"", ""NC00439""]",287.0,265.0
+North Carolina,NC04514,Lipscomb Pond Dam,Low,Significant,NC04599,0.711,1,"[""NC04514"", ""NC04599""]",117.0,75.0
+North Carolina,NC00303,Janita Lake Dam Lower,Low,High,NC06603,0.877,1,"[""NC00303"", ""NC06603""]",469.0,287.0
+North Carolina,NC00902,Fenner Lake Dam,Low,High,NC00924,0.885,1,"[""NC00902"", ""NC00924""]",52.0,52.0
+North Carolina,NC00441,Colonial Country Club Dam Upper,Low,High,NC00439,0.9159999999999999,2,"[""NC00441"", ""NC00440"", ""NC00439""]",291.0,265.0
+North Carolina,NC01377,Tarheel Lake Dam,Significant,High,NC00191,1.153,1,"[""NC01377"", ""NC00191""]",280.0,231.0
+North Carolina,NC05908,Duncan Dam,Low,High,NC00051,1.386,1,"[""NC05908"", ""NC00051""]",102.0,78.0
+North Carolina,NC01206,Gossett Lake Dam,Significant,High,NC02617,1.515,1,"[""NC01206"", ""NC02617""]",59.0,47.0
+North Carolina,NC04867,Walden Pond Dam #1,Low,High,NC06019,1.667,1,"[""NC04867"", ""NC06019""]",758.0,517.0
+North Carolina,NC02487,Lye Dam,Significant,High,NC00865,1.705,1,"[""NC02487"", ""NC00865""]",542.0,406.0
+North Carolina,NC00674,Benbow Lake Dam,Low,High,NC00604,1.737,1,"[""NC00674"", ""NC00604""]",380.0,280.0
+North Carolina,NC05226,Upper Zoo Dam,Low,High,NC05150,1.818,1,"[""NC05226"", ""NC05150""]",97.0,91.0
+North Carolina,NC00740,Mccauley Lake Dam,Low,Significant,NC07298,2.011,1,"[""NC00740"", ""NC07298""]",172.0,133.0
+North Carolina,NC00450,Camp Nawaka Dam #1,Low,High,NC00449,2.681,1,"[""NC00450"", ""NC00449""]",232.0,188.0
+North Carolina,NC00978,Godwin Lake Dam,Low,Significant,NC00977,2.985,1,"[""NC00978"", ""NC00977""]",110.0,72.0
+North Carolina,NC02798,Pomona Quarry Dam Lower,Low,High,NC00695,3.132,1,"[""NC02798"", ""NC00695""]",1340.0,740.0
+North Carolina,NC00034,Sanders Lake Dam,Low,High,NC00028,3.445,1,"[""NC00034"", ""NC00028""]",722.0,693.0
+North Carolina,NC00476,Hewitt Lake Dam,Low,Significant,NC00478,3.465,1,"[""NC00476"", ""NC00478""]",39.0,18.0
+North Carolina,NC04526,Lakestone Village North Dam,Significant,High,NC00853,3.675,1,"[""NC04526"", ""NC00853""]",669.0,195.0
+North Carolina,NC01287,Kenmure Lake Dam,Significant,High,NC03011,3.918,1,"[""NC01287"", ""NC03011""]",807.0,863.0
+North Carolina,NC07876,Compton Lake Dam,Low,High,NC00773,4.041,1,"[""NC07876"", ""NC00773""]",183.0,58.0
+North Carolina,NC00326,Myers Lake Dam,Low,High,NC06602,4.484,1,"[""NC00326"", ""NC06602""]",617.0,265.0
+North Carolina,NC00616,Rocky River Reservoir Dam,Low,High,NC00618,4.761,1,"[""NC00616"", ""NC00618""]",89.0,113.0
+North Carolina,NC03229,Chamblee Dam,Low,Significant,NC00904,5.264,1,"[""NC03229"", ""NC00904""]",35.0,56.0
+North Carolina,NC03089,Twelve Oaks Pond Dam,Low,High,NC01202,5.388,1,"[""NC03089"", ""NC01202""]",774.0,937.0
+North Carolina,NC00886,Perry Lake Dam,Low,Significant,NC00989,5.565,1,"[""NC00886"", ""NC00989""]",163.0,450.0
+North Carolina,NC01081,Scotland Lake Dam,Low,High,NC00058,5.723,1,"[""NC01081"", ""NC00058""]",36.0,36.0
+North Carolina,NC00615,Wood Lake Dam,Low,High,NC00618,5.769,1,"[""NC00615"", ""NC00618""]",154.0,113.0
+North Carolina,NC03514,Arch Johnson Pond Dam,Low,High,NC00060,6.054,1,"[""NC03514"", ""NC00060""]",103.0,82.0
+North Carolina,NC00037,Barbour Pond Dam,Significant,High,NC01202,6.325,1,"[""NC00037"", ""NC01202""]",782.0,937.0
+North Carolina,NC00026,King Lake Dam,Low,High,NC01202,6.333,1,"[""NC00026"", ""NC01202""]",602.0,937.0
+North Carolina,NC00911,Bass Lake Dam,Low,Significant,NC00909,6.952,1,"[""NC00911"", ""NC00909""]",36.0,54.0
+North Carolina,NC00632,Shephard Lake Dam,Low,High,NC00655,7.17,1,"[""NC00632"", ""NC00655""]",479.0,585.0
+North Carolina,NC01086,Cameron Lake Dam,Low,High,NC00058,7.273,1,"[""NC01086"", ""NC00058""]",20.0,36.0
+North Carolina,NC00446,Worthville Lake Dam,Low,Significant,NC00445,7.349,1,"[""NC00446"", ""NC00445""]",201.0,370.0
+North Carolina,NC00648,Dewitt Lake Dam,Low,High,NC00646,7.682,1,"[""NC00648"", ""NC00646""]",74.0,16.0
+North Carolina,NC00991,Privette Lake Dam #2,Low,Significant,NC00904,7.87,1,"[""NC00991"", ""NC00904""]",37.0,56.0
+North Carolina,NC00647,Haywood Lake Dam,Low,High,NC00646,7.985,1,"[""NC00647"", ""NC00646""]",37.0,16.0
+North Carolina,NC01197,Williams Lake Dam,Low,Significant,NC01126,9.723,1,"[""NC01197"", ""NC01126""]",98.0,140.0
+North Carolina,NC06100,Central District Swm Dam,Low,High,NC06602,9.791,1,"[""NC06100"", ""NC06602""]",935.0,265.0
+North Carolina,NC00054,Mcgougan Lake Dam,Low,High,NC01202,11.456,1,"[""NC00054"", ""NC01202""]",452.0,937.0
+North Carolina,NC04812,Kaco-English Dam,Low,High,NC01202,12.741,1,"[""NC04812"", ""NC01202""]",550.0,937.0
+North Carolina,NC00813,Taylor Millpond Dam,Low,Significant,NC00808,13.412,1,"[""NC00813"", ""NC00808""]",8.0,7.0
+North Carolina,NC00731,Jones Dam,Low,High,NC00449,14.354,2,"[""NC00731"", ""NC00450"", ""NC00449""]",336.0,188.0
+North Carolina,NC01273,Love Pond Dam,Low,High,NC04262,14.932,1,"[""NC01273"", ""NC04262""]",61.0,88.0
+North Carolina,NC01089,Jones Lake Dam,Low,High,NC01087,15.01,1,"[""NC01089"", ""NC01087""]",62.0,22.0
+North Carolina,NC03833,Upper Ferree Dam,Low,High,NC00449,15.471,2,"[""NC03833"", ""NC00450"", ""NC00449""]",321.0,188.0
+North Carolina,NC01088,Saint Andrews College Lake Dam,Low,High,NC01087,15.51,2,"[""NC01088"", ""NC01089"", ""NC01087""]",57.0,22.0
+North Carolina,NC00582,Hunt Lake Dam,Low,High,NC00449,17.708,2,"[""NC00582"", ""NC00450"", ""NC00449""]",162.0,188.0
+North Carolina,NC03847,Liberty Wastewater Dam,Low,High,NC00618,20.141000000000002,2,"[""NC03847"", ""NC00616"", ""NC00618""]",209.0,113.0
+North Carolina,NC00948,Tull Millpond Dam,Low,High,NC00946,23.494,1,"[""NC00948"", ""NC00946""]",15.0,104.0
+North Carolina,NC00887,Hinnants Lake Dam,Low,Significant,NC00895,26.365,1,"[""NC00887"", ""NC00895""]",85.0,200.0
+North Carolina,NC02818,Williams Dam,Low,High,NC00449,27.953,2,"[""NC02818"", ""NC00450"", ""NC00449""]",238.0,188.0
+North Carolina,NC03094,Upchurch Milling Co. Dam,Low,High,NC01202,32.995,1,"[""NC03094"", ""NC01202""]",158.0,937.0
+North Carolina,NC00046,Mckiethan Lake,Low,High,NC01202,41.066,1,"[""NC00046"", ""NC01202""]",4.0,937.0
+North Carolina,NC00050,Lake Mcphaul Dam,Low,High,NC01202,51.016,1,"[""NC00050"", ""NC01202""]",61.0,937.0
+North Dakota,ND01115,Parrish Dam; Lloyd,Low,Significant,ND00248,4.852,1,"[""ND01115"", ""ND00248""]",25.0,9.0
+Ohio,OH00717,Hunters Run Structure No. 2,Significant,High,OH00718,2.557,1,"[""OH00717"", ""OH00718""]",1318.0,1373.0
+Ohio,OH00669,Lake Hodgson Dam,Significant,High,OH00481,24.746,1,"[""OH00669"", ""OH00481""]",1632.0,863.0
+Ohio,OH01969,Shilo Lake Dam,Low,Significant,OH01954,38.202,1,"[""OH01969"", ""OH01954""]",88.0,1548.0
+Ohio,OH03206,Fischer Lower Lake Dam,Low,Significant,OH02781,42.181,1,"[""OH03206"", ""OH02781""]",70.0,1295.0
+Ohio,OH00619,Spencer Lake - North Dam,Low,Significant,OH01954,55.868,1,"[""OH00619"", ""OH01954""]",54.0,1548.0
+Ohio,OH02054,R-Farm Lake Dam,Low,Significant,OH01954,63.739,1,"[""OH02054"", ""OH01954""]",174.0,1548.0
+Oklahoma,OK12576,Oknoname 027014,Low,Significant,OK12577,0.993,1,"[""OK12576"", ""OK12577""]",409.0,179.0
+Oklahoma,OK10453,Turkey Creek,Low,Significant,OK30259,2.489,1,"[""OK10453"", ""OK30259""]",976.0,833.0
+Oregon,OR00426,Pierson-Upper,Low,Significant,OR01933,1.133,1,"[""OR00426"", ""OR01933""]",152.0,138.0
+Oregon,OR00338,Parsnip Creek Reservoir,Low,Significant,OR00625,1.362,1,"[""OR00338"", ""OR00625""]",3.0,3.0
+Oregon,OR02196,Little Hyatt Dam,Low,High,OR00031,3.972,1,"[""OR02196"", ""OR00031""]",41.0,35.0
+Oregon,OR01340,Carroll Reservoir,Low,Significant,OR00198,6.203,1,"[""OR01340"", ""OR00198""]",94.0,137.0
+Oregon,OR00378,Antelope Flat (Crook),Low,Significant,OR00689,6.207,1,"[""OR00378"", ""OR00689""]",9.0,23.0
+Oregon,OR00546,Harriet Lake,Low,Significant,OR00544,6.307,1,"[""OR00546"", ""OR00544""]",8.0,13.0
+Oregon,OR00605,Elms Reservoir,Low,Significant,OR00020,7.725,1,"[""OR00605"", ""OR00020""]",5.0,15.0
+Oregon,OR00024,Whited Reservoir (Baker),Significant,High,OR00593,9.826,1,"[""OR00024"", ""OR00593""]",19.0,15.0
+Oregon,OR00293,Shaw Dam and Dikes (Union),Low,Significant,OR00677,11.37,1,"[""OR00293"", ""OR00677""]",13.0,9.0
+Oregon,OR00060,Murray Reservoir,Low,Significant,OR00020,14.817,1,"[""OR00060"", ""OR00020""]",7.0,15.0
+Oregon,OR00044,Long Creek Reservoir,Low,Significant,OR00020,15.492,1,"[""OR00044"", ""OR00020""]",16.0,15.0
+Oregon,OR00194,Murphy Dam,Low,High,OR00589,19.397,1,"[""OR00194"", ""OR00589""]",0.0,18.0
+Oregon,OR00365,Whistlers Bend,Low,High,OR00263,20.689,1,"[""OR00365"", ""OR00263""]",248.0,664.0
+Oregon,OR00300,Bull Run Lake Dam,Low,High,OR00327,22.488,1,"[""OR00300"", ""OR00327""]",3.0,19.0
+Oregon,OR00517,Stinking Water Creek,Significant,High,OR00082,67.403,1,"[""OR00517"", ""OR00082""]",1.0,6.0
+Oregon,OR00370,Hemlock Meadows Dam,Low,High,OR00263,80.548,1,"[""OR00370"", ""OR00263""]",0.0,664.0
+Pennsylvania,PA00098,Lake Watawga,Significant,High,PA00367,2.457,1,"[""PA00098"", ""PA00367""]",627.0,455.0
+Pennsylvania,PA00149,Gouldsboro Lake,Significant,High,PA00367,2.826,1,"[""PA00149"", ""PA00367""]",593.0,455.0
+Pennsylvania,PA01562,Muddy Run Recreation Dam,Low,High,PA00266,3.409,1,"[""PA01562"", ""PA00266""]",2.0,2.0
+Pennsylvania,PA01482,Pocono Mountain Water Forest,Significant,High,PA00414,4.071,1,"[""PA01482"", ""PA00414""]",105.0,46.0
+Pennsylvania,PA00628,Meadow Lake,Significant,High,PA00985,4.55,1,"[""PA00628"", ""PA00985""]",475.0,339.0
+Pennsylvania,PA01898,Gold Key Lake,Significant,High,PA00413,5.99,1,"[""PA01898"", ""PA00413""]",198.0,109.0
+Pennsylvania,PA00854,Holtwood,Low,High,MD00097,25.135,1,"[""PA00854"", ""MD00097""]",4.0,4.0
+Rhode Island,RI04131,Wakefield Pond,Low,Significant,CT00185,0.01,1,"[""RI04131"", ""CT00185""]",267.0,267.0
+Rhode Island,RI04384,Rocky Brook Reservoir,Significant,High,RI04331,0.39,1,"[""RI04384"", ""RI04331""]",1723.0,1690.0
+Rhode Island,RI03204,Indian Lake,Low,High,RI03201,3.283,1,"[""RI03204"", ""RI03201""]",1570.0,1588.0
+Rhode Island,RI04387,Barberville Pond,Significant,High,RI01401,4.271,1,"[""RI04387"", ""RI01401""]",796.0,561.0
+Rhode Island,RI03202,Great Swamp Goose Marsh,Low,Significant,RI02901,4.471,1,"[""RI03202"", ""RI02901""]",674.0,571.0
+Rhode Island,RI00301,Wallum Lake,Significant,High,RI00302,5.697,1,"[""RI00301"", ""RI00302""]",276.0,744.0
+Rhode Island,RI01104,Browning Mill Pond,Significant,High,RI01401,7.7509999999999994,2,"[""RI01104"", ""RI04387"", ""RI01401""]",859.0,561.0
+Rhode Island,RI04126,Dolly Pond,Low,Significant,RI03203,11.308,1,"[""RI04126"", ""RI03203""]",200.0,269.0
+Rhode Island,RI01102,Breakheart Pond,Low,High,RI01401,13.186,2,"[""RI01102"", ""RI04387"", ""RI01401""]",125.0,561.0
+Rhode Island,RI03702,Eisenhower Lake,Low,High,RI01401,15.049,2,"[""RI03702"", ""RI04387"", ""RI01401""]",32.0,561.0
+South Carolina,SCD00906,Harrison Small Pond Dam,Low,Significant,SCD00890,0.138,1,"[""SCD00906"", ""SCD00890""]",57.0,57.0
+South Carolina,SCD02830,Winfield Gillchrest Dam,Low,Significant,SCD01111,0.332,1,"[""SCD02830"", ""SCD01111""]",144.0,142.0
+South Carolina,SCD03331,Jc Petty Pond Dam,Low,Significant,SCD03332,0.432,1,"[""SCD03331"", ""SCD03332""]",229.0,214.0
+South Carolina,SCD04183,Kenny Bates Dam,Low,High,SCD03752,0.475,1,"[""SCD04183"", ""SCD03752""]",53.0,48.0
+South Carolina,SCD01702,Bessie Jumper Dam,Low,Significant,SCD01006,0.48,1,"[""SCD01702"", ""SCD01006""]",370.0,521.0
+South Carolina,SCD00987,Sweet Bay Pond Dam,Low,High,SCD00986,0.995,1,"[""SCD00987"", ""SCD00986""]",285.0,266.0
+South Carolina,SCD00392,Barnnets Pond Dam,Low,High,SCD04146,1.243,1,"[""SCD00392"", ""SCD04146""]",924.0,777.0
+South Carolina,SCD04190,Hickory Hill Plantation Dam 1,Low,High,SCD03752,1.374,2,"[""SCD04190"", ""SCD04183"", ""SCD03752""]",68.0,48.0
+South Carolina,SCD00877,Lake Trenton Dam,Significant,High,SCD04313,1.431,1,"[""SCD00877"", ""SCD04313""]",22.0,15.0
+South Carolina,SCD00991,Geiger Pond Dam,Low,High,SCD00986,1.458,2,"[""SCD00991"", ""SCD00987"", ""SCD00986""]",286.0,266.0
+South Carolina,SCD01635,Leonidas Dam,Low,High,SCD01636,1.526,1,"[""SCD01635"", ""SCD01636""]",206.0,186.0
+South Carolina,SCD04191,Hickory Hill Plantation Dam 2,Low,High,SCD03752,1.6440000000000001,3,"[""SCD04191"", ""SCD04190"", ""SCD04183"", ""SCD03752""]",92.0,48.0
+South Carolina,SCD02667,Hills No2 Pond Dam,Low,High,SCD02922,1.785,1,"[""SCD02667"", ""SCD02922""]",78.0,72.0
+South Carolina,SCD04225,Thelma Hill Pond Dam,Low,High,SCD02922,2.048,1,"[""SCD04225"", ""SCD02922""]",81.0,72.0
+South Carolina,SCD02018,Boyd Pond Dam,Low,High,SCD02007,2.136,1,"[""SCD02018"", ""SCD02007""]",102.0,63.0
+South Carolina,SCD02511,Dew Fresh Pond 2 Dam,Low,Significant,SCD02513,2.208,1,"[""SCD02511"", ""SCD02513""]",12.0,4.0
+South Carolina,SCD01633,Nick Vatis Dam,Significant,High,SCD01636,2.499,2,"[""SCD01633"", ""SCD01635"", ""SCD01636""]",220.0,186.0
+South Carolina,SCD01997,Tylers Pond Dam,Low,High,SCD02030,2.947,1,"[""SCD01997"", ""SCD02030""]",18.0,9.0
+South Carolina,SCD04161,Ta Dubose Dam 2,Low,High,SCD00832,3.747,1,"[""SCD04161"", ""SCD00832""]",80.0,59.0
+South Carolina,SCD04159,Norma S Grice Dam,Low,High,SCD00832,3.853,1,"[""SCD04159"", ""SCD00832""]",81.0,59.0
+South Carolina,SCD04160,Ta Dubose Dam 1,Low,High,SCD00832,4.087,2,"[""SCD04160"", ""SCD04161"", ""SCD00832""]",80.0,59.0
+South Carolina,SCD02407,Mcgirt's Millpond Dam,Significant,High,SCD02414,4.959,1,"[""SCD02407"", ""SCD02414""]",37.0,24.0
+South Carolina,SCD02829,Timber Lands Lake Dam,Low,High,SCD01103,5.509,1,"[""SCD02829"", ""SCD01103""]",91.0,135.0
+South Carolina,SCD02509,Dew Fresh Pond 1 Dam,Low,Significant,SCD02513,6.1850000000000005,2,"[""SCD02509"", ""SCD02511"", ""SCD02513""]",16.0,4.0
+South Carolina,SCD02843,Freemans Lake Dam,Low,High,SC01068,6.682,1,"[""SCD02843"", ""SC01068""]",604.0,693.0
+South Carolina,SCD03070,Robert Wright Dam,Low,Significant,SCD04382,8.051,1,"[""SCD03070"", ""SCD04382""]",14.0,7.0
+South Carolina,SCD02215,Awanita Lake Dam,Low,High,SCD01103,8.072,1,"[""SCD02215"", ""SCD01103""]",67.0,135.0
+South Carolina,SCD03141,Woodson Pond Dam,Low,High,SC01068,8.684,1,"[""SCD03141"", ""SC01068""]",644.0,693.0
+South Carolina,SC01075,Gaston Shoals Lower,Low,Significant,SC83014,10.927,1,"[""SC01075"", ""SC83014""]",40.0,20.0
+South Dakota,SD00942,Ralph Holzwarth,Low,Significant,SD00943,1.904,1,"[""SD00942"", ""SD00943""]",14.0,13.0
+South Dakota,SD00798,Sd Noname 52,Low,Significant,SD00792,2.055,1,"[""SD00798"", ""SD00792""]",15.0,19.0
+South Dakota,SD01470,Petranek #1,Low,Significant,SD01472,2.277,1,"[""SD01470"", ""SD01472""]",33.0,34.0
+South Dakota,SD02393,Johnson Dam,Low,Significant,SD00225,3.813,1,"[""SD02393"", ""SD00225""]",42.0,18.0
+South Dakota,SD01401,Bhif Dam,Low,Significant,SD01402,4.067,1,"[""SD01401"", ""SD01402""]",19.0,11.0
+South Dakota,SD02619,Hanna,Significant,High,SD02618,4.789,1,"[""SD02619"", ""SD02618""]",157.0,186.0
+South Dakota,SD01666,Sd Noname 280,Low,Significant,SD01778,4.902,1,"[""SD01666"", ""SD01778""]",12.0,12.0
+South Dakota,SD02369,"May & Sons, INC.",Low,Significant,SD02136,6.123,1,"[""SD02369"", ""SD02136""]",10.0,9.0
+South Dakota,SD00606,Nygaard Trout Dam,Low,Significant,SD01207,10.12,1,"[""SD00606"", ""SD01207""]",10.0,4.0
+South Dakota,SD00610,Barn,Low,Significant,SD01207,12.457,1,"[""SD00610"", ""SD01207""]",14.0,4.0
+Tennessee,TN03904,Re-Fish #2 Dam,Low,Significant,TN03902,0.438,1,"[""TN03904"", ""TN03902""]",55.0,52.0
+Tennessee,TN14105,Jimmy Walker Dam,Low,Significant,TN14106,1.663,1,"[""TN14105"", ""TN14106""]",69.0,63.0
+Tennessee,TN03509,Catherine Dam,Significant,High,TN03511,1.889,1,"[""TN03509"", ""TN03511""]",587.0,377.0
+Texas,TX00939,Big L Lake Dam,Significant,High,TX00938,0.911,1,"[""TX00939"", ""TX00938""]",73.0,58.0
+Texas,TX05982,Ladenburger Lower Lake No 2,Low,Significant,TX07252,1.024,1,"[""TX05982"", ""TX07252""]",17.0,13.0
+Texas,TX05730,Rod Lake No 2 Dam,Low,Significant,TX04288,1.545,1,"[""TX05730"", ""TX04288""]",124.0,129.0
+Texas,TX06889,Lakewood Dams 1-3,Low,High,TX05825,2.438,1,"[""TX06889"", ""TX05825""]",1977.0,1290.0
+Texas,TX01561,Dam No 2,Low,High,TX01557,5.809,1,"[""TX01561"", ""TX01557""]",3093.0,3643.0
+Texas,TX05847,Staples Gin Dam,Low,Significant,TX05680,6.698,1,"[""TX05847"", ""TX05680""]",45.0,127.0
+Texas,TX03417,Cooper Lake Dam,Low,Significant,TX05680,21.320999999999998,2,"[""TX03417"", ""TX05847"", ""TX05680""]",26.0,127.0
+Texas,TX01585,John F Baugh Dam,Low,Significant,TX05680,22.242,2,"[""TX01585"", ""TX05847"", ""TX05680""]",136.0,127.0
+Texas,TX01965,International Diversion Dam,Low,High,TX00025,24.208,1,"[""TX01965"", ""TX00025""]",3715.0,1704.0
+Texas,TX02454,Cullum Estate No 1 Dam,Low,High,TX02453,26.291,1,"[""TX02454"", ""TX02453""]",215.0,690.0
+Texas,TX01608,York Creek WS SCS Site 16 Dam,Low,Significant,TX07419,33.691,1,"[""TX01608"", ""TX07419""]",16.0,68.0
+Texas,TX05678,Grouskay Fisher Lake Dam,Low,Significant,TX07419,41.479,1,"[""TX05678"", ""TX07419""]",25.0,68.0
+Texas,TX01607,York Creek WS SCS Site 9 Dam,Low,Significant,TX07419,44.006,1,"[""TX01607"", ""TX07419""]",29.0,68.0
+Utah,UT00326,Wigwam,Low,High,UT00069,1.485,1,"[""UT00326"", ""UT00069""]",2.0,2.0
+Utah,UT00166,Christensen (Russell),Significant,High,UT00156,2.617,1,"[""UT00166"", ""UT00156""]",216.0,336.0
+Utah,UT54046,Smhg Management LLC,Significant,High,UT53571,3.903,1,"[""UT54046"", ""UT53571""]",450.0,121.0
+Utah,UT53228,Wolf Creek Water Conservancy District,Significant,High,UT53571,5.24,2,"[""UT53228"", ""UT54046"", ""UT53571""]",517.0,121.0
+Utah,UT00410,Simplot Phosphates Tailings Dam,Significant,High,UT82901,8.436,1,"[""UT00410"", ""UT82901""]",10.0,20.0
+Utah,UT00124,Grass Valley,Significant,High,UT00618,18.98,1,"[""UT00124"", ""UT00618""]",0.0,453.0
+Utah,UT00389,Sheep Creek Cove,Low,Significant,UT00377,21.653,1,"[""UT00389"", ""UT00377""]",28.0,34.0
+Vermont,VT00246,Green River Reservoir Dike,Significant,High,VT00024,1.548,1,"[""VT00246"", ""VT00024""]",43.0,72.0
+Vermont,VT00060,Lake Iroquois,Low,High,VT00059,2.051,1,"[""VT00060"", ""VT00059""]",527.0,399.0
+Virginia,VA075008,Reservoir #1,Low,Significant,VA075027,0.743,1,"[""VA075008"", ""VA075027""]",694.0,729.0
+Virginia,VA103004,Golden Eagle Dam,Low,High,VA103010,1.108,1,"[""VA103004"", ""VA103010""]",128.0,161.0
+Virginia,VA061015,Airlie Dam,Significant,High,VA061001,2.631,1,"[""VA061015"", ""VA061001""]",248.0,226.0
+Virginia,VA135005,Hamilton Dam,Low,Significant,VA111005,9.431,1,"[""VA135005"", ""VA111005""]",5.0,2.0
+Virginia,VA041046,First Branch Dam,Significant,High,VA570001,17.686,1,"[""VA041046"", ""VA570001""]",504.0,953.0
+Virginia,VA155001,Ottari Scout Camp Dam #2,Low,High,VA121001,27.386,1,"[""VA155001"", ""VA121001""]",81.0,215.0
+Washington,WA00653,Little Falls Spillway Dam,Significant,High,WA00069,0.383,1,"[""WA00653"", ""WA00069""]",48.0,43.0
+Washington,WA00325,Blue Lake Dam Okanogan Co,Low,High,WA00007,5.812,1,"[""WA00325"", ""WA00007""]",8.0,36.0
+Washington,WA00100,Sea Horse Ranch Dike,Low,Significant,WA00552,35.573,1,"[""WA00100"", ""WA00552""]",77.0,11.0
+Washington,WA00004,Chelan,Significant,High,WA00086,53.783,1,"[""WA00004"", ""WA00086""]",500.0,68.0
+Washington,WA00111,Failor Lake Dam,Low,Significant,WA00552,57.873,1,"[""WA00111"", ""WA00552""]",6.0,11.0
+Washington,WA00091,Fawn Lake Dam,Low,High,WA00114,99.894,1,"[""WA00091"", ""WA00114""]",520.0,474.0
+Wisconsin,WI00264,Carlin,Low,High,WI00144,2.247,1,"[""WI00264"", ""WI00144""]",217.0,176.0
+Wisconsin,WI00678,Plymouth,Low,High,WI00311,2.854,1,"[""WI00678"", ""WI00311""]",964.0,145.0
+Wisconsin,WI00822,Lake Owen Outlet,Low,High,WI00064,5.671,1,"[""WI00822"", ""WI00064""]",69.0,64.0
+Wisconsin,WI00081,Solberg,Low,High,WI00179,12.65,1,"[""WI00081"", ""WI00179""]",351.0,95.0
+Wisconsin,WI00346,Lake,Low,High,WI00234,19.184,1,"[""WI00346"", ""WI00234""]",0.0,190.0
+Wisconsin,WI00084,Lake Geneva,Low,Significant,WI00648,26.832,1,"[""WI00084"", ""WI00648""]",298.0,550.0
+Wisconsin,WI00764,Burnt Rollways,Low,High,WI00807,26.928,1,"[""WI00764"", ""WI00807""]",288.0,196.0
+Wisconsin,WI00773,Lower Nine Mile,Low,High,WI00807,28.965,2,"[""WI00773"", ""WI00764"", ""WI00807""]",233.0,196.0
+Wisconsin,WI00092,Mount Morris,Low,High,WI00340,30.885,1,"[""WI00092"", ""WI00340""]",114.0,79.0
+Wisconsin,WI00765,Seven Mile,Low,High,WI00807,36.982,3,"[""WI00765"", ""WI00773"", ""WI00764"", ""WI00807""]",51.0,196.0
+Wisconsin,WI00258,Haymeadow Dam,Low,High,WI00807,40.046,4,"[""WI00258"", ""WI00765"", ""WI00773"", ""WI00764"", ""WI00807""]",42.0,196.0
+Wisconsin,WI00050,Black Brook,Low,High,WI00054,40.967,1,"[""WI00050"", ""WI00054""]",103.0,398.0
+Wyoming,WY01333,Muddy Guard No. 2 North Dam,Significant,High,WY01771,0.079,1,"[""WY01333"", ""WY01771""]",13.0,13.0
+Wyoming,WY01975,Yesness,Low,Significant,WY02069,0.704,1,"[""WY01975"", ""WY02069""]",3973.0,3982.0
+Wyoming,WY02113,Kruger Lake,Low,Significant,WY01489,3.839,1,"[""WY02113"", ""WY01489""]",15.0,15.0
+Wyoming,WY02120,Lachapelle Enl. of Ben Res.,Low,High,WY01196,20.517,1,"[""WY02120"", ""WY01196""]",4.0,36.0

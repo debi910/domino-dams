@@ -126,7 +126,7 @@ def feats(p, graph):
 
 def main(nid_path):
     nid = nid_mod.load(nid_path, states=["South Carolina"]).dropna(subset=["lat", "lon"])
-    links = pd.read_csv(ROOT / "eval/results/links_all.csv")
+    links = pd.read_parquet(ROOT / "data/national/links.parquet")
     down = reach_map(links)
     _, fi = events_and_failures()
     fails = {e: set(fi[fi.event_id == e].dam_id) & set(nid.dam_id) for e in EVENTS}

@@ -47,7 +47,7 @@ def nearest_links(nid):
 
 def main(nid_path):
     nid = nid_mod.load(nid_path, states=list(REGIONS))
-    links = pd.read_csv(ROOT / "eval/results/links_all.csv")
+    links = pd.read_parquet(ROOT / "data/national/links.parquet")  # national build (pipeline/build_national.py)
     st = nid.set_index("dam_id")["storage_af"]
     links["storage_ratio"] = links.up_id.map(st) / links.dn_id.map(st)
     links["neg_km"] = -links.river_km
@@ -68,15 +68,12 @@ def main(nid_path):
                    "domino_p_overwhelm": auc(sub.p_overwhelm, y), "domino_v2_volume_attenuated": auc(sub.p_volume_v2, y), "Y2_storage_ratio": auc(sub.storage_ratio, y),
                    "Y0_shorter_distance": auc(sub.neg_km, y)}
         sub.to_csv(ROOT / f"eval/results/{ev}_links.csv", index=False)
-    haz = nid.set_index("dam_id")["hazard"].map({"Low": 1, "Significant": 2, "High": 3})
-    links["gap"] = links.up_id.map(haz) < links.dn_id.map(haz)
-    links["state"] = links.up_id.map(nid.set_index("dam_id")["state"])
     both = links.vol_check.ne("unknown") & links.peak_check.isin(["exceeds", "within"])
     res["audit"] = {s: {"links": int(len(g)), "rating_gaps": int(g.gap.sum()),
                         "gaps_p>=0.5": int((g.gap & (g.p_overwhelm >= 0.5)).sum()),
                         "gaps_p>=0.5_both_checks": int((g.gap & (g.p_overwhelm >= 0.5) & both[g.index]).sum()),
                         "gaps_p>=0.5_volume_only": int((g.gap & (g.p_overwhelm >= 0.5) & ~both[g.index]).sum())}
-                    for s, g in links.groupby("state")}
+                    for s, g in links[links.state.isin(list(REGIONS))].groupby("state")}
     (ROOT / "eval/results/summary.json").write_text(json.dumps(res, indent=1))
     print(json.dumps(res, indent=1))
 

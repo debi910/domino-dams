@@ -5,3 +5,5 @@ __pycache__/
 data/nhd/*_flowlines.parquet
 node_modules/
 .env
+data/national/reaches.parquet
+data/national/reach_edges.parquet

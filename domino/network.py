@@ -14,40 +14,41 @@ FPS_TO_KMH = 0.0003048 * 3600
 def dam_links(snapped: pd.DataFrame, network: pd.DataFrame, max_km: float = MAX_KM):
     """Dams on one reach are ordered by their position along it (pos_frac; NHDPlus lines are digitized
     in the direction of flow), and distances count only the part of each reach actually travelled."""
-    net = network.set_index("comid")
+    cols = network[["comid", "dn_comid", "length_km", "v_ma_fps"]]
+    dn = {int(c): (int(d) if pd.notna(d) else None) for c, d in zip(cols.comid, cols.dn_comid)}
+    length = {int(c): (float(x) if pd.notna(x) else 0.0) for c, x in zip(cols.comid, cols.length_km)}
+    vel = {int(c): (float(x) if pd.notna(x) and x > 0 else None) for c, x in zip(cols.comid, cols.v_ma_fps)}
     sn = snapped.dropna(subset=["comid"]).sort_values(["comid", "pos_frac"])
-    dams_on = {c: list(zip(g.dam_id, g.pos_frac)) for c, g in sn.groupby("comid")}
+    dams_on = {int(c): list(zip(g.dam_id, g.pos_frac)) for c, g in sn.groupby("comid")}
     links, paths = [], {}
     for comid, ids in dams_on.items():
-        L = float(net.loc[comid, "length_km"]) if comid in net.index and pd.notna(net.loc[comid, "length_km"]) else 0.0
-        v0 = net.loc[comid, "v_ma_fps"] if comid in net.index else None
+        L = length.get(comid, 0.0)
+        v0 = vel.get(comid)
         for (a, fa), (b, fb) in zip(ids, ids[1:]):
             km = (fb - fa) * L
-            h = km / (float(v0) * FPS_TO_KMH) if pd.notna(v0) and v0 and v0 > 0 else 0.0
+            h = km / (v0 * FPS_TO_KMH) if v0 else 0.0
             links.append((a, b, round(km, 3), round(h, 2), "same_reach"))
         start, f_last = ids[-1]
         km = (1 - f_last) * L
-        hours = km / (float(v0) * FPS_TO_KMH) if pd.notna(v0) and v0 and v0 > 0 else 0.0
-        c = comid; path = [int(comid)]
+        hours = km / (v0 * FPS_TO_KMH) if v0 else 0.0
+        c = comid; path = [comid]
         while True:
-            nxt = net.loc[c, "dn_comid"]
-            if pd.isna(nxt) or km > max_km or int(nxt) not in net.index:
+            nxt = dn.get(c)
+            if nxt is None or km > max_km or nxt not in dn:
                 break
-            c = int(nxt); path.append(c)
-            r = net.loc[c]
-            Lc = float(r["length_km"]) if pd.notna(r["length_km"]) else 0.0
-            v = r["v_ma_fps"]
+            c = nxt; path.append(c)
+            Lc, v = length[c], vel[c]
             if c in dams_on:
                 part = dams_on[c][0][1] * Lc
                 km += part
-                if pd.notna(v) and v > 0:
-                    hours += part / (float(v) * FPS_TO_KMH)
+                if v:
+                    hours += part / (v * FPS_TO_KMH)
                 if km <= max_km:
                     links.append((start, dams_on[c][0][0], round(km, 3), round(hours, 2), "walk"))
                 break
             km += Lc
-            if pd.notna(v) and v > 0:
-                hours += Lc / (float(v) * FPS_TO_KMH)
+            if v:
+                hours += Lc / (v * FPS_TO_KMH)
         paths[start] = path
     df = pd.DataFrame(links, columns=["up_id", "dn_id", "river_km", "travel_h", "how"])
     return df, paths

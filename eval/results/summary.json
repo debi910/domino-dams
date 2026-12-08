@@ -105,15 +105,15 @@
  },
  "audit": {
   "Michigan": {
-   "links": 796,
-   "rating_gaps": 277,
-   "gaps_p>=0.5": 40,
+   "links": 803,
+   "rating_gaps": 281,
+   "gaps_p>=0.5": 39,
    "gaps_p>=0.5_both_checks": 19,
-   "gaps_p>=0.5_volume_only": 21
+   "gaps_p>=0.5_volume_only": 20
   },
   "South Carolina": {
-   "links": 2122,
-   "rating_gaps": 461,
+   "links": 2216,
+   "rating_gaps": 514,
    "gaps_p>=0.5": 104,
    "gaps_p>=0.5_both_checks": 0,
    "gaps_p>=0.5_volume_only": 104
