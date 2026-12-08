@@ -23,7 +23,7 @@ TOOLS = [
      "inputSchema": {"type": "object", "properties": {"name": {"type": "string"}, "state": {"type": "string", "description": "Full state name, e.g. Michigan"}}, "required": ["name"]}},
     {"name": "what_if", "description": "If this dam failed on a sunny day, which dams downstream could fail in a chain (each hop screened), how far, their NID hazard, and buildings beside the river below each.",
      "inputSchema": {"type": "object", "properties": {"dam_id": {"type": "string"}, "p": P}, "required": ["dam_id"]}},
-    {"name": "worst_chains", "description": "Dams in a state rated below a dam their failure chain reaches (FEMA P-333 domino rule, transitive), ranked by buildings below the dam reached.",
+    {"name": "worst_chains", "description": "Dams in a state rated below a dam their failure chain reaches (FEMA P-333 domino rule, transitive), strongest evidence tier first (A/B/C), then by buildings below the dam reached.",
      "inputSchema": {"type": "object", "properties": {"state": {"type": "string"}, "limit": {"type": "integer"}, "p": P}, "required": ["state"]}},
     {"name": "explain_dam", "description": "The NID fields, screen results for each link in and out, documented failures and build provenance for one dam.",
      "inputSchema": {"type": "object", "properties": {"dam_id": {"type": "string"}}, "required": ["dam_id"]}},
@@ -55,7 +55,7 @@ def run(name, args):
                   "state_overview": {"p": p}}[name]
     rows = [dict(r) for r in db().execute(stmt, params).fetchall()]
     return {"rows": rows, "row_count": len(rows), "cypher": stmt, "params": params,
-            "rules": "chains: every hop p_overwhelm >= p, total <= 150 river km; buildings = Overture footprints within 300 m of the 10 km of river below a dam (proxy, not an inundation map)"}
+            "rules": "chains: every hop p_overwhelm >= p, both dams placed confidently (placement >= 1), dams at least 100 m apart, total <= 150 river km; tier A = both checks on every hop + drainage-matched + no concrete/masonry dam below, B = no volume-only hop, C = the rest; buildings = Overture footprints within 300 m of the 10 km of river below a dam (proxy, not an inundation map)"}
 
 
 def handle(m):

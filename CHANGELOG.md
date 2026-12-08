@@ -82,3 +82,10 @@
 - `scripts/smoke.sh` asserts every headline number and exits non-zero on a mismatch (it only printed them before).
 - App: the state audit runs once and search filters the cached rows (typing in Texas froze for 3–4 s); the Cypher console is read-only and shows results as a table.
 - Dam count stated consistently: 91,455 with an NID id (the store also keeps one id-less record). Stale ordering docstring in `domino/network.py` fixed; README gives the relate CLI install line.
+
+## 2026-12-08 night (IST): evidence tiers, cascade-first screen, re-recorded agent
+- Audit rule tightened: dams under 100 m of river apart are treated as dikes or saddle dams of one impoundment. 608 flags (was 622), 61 through multi-dam chains.
+- Evidence tiers in `queries/consistency.cypher`, `worst_chains` and the app: A = both checks ran and passed on every hop, every dam drainage-matched, no concrete or masonry dam below (103 in 23 states); B = no hop rests on the volume check alone (180); C = a volume-only hop or a concrete/masonry dam below (325). Lists sort by tier, then buildings below the reached dam.
+- README: claims softened where the screen has no demonstrated skill; tier counts; building total 199,823 over 442 reached dams counted once; "How we check the graph" says what the link re-walk does and does not prove; the v2 volume attenuation is labelled as having no physical basis. New example: Cedar Lake Dam → Scoville Reservoir Dam (CT, tier A).
+- App first screen: a "Start here" card for the 2015 Twelve Mile Creek cascade; the intro ends on it. Tier filter chips; state lists show the audit Cypher they just ran with its time; console results as a table, read-only, with "This state's audit" as an example.
+- `examples/agent_session.md` re-recorded on the national store by a Claude agent limited to the `domino-tools` MCP server (`scripts/mcp_call.py`, every call in `examples/agent_transcript.jsonl`).

@@ -1,6 +1,6 @@
 # Domino: dams rated as if they stood alone
 
-**Live demo: https://celadon-crumble-6f96f3.netlify.app/**. Relate runs in your browser as WebAssembly. No login, no API key.
+**Live demo: https://silver-mooncake-4ade16.netlify.app/**. Relate runs in your browser as WebAssembly. No login, no API key.
 
 On 19 May 2020, Edenville Dam on Michigan's Tittabawassee River failed, and its flood "overtopped and destroyed the downstream Sanford Dam" ([ASCE Civil Engineering, May 2022](https://asce.org/publications-and-news/civil-engineering-source/civil-engineering-magazine/article/2022/05/michigan-dam-failures-were-foreseeable-and-preventable-report-finds)). Domino's river graph puts Sanford 18.0 km below Edenville.
 
@@ -18,14 +18,15 @@ A flag is a reason for an engineer to look. It is not a finding that a rating is
 | NHDPlus V2.1 river reaches in the graph (all 21 regions, joined across regions) | **564,458** on dam paths, out of 2.69 million |
 | Dam-to-dam river links (next dam downstream, ≤ 150 km) | **74,285**, of which 3,675 cross a state line |
 | Links where the upstream dam is rated below the next dam down | 16,371 |
-| …and the sunny-day screen says its breach could overwhelm that dam (≥ 50% of draws) | 1,989 |
-| **Dams rated below a dam their failure chain reaches** (every hop screened, both dams placed confidently, ≤ 150 km; `queries/consistency.cypher`) | **622**, in 45 states; **62 of them only through a chain of 2–4 dams**, which a pairwise check cannot see |
-| Buildings beside the river (300 m, 10 km) below the dams those chains reach | 202,618, counting each of the 455 reached dams once; 67 of those dams have 1,000+ buildings below them |
+| …and the sunny-day screen flags it (≥ 50% of draws; a screen for review, not a prediction: see *What did not work*) | 1,989 |
+| **Dams rated below a dam their failure chain reaches** (every hop screened, both dams placed confidently, dams under 100 m apart treated as one impoundment, ≤ 150 km; `queries/consistency.cypher`) | **608**, in 45 states; **61 of them only through a chain of 2–4 dams**, which a pairwise check cannot see |
+| …by strength of evidence (tier of the chain) | **A: 103** in 23 states (both checks ran and passed on every hop, every dam drainage-matched, no concrete or masonry dam below) · **B: 180** (no hop rests on volume alone) · **C: 325** (a hop rests on the volume check alone, which ignores spillway outflow, or a dam below is concrete or masonry, where overtopping need not mean failure) |
+| Buildings beside the river (300 m, 10 km) below the dams those chains reach | 199,823, counting each of the 442 reached dams once (49,035 below the 96 dams that tier-A chains reach); 66 of the reached dams have 1,000+ buildings below them |
 
 Results by state: [`eval/results/national_summary.json`](eval/results/national_summary.json). Every flagged dam with its chain: [`eval/results/national_consistency.csv`](eval/results/national_consistency.csv).
 
 Examples (from the store; open the app or ask the MCP tools):
-- **Wedge Pond Dam (MA01125)**, rated *Low*, sits 0.9 km of river above **Mill Pond Falls Dam (MA03560)**, rated *High*, in Winchester, Massachusetts. 3,679 buildings sit within 300 m of the 10 km of river below Mill Pond Falls.
+- **Cedar Lake Dam (CT00295)**, rated *Significant*, sits 7.3 km of river above **Scoville Reservoir Dam (CT00294)**, rated *High*, in New Haven County, Connecticut (tier A). It holds about 1,200 acre-feet at normal pool; its estimated breach peak (Froehlich 1995) of about 309 m³/s arrives at about 253 m³/s, against a recorded spillway capacity of about 126 m³/s below. 2,854 buildings sit within 300 m of the 10 km of river below Scoville.
 - **Alverno Dam (MI00521)**, rated *Low*, sits 12.6 km above **Cheboygan Dam (MI00520)**, rated *High*. Its estimated breach peak (Froehlich 1995) arrives at about 750 m³/s, against a recorded spillway capacity of about 216 m³/s. Both are FERC-regulated hydro projects, so FERC's EAP process already covers them. The inventory-wide view adds state-regulated chains like **Twelve Mile Creek, SC**. A 2000 state study predicted that Barr Lake failing would likely take down Gibson's Pond and Lexington Old Mill Pond, and all three failed in October 2015 ([HDR for SC DHEC, 2016](https://des.sc.gov/sites/des/files/docs/HomeAndEnvironment/Docs/DamUpdates/Twelve%20Mile%20Creek%20Site%20Visits%20Report%2020160401.pdf)).
 
 ## Does the river graph matter? (pre-registered test)
@@ -51,12 +52,12 @@ So the graph does not predict co-failure better than a map. What it does show is
 
 Full output: [`eval/results/graph_lift.json`](eval/results/graph_lift.json).
 
-## How we know the graph is right
+## How we check the graph
 
 | Check | Result |
 |---|---|
 | Documented dam chains linked correctly (Tittabawassee 2020, Twelve Mile Creek 2015, Rockyford 2015) | **6 / 6**. Nearest-river snapping on the same network gets 5 / 6 and misses Smallwood → Edenville. |
-| Every national river-walk link re-walked in Cypher along the reach graph (`queries/check_links.cypher`, shortestPath over up to 500 `DOWNSTREAM` hops) | **64,241 / 64,241 consistent** |
+| Every national river-walk link that has a reach path in the store re-walked in Cypher along the reach graph (`queries/check_links.cypher`, shortestPath over up to 500 `DOWNSTREAM` hops). This checks the pipeline against the graph, not against real rivers; the documented chains above are the check against reality, and there are only 6. | **64,241 / 64,241 consistent** (of 64,243 links found by walking between reaches, 2 have no stored path; the other 10,042 links join two dams on the same reach) |
 | Links derived in Cypher alone vs the Python pipeline, Michigan (`queries/derive_links.cypher`) | **749 / 762 agree**. The other 13 sit at the 150 km cap (Cypher counts whole reaches) or are two dams at the same point of a reach. |
 | Unit tests + CI (checksum-verified Relate CLI, smoke test of the committed store) | CI green |
 
@@ -71,7 +72,7 @@ We also tried to predict which downstream dams failed alongside a failed upstrea
 | SC flood, Oct 2015 (development) | 7 vs 23 | 0.33 (v2: 0.41) | **0.71** | 0.29 |
 | Hurricanes Matthew 2016 + Florence 2018 (held-out, scored once) | 3 vs 21 | 0.52 (v2: 0.60) | **0.87** | 0.38 |
 
-These samples are tiny, and dams near each other share rainfall, so co-failure in one storm partly measures shared rain. So Domino ranks by distance and released volume, and shows breach numbers only where the inventory supports them. In South Carolina, spillway capacity is recorded for about 3% of dams. Full output: [`eval/results/summary.json`](eval/results/summary.json).
+These samples are tiny, and dams near each other share rainfall, so co-failure in one storm partly measures shared rain. So Domino does not claim the screen predicts failures. It sorts flags by evidence tier, then by buildings below the dam the chain reaches, and shows breach numbers only where the inventory supports them. (v2 attenuated released *volume* with distance, which has no physical basis because volume is conserved; it is reported only because it was pre-registered.) In South Carolina, spillway capacity is recorded for about 3% of dams. Full output: [`eval/results/summary.json`](eval/results/summary.json).
 
 ## Relate: mode, and what it does here
 
@@ -98,11 +99,11 @@ These samples are tiny, and dams near each other share rainfall, so co-failure i
 
   Each answer returns the Cypher it ran, its parameters and the rules, so an agent cannot quietly drop the 150 km cap or the placement rule.
 
-[`examples/agent_session.md`](examples/agent_session.md) shows a Claude agent answering dam-safety questions through MCP only. Bring your own LLM key; none is in this repo.
+[`examples/agent_session.md`](examples/agent_session.md) shows a Claude agent answering four dam-safety questions against the national store with only the `domino-tools` MCP server; every call and its full result is in [`examples/agent_transcript.jsonl`](examples/agent_transcript.jsonl). It recovered the 2015 Twelve Mile Creek cascade from `what_if` and flagged its own evidence as weak (tier C, volume-only). Bring your own LLM key; none is in this repo.
 
-**Browser (WASM).** `app/` opens with a three-step guided introduction (every dam rated alone → the Twelve Mile Creek 2015 cascade on its real river course → the 622 national flags as 3D columns), on a MapLibre 3D terrain map with the NHDPlus river network drawn from our own data. It then shows the national list of 622 flagged dams, read from the store. When you pick a state, the page loads that state's dams and links into Relate-WASM. That includes the out-of-state dams its chains reach. The page then runs the same Cypher as the MCP tools. Click any dam for a "what if it failed?" card. Every card shows its query.
+**Browser (WASM).** `app/` paints the national list of 608 flags (precomputed on the store by `queries/consistency.cypher`, sorted by evidence tier) in under a second, then loads Relate-WASM in the background and adds 3D terrain, columns and the NHDPlus rivers. A three-card introduction ends on the documented Twelve Mile Creek 2015 cascade. Pick a state and the page loads its dams and links (plus the out-of-state dams its chains reach) into Relate-WASM, draws the state's Census outline, and runs the same audit Cypher live, showing the query and its time in milliseconds. Click any dam for a "what if it failed?" card, which runs the `what_if` Cypher live. The Cypher console is read-only and comes with example queries.
 
-**CLI check.** `bash scripts/smoke.sh` takes 1–2 minutes and asserts every headline number: graph size, 74,285 links, 16,371 rating gaps, all 64,241 re-walked links consistent, the Tittabawassee and Twelve Mile Creek chains, and the 622 audit result. It exits non-zero on any mismatch, and CI runs it on every push. `node tests/app/parity.mjs` loads all 48 state files into Relate-WASM and checks that the browser audit gives the same 622.
+**CLI check.** `bash scripts/smoke.sh` takes 1–2 minutes and asserts every headline number: graph size, 74,285 links, 16,371 rating gaps, all 64,241 re-walked links consistent, the Tittabawassee and Twelve Mile Creek chains, and the 608 audit result (103 tier A). It exits non-zero on any mismatch, and CI runs it on every push. `node tests/app/parity.mjs` loads all 48 state files into Relate-WASM and checks that the browser audit gives the same 608.
 
 ## How it works
 

@@ -100,6 +100,21 @@ select.state:focus-visible, .seg button:focus-visible, .row:focus-visible, .btn:
 .arrow { color: var(--ink-3); }
 .empty { color: var(--ink-3); padding: 18px; font-style: italic; }
 .more { width: 100%; margin: 6px 0 4px; }
+.tiers { display: flex; gap: 6px; margin-top: 12px; flex-wrap: wrap; }
+.tiers button { border: 1px solid var(--hair-2); background: var(--paper); border-radius: 999px; padding: 4px 10px; font: 500 12px Plex; cursor: pointer; color: var(--ink-2); }
+.tiers button.on { background: var(--ink); color: var(--card); border-color: var(--ink); }
+.tiers:empty { display: none; }
+.tier { font: 600 10px PlexMono; padding: 1px 5px; border-radius: 4px; border: 1px solid var(--hair-2); color: var(--ink-2); }
+.tier.A { background: var(--ink); color: var(--card); border-color: var(--ink); }
+.story { margin: 4px 0 8px; padding: 14px; border-radius: 12px; background: linear-gradient(135deg, #fbeee6, #fffdf8); border: 1px solid #efd3c4; }
+.story .kicker { color: var(--high); }
+.story h4 { font: 400 18px/1.25 Fraunces; margin: 5px 0 6px; }
+.story p { margin: 0 0 10px; font-size: 13px; color: var(--ink-2); }
+.story .acts { display: flex; gap: 8px; flex-wrap: wrap; }
+.story .btn { padding: 8px 13px; font-size: 13px; }
+.qpeek { margin: 0 0 8px; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--hair); background: var(--paper); }
+.qpeek pre { margin: 8px 0 10px; font-size: 10.5px; max-height: 150px; overflow: auto; background: var(--card); }
+.qpeek .btn { padding: 7px 12px; font-size: 13px; }
 
 /* drawer */
 .drawer { position: fixed; top: 80px; right: 16px; bottom: 16px; width: 400px; border-radius: 16px; z-index: 4; overflow: auto; scrollbar-width: thin;
@@ -206,6 +221,7 @@ a { color: var(--river); text-decoration: none; } a:hover { text-decoration: und
     <div class="kicker" id="pk">United States</div>
     <h2 id="ph">Loading…</h2>
     <p class="sub" id="ps"></p>
+    <div class="tiers" id="tiers"></div>
     <input class="search" id="search" type="search" placeholder="Search dams or states" autocomplete="off" spellcheck="false">
   </div>
   <div class="list" id="list"></div>
@@ -220,7 +236,7 @@ a { color: var(--river); text-decoration: none; } a:hover { text-decoration: und
 
 <section class="console box hidden" id="console">
   <h2>Ask the graph</h2>
-  <p class="place">This Cypher runs live in your browser on Relate compiled to WebAssembly, over the state you picked. The full national store is served to AI assistants over MCP.</p>
+  <p class="place">This Cypher runs live in your browser on Relate compiled to WebAssembly, over the state you picked (<span class="mono">$state</span> is that state). The national list was made by the same rule on the full 91k-dam store, which AI assistants query over MCP.</p>
   <textarea id="q" spellcheck="false">MATCH p = (u:Dam)-[:FLOWS_TO*1..6]->(d:Dam)
 WHERE NOT ()-[:FLOWS_TO]->(u) AND NOT (d)-[:FLOWS_TO]->()
 RETURN [n IN nodes(p) | n.name + ' (' + coalesce(n.hazard,'?') + ')'] AS chain
@@ -267,6 +283,15 @@ let RelateDb = null;
 const relateReady = (async () => { const m = await import("./vendor/relate.js"); await m.default(); RelateDb = m.RelateDb; })();
 relateReady.then(() => { $("status").classList.add("ready"); status(); }, (e) => { $("stxt").textContent = "Relate failed to load: " + e.message; });
 
+let tierF = "";
+const TIER = { A: "Tier A: both checks (volume and breach peak) ran and passed on every hop, every dam drainage-matched, no concrete or masonry dam below.",
+  B: "Tier B: no hop rests on the volume check alone; no concrete or masonry dam below.",
+  C: "Tier C: a hop rests on the volume check alone (it ignores spillway outflow), or a dam below is concrete or masonry (overtopping need not mean failure)." };
+const STORY = `<div class="story"><div class="kicker">Start here · a documented cascade</div><h4>Twelve Mile Creek, South Carolina, October 2015</h4>
+  <p>A 2000 state study warned that if Barr Lake Dam failed it would likely take down Gibson's Pond and Lexington Old Mill Pond. In the 2015 flood all three failed. Domino's graph finds that exact chain.</p>
+  <div class="acts"><button class="btn" data-act="story">Show the chain</button><button class="btn ghost" data-act="query">See the query</button></div></div>`;
+const PEEK = () => `<div class="qpeek"><div class="kicker">The query behind this list · ran in ${cache[state + "|audit"]?.ms ?? "?"} ms in your browser</div>
+  <pre>${esc(Q.audit)}</pre><button class="btn ghost" data-act="query">Open it in the Cypher console</button></div>`;
 let db = null, g = null, byId = {}, paths = {}, state = "", mode = "flagged", rows = [], limit = 150;
 const q = (cypher, params) => { const r = JSON.parse(db.execute(cypher, params ? JSON.stringify(params) : null)); if (r.error) throw new Error(r.error); return r.rows; };
 
@@ -274,15 +299,19 @@ const q = (cypher, params) => { const r = JSON.parse(db.execute(cypher, params ?
 const Q = {
   audit: `MATCH p = (u:Dam {state: $state})-[:FLOWS_TO*1..10]->(d:Dam)
 WHERE u.hazard_rank IS NOT NULL AND d.hazard_rank > u.hazard_rank
-  AND all(r IN relationships(p) WHERE r.p_overwhelm >= 0.5 AND r.placement >= 1)
+  AND all(r IN relationships(p) WHERE r.p_overwhelm >= 0.5 AND r.placement >= 1 AND r.river_km >= 0.1)
 WITH u, d, p, reduce(s = 0.0, r IN relationships(p) | s + r.river_km) AS km
 WHERE km <= 150
-WITH u, d, km, length(p) AS hops, [n IN nodes(p) | n.id] AS chain
-ORDER BY d.hazard_rank DESC, km ASC
-WITH u, collect({to: d.id, name: d.name, hazard: d.hazard, km: km, hops: hops, chain: chain, bld: d.buildings_10km})[0] AS w
+WITH u, d, km, length(p) AS hops, [n IN nodes(p) | n.id] AS chain,
+     CASE WHEN any(n IN tail(nodes(p)) WHERE n.embankment = 'no') THEN 'C'
+          WHEN all(r IN relationships(p) WHERE r.checks = 'both' AND r.placement = 2) THEN 'A'
+          WHEN none(r IN relationships(p) WHERE r.checks = 'volume_only') THEN 'B'
+          ELSE 'C' END AS tier
+ORDER BY d.hazard_rank DESC, tier ASC, km ASC
+WITH u, collect({to: d.id, name: d.name, hazard: d.hazard, km: km, hops: hops, chain: chain, tier: tier, bld: d.buildings_10km})[0] AS w
 RETURN u.id AS dam, u.name AS name, u.hazard AS nid_hazard, w.name AS to_name, w.hazard AS to_hazard,
-       w.km AS km, w.hops AS hops, w.chain AS ids, w.bld AS b_dn
-ORDER BY b_dn DESC`,
+       w.km AS km, w.hops AS hops, w.chain AS ids, w.tier AS tier, w.bld AS b_dn
+ORDER BY tier, b_dn DESC`,
   links: `MATCH (u:Dam {state: $state})-[f:FLOWS_TO]->(d:Dam)
 WHERE f.placement >= 0
 RETURN u.id AS dam, u.name AS name, u.hazard AS nid_hazard, d.name AS to_name, d.hazard AS to_hazard, f.river_km AS km,
@@ -290,7 +319,7 @@ RETURN u.id AS dam, u.name AS name, u.hazard AS nid_hazard, d.name AS to_name, d
 ORDER BY gap DESC, p DESC, km ASC`,
   whatIf: `MATCH (s:Dam {id: $id})
 OPTIONAL MATCH p = (s)-[:FLOWS_TO*1..10]->(d:Dam)
-WHERE all(r IN relationships(p) WHERE r.p_overwhelm >= 0.5 AND r.placement >= 1)
+WHERE all(r IN relationships(p) WHERE r.p_overwhelm >= 0.5 AND r.placement >= 1 AND r.river_km >= 0.1)
 WITH s, d, p, reduce(k = 0.0, r IN relationships(p) | k + r.river_km) AS km
 WHERE p IS NULL OR km <= 150
 RETURN properties(s) AS s, d.id AS id, d.name AS name, d.hazard AS hazard, d.state AS state,
@@ -472,29 +501,39 @@ function render() {
   if (!state) {
     pk.textContent = "United States · from the national store";
     $("ph").innerHTML = `<em>${N.totals.under_rated_transitive}</em> dams rated below a dam they could topple`;
-    $("ps").textContent = "Most buildings beside the river first. Pick one to see what would follow, or choose a state.";
-    rows = N.under_rated.map((r) => ({ dam: r.dam, name: r.name, nid_hazard: r.nid_hazard, to_hazard: r.chain_reaches, km: r.river_km, hops: r.hops, b_dn: r.buildings_below_reached_dam, st: r.state }))
-      .sort((a, b) => (b.b_dn ?? -1) - (a.b_dn ?? -1));
+    $("ps").textContent = "Strongest evidence first, then most buildings beside the river. Pick one to see what would follow, or choose a state.";
+    rows = N.under_rated.map((r) => ({ dam: r.dam, name: r.name, nid_hazard: r.nid_hazard, to_hazard: r.chain_reaches, km: r.river_km, hops: r.hops, b_dn: r.buildings_below_reached_dam, st: r.state, tier: r.tier }))
+      .sort((a, b) => a.tier.localeCompare(b.tier) || (b.b_dn ?? -1) - (a.b_dn ?? -1));
   } else if (mode === "flagged") {
     const { rows: rr, ms } = cached("audit"); rows = rr; const n = rows.length;
     pk.textContent = `${g.state} · live Cypher in your browser · ${ms} ms`;
     $("ph").innerHTML = `<em>${n}</em> dam${n === 1 ? "" : "s"} rated below a dam ${n === 1 ? "its" : "their"} failure could reach`;
-    $("ps").textContent = "Every hop passes the sunny-day breach screen, both dams are placed confidently, and the chain is at most 150 km of river.";
+    $("ps").textContent = "Every hop passes the sunny-day screen, both dams are placed confidently and at least 100 m apart, and the chain is at most 150 km of river. Strongest evidence first.";
   } else {
     const { rows: rr, ms } = cached("links"); rows = rr;
     pk.textContent = `${g.state} · live Cypher in your browser · ${ms} ms`;
     $("ph").innerHTML = `<em>${rows.length.toLocaleString()}</em> river links from ${esc(g.state)} dams`;
     $("ps").textContent = "Each dam and the next dam below it. Rating gaps first, then the strongest screen result.";
   }
-  const all = rows.filter((r) => !term || (r.name || "").toLowerCase().includes(term) || (r.st || "").toLowerCase().includes(term) || (r.to_name || "").toLowerCase().includes(term));
+  const counts = { A: 0, B: 0, C: 0 }; rows.forEach((r) => r.tier && counts[r.tier]++);
+  const hasTiers = rows.some((r) => r.tier);
+  if (tierF && !hasTiers) tierF = "";
+  $("tiers").innerHTML = hasTiers ? [["", `All ${rows.length}`, "Every flag"], ["A", `Tier A ${counts.A}`, TIER.A], ["B", `B ${counts.B}`, TIER.B], ["C", `C ${counts.C}`, TIER.C]]
+    .map(([t, l, h]) => `<button data-t="${t}" class="${tierF === t ? "on" : ""}" title="${esc(h)}">${l}</button>`).join("") : "";
+  const all = rows.filter((r) => (!tierF || r.tier === tierF)).filter((r) => !term || (r.name || "").toLowerCase().includes(term) || (r.st || "").toLowerCase().includes(term) || (r.to_name || "").toLowerCase().includes(term));
   const shown = all.slice(0, limit);
-  $("list").innerHTML = shown.length ? shown.map((r) => `<div class="row" tabindex="0" data-id="${esc(r.dam)}">
+  const top = !state && !term && !tierF && limit === 150 ? STORY : state && mode === "flagged" && !term ? PEEK() : "";
+  $("list").innerHTML = top + (shown.length ? shown.map((r) => `<div class="row" tabindex="0" data-id="${esc(r.dam)}">
       <div class="t">${esc(r.name)}</div><div class="b num">${r.b_dn == null ? "–" : fmt(r.b_dn)}<small>bldgs</small></div>
-      <div class="m">${chip(r.nid_hazard)}<span class="arrow">${fmt(r.km, 1)} km${r.hops > 1 ? ` · ${r.hops} links` : ""} →</span>${chip(r.to_hazard)}${r.st ? `<span>· ${esc(r.st)}</span>` : ""}${r.p != null ? `<span>· ${Math.round(r.p * 100)}%</span>` : ""}</div></div>`).join("")
+      <div class="m">${r.tier ? `<span class="tier ${r.tier}" title="${esc(TIER[r.tier])}">${r.tier}</span>` : ""}${chip(r.nid_hazard)}<span class="arrow">${fmt(r.km, 1)} km${r.hops > 1 ? ` · ${r.hops} links` : ""} →</span>${chip(r.to_hazard)}${r.st ? `<span>· ${esc(r.st)}</span>` : ""}${r.p != null ? `<span>· ${Math.round(r.p * 100)}%</span>` : ""}</div></div>`).join("")
       + (all.length > limit ? `<button class="btn ghost more" id="more">Show ${Math.min(150, all.length - limit)} more of ${all.length - limit}</button>` : "")
-    : '<div class="empty">Nothing matches.</div>';
+    : '<div class="empty">Nothing matches.</div>');
   $("more")?.addEventListener("click", () => { limit += 150; render(); });
 }
+$("tiers").addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return; tierF = b.dataset.t; limit = 150; render(); });
+$("list").addEventListener("click", async (e) => { const a = e.target.closest("[data-act]");
+  if (a?.dataset.act === "story") { await loadState("south-carolina", { fitIt: false }); return openDam("SCD01717"); }
+  if (a?.dataset.act === "query") { if (!state) await loadState("south-carolina"); openConsole(Q.audit); return; } });
 $("list").addEventListener("click", (e) => { const el = e.target.closest(".row"); if (el) openDam(el.dataset.id, el); });
 $("list").addEventListener("keydown", (e) => { const el = e.target.closest(".row"); if (!el) return;
   if (e.key === "Enter") openDam(el.dataset.id, el);
@@ -578,9 +617,10 @@ const WRITES = /\b(CREATE|MERGE|DELETE|DETACH|SET|REMOVE|DROP|LOAD|CALL)\b/i;
 $("run").onclick = async () => { msg("Running…"); await relateReady; if (!state) await loadState("michigan");
   const cy = $("q").value.replace(/\/\/.*$/gm, "");
   if (WRITES.test(cy)) { $("qtime").textContent = ""; return msg("This console is read-only, so the audit on screen stays true to the store. Use MATCH … RETURN."); }
-  try { const t0 = performance.now(); const r = q(cy); $("qtime").textContent = `${r.length} rows · ${Math.round(performance.now() - t0)} ms, computed just now by Relate WASM over ${g.state} (${g.dams.length.toLocaleString()} dams)`; $("out").innerHTML = table(r); }
+  try { const t0 = performance.now(); const r = q(cy, { state: g.state }); $("qtime").textContent = `${r.length} rows · ${Math.round(performance.now() - t0)} ms, computed just now by Relate WASM over ${g.state} (${g.dams.length.toLocaleString()} dams)`; $("out").innerHTML = table(r); }
   catch (e) { $("qtime").textContent = ""; msg("Error: " + e.message); } };
 const EX = [
+  ["This state's audit (the domino rule)", Q.audit],
   ["Longest chains", $("q").value],
   ["Dams a failure reaches in 3 hops", `MATCH p = (u:Dam)-[:FLOWS_TO*3]->(d:Dam)
 WHERE all(r IN relationships(p) WHERE r.p_overwhelm >= 0.5)
@@ -599,6 +639,7 @@ ORDER BY event, dam`],
 MATCH ()-[f:FLOWS_TO]->() RETURN dams, count(f) AS links`]
 ];
 EX.forEach(([label, cy]) => { const b = document.createElement("button"); b.textContent = label; b.onclick = () => { $("q").value = cy; $("run").click(); }; $("ex").append(b); });
+function openConsole(cy) { $("q").value = cy; seg("cypher"); $("console").classList.remove("hidden"); $("run").click(); }
 addEventListener("keydown", (e) => { if (e.key === "Escape") { if (!$("intro").classList.contains("gone")) endIntro(); else if (!$("console").classList.contains("hidden")) { seg(mode); $("console").classList.add("hidden"); } else closeDrawer(); } });
 
 // ---------- three-card introduction (static, no camera moves) ----------
@@ -608,14 +649,14 @@ const STEPS = [
     a: D([[150, HZ.Low], [270, HZ.Significant], [390, HZ.High]]) },
   { h: "But rivers <em>chain them.</em>", p: "October 2015, Twelve Mile Creek, South Carolina: Barr Lake Dam failed, then Gibson's Pond, then Lexington Old Mill Pond. A state study had predicted this exact cascade in 2000.",
     a: D([[150, HZ.High, 24], [270, HZ.High, 24], [390, HZ.High]]) },
-  { h: `Domino finds <em>${N.totals.under_rated_transitive}</em> dams rated below a dam they could topple.`, p: `All ${N.totals.dams.toLocaleString()} dams sit on 564,458 river segments in one Relate graph. A Cypher query applies FEMA's domino rule chain by chain. Circles on the map are these dams; bigger means more buildings beside the river below.`,
+  { h: `Domino finds <em>${N.totals.under_rated_transitive}</em> dams rated below a dam they could topple.`, p: `All ${N.totals.dams.toLocaleString()} dams sit on 564,458 river segments in one Relate graph. A Cypher query applies FEMA's domino rule chain by chain. ${N.totals.tiers.A} of them have the strongest evidence (tier A). Taller columns mean more buildings beside the river below.`,
     a: D([[150, HZ.Low, 24], [270, HZ.Significant, 24], [390, HZ.High]]) }
 ];
 let ii = 0;
 function showStep(i) { ii = i; const s = STEPS[i]; $("istep").textContent = `How it works · ${i + 1} of 3`; [...$("idots").children].forEach((d, j) => d.classList.toggle("on", j <= i));
-  $("itxt").innerHTML = `<div class="txt">${s.a}<h1>${s.h}</h1><p>${s.p}</p></div>`; $("inext").textContent = i === STEPS.length - 1 ? "Start exploring" : "Next"; $("inext").focus(); }
+  $("itxt").innerHTML = `<div class="txt">${s.a}<h1>${s.h}</h1><p>${s.p}</p></div>`; $("inext").textContent = i === STEPS.length - 1 ? "Show me the 2015 cascade" : "Next"; $("iskip").textContent = i === STEPS.length - 1 ? "Explore the map" : "Skip"; $("inext").focus(); }
 function endIntro() { $("intro").classList.add("gone"); $("scrim").classList.add("gone"); localStorage.setItem("domino.seen", "1"); showDepth(); }
-$("inext").onclick = () => ii < STEPS.length - 1 ? showStep(ii + 1) : endIntro();
+$("inext").onclick = async () => { if (ii < STEPS.length - 1) return showStep(ii + 1); endIntro(); await loadState("south-carolina", { fitIt: false }); openDam("SCD01717"); };
 $("iskip").onclick = endIntro;
 $("scrim").onclick = endIntro;
 $("replay").onclick = () => { $("intro").classList.remove("gone"); $("scrim").classList.remove("gone"); showStep(0); };

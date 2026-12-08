@@ -30,7 +30,7 @@ def slim(d):
         if isinstance(v, float):
             if k in ("lat", "lon"):
                 v = round(v, 5)
-            elif k not in EXACT:  # rule inputs stay exact so the browser audit matches the store (622)
+            elif k not in EXACT:  # rule inputs stay exact so the browser audit matches the store (608)
                 v = round(v, 2)
         if isinstance(v, str):
             v = v.strip()
@@ -90,7 +90,14 @@ def main(store=ROOT / "store/domino.rl", out=ROOT / "app/data"):
             {"state": st, "dams": [by[i] for i in keep if i in by], "links": list({(l["up_id"], l["dn_id"]): l for l in ls}.values()),
              "events": events, "failed_in": fi}, separators=(",", ":"), default=str))
     totals = {"dams": len(dams), "links": len(links), "under_rated_transitive": len(under),
-              "via_multi_hop_chain": sum(1 for u in under if u["hops"] > 1), "states": len(states)}
+              "via_multi_hop_chain": sum(1 for u in under if u["hops"] > 1), "states": len(states),
+              "tiers": {t: sum(1 for u in under if u["tier"] == t) for t in "ABC"},
+              "states_with_flags": len({u["state"] for u in under}),
+              "states_with_tier_a": len({u["state"] for u in under if u["tier"] == "A"})}
+    import csv  # the audit result as a flat file for reviewers
+    with open(ROOT / "eval/results/national_consistency.csv", "w", newline="") as fh:
+        w = csv.DictWriter(fh, fieldnames=[k for k in under[0] if k not in ("lat", "lon")], extrasaction="ignore")
+        w.writeheader(); [w.writerow({**u, "chain": json.dumps(u["chain"])}) for u in under]
     (out / "national.json").write_text(json.dumps({"totals": totals, "overview": overview, "under_rated": under, "run": run},
                                                   separators=(",", ":"), default=str))
     for f in [out / "dams_us.json"]:  # no longer used by the page

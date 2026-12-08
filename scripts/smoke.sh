@@ -23,7 +23,7 @@ check "links derived in Cypher alone vs Python (Michigan)" "$(grep -v '^//' quer
 check "Tittabawassee chain (2020 cascade)" "MATCH p=(:Dam {id:'MI00547'})-[:FLOWS_TO*3]->(:Dam {id:'MI00550'}) RETURN [n IN nodes(p) | n.name] AS chain" \
   "rows and rows[0]['chain'] == ['Secord Dam', 'Smallwood Dam', 'Edenville Dam', 'Sanford Dam']"
 check "national audit (queries/consistency.cypher)" "$(grep -v '^//' queries/consistency.cypher)" \
-  "len(rows) == 622 and sum(1 for r in rows if r['hops'] > 1) == 62"
+  "len(rows) == 608 and sum(1 for r in rows if r['hops'] > 1) == 61 and sum(1 for r in rows if r['tier'] == 'A') == 103"
 check "Twelve Mile Creek what-if (2015 cascade)" "$(grep -v '^//' queries/tools/what_if.cypher | sed 's/\$id/\"SCD01717\"/')" \
   "[r['reached_name'] for r in rows] == [\"Gibson's Pond Dam\", 'Lexington Old Mill Pond Dam']"
 echo "MCP: tools/list + one read_cypher call"
