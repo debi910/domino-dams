@@ -11,7 +11,7 @@
     },
     {
       "id": "03-graph",
-      "text": "Domino turns that inventory into a graph. Every dam is snapped to the national river network and linked to the next dam downstream. Sixty-nine thousand links, stored in Relate, an embedded graph database, as one file."
+      "text": "Domino turns that inventory into a graph. Dams are snapped to the national river network and linked to the next dam downstream. Sixty-nine thousand links, stored in Relate, an embedded graph database, as one file."
     },
     {
       "id": "04-cascade",
