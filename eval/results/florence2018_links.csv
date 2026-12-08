@@ -1,11 +1,10 @@
 up_id,dn_id,river_km,travel_h,how,vol_check,peak_check,p_overwhelm,p_volume_v2,qp_up_cms,q_arrive_cms,q_spill_dn_cms,release_m3,surcharge_dn_m3,vol_ratio,checks,placement,gap,state,dn_state,storage_ratio,neg_km,event,dn_failed
 SCD00513,SCD00510,5.486,5.17,walk,exceeds,unknown,1.0,1.0,,,,188722.44,37004.4,5.1,volume_only,1,False,South Carolina,South Carolina,3.2375,-5.486,florence2018,False
+SCD00848,SCD03597,9.714,8.94,walk,exceeds,unknown,1.0,0.995,,,,61674.0,17268.72,3.571428571428571,volume_only,0,False,South Carolina,South Carolina,1.2857142857142858,-9.714,florence2018,False
 SCD03450,SCD03538,19.903,14.18,walk,exceeds,unknown,0.9975,0.99,,,,241762.08000000002,49339.2,4.9,volume_only,0,False,South Carolina,South Carolina,5.794117647058823,-19.903,florence2018,False
 SCD03441,SCD03450,4.05,3.33,walk,within,unknown,0.4975,0.3175,,,,244229.04,244229.04,1.0,volume_only,1,False,South Carolina,South Carolina,1.1979695431472082,-4.05,florence2018,True
 SCD03453,SCD03457,17.543,14.88,walk,within,unknown,0.0,0.0,,,,197356.8,740088.0,0.26666666666666666,volume_only,1,False,South Carolina,South Carolina,0.3787878787878788,-17.543,florence2018,False
 SCD03188,SCD03538,77.398,60.61,walk,exceeds,unknown,0.9975,0.185,,,,148017.6,49339.2,3.0000000000000004,volume_only,0,False,South Carolina,South Carolina,2.5441176470588234,-77.398,florence2018,False
 SCD01824,SCD00010,48.186,30.75,walk,within,unknown,0.0,0.0,,,,66607.92,32266603.32,0.0020642990940020643,volume_only,1,True,South Carolina,South Carolina,0.0011900970515764595,-48.186,florence2018,False
-SCD03532,SCD03564,141.925,91.29,walk,within,unknown,0.0,0.0,,,,55506.6,217092.48,0.2556818181818182,volume_only,0,False,South Carolina,South Carolina,0.38427947598253276,-141.925,florence2018,False
-SCD03539,SCD03564,132.056,74.68,walk,within,unknown,0.0,0.0,,,,99911.88,217092.48,0.4602272727272727,volume_only,0,False,South Carolina,South Carolina,0.6331877729257642,-132.056,florence2018,False
 SCD03530,SCD03539,2.01,1.39,walk,exceeds,unknown,0.8475,0.805,,,,106079.28,78942.72,1.34375,volume_only,1,False,South Carolina,South Carolina,1.006896551724138,-2.01,florence2018,True
 SCD03430,SCD03429,2.805,1.94,walk,within,unknown,0.0,0.0,,,,54273.12,144317.16,0.37606837606837606,volume_only,1,False,South Carolina,South Carolina,0.39915966386554624,-2.805,florence2018,False

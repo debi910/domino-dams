@@ -8,115 +8,115 @@
   ]
  },
  "sc2015": {
-  "links_with_failed_upstream": 30,
+  "links_with_failed_upstream": 29,
   "downstream_also_failed": 7,
   "domino_p_overwhelm": {
-   "auc": 0.329,
+   "auc": 0.422,
    "n_pos": 7,
-   "n_neg": 23
+   "n_neg": 22
   },
   "domino_v2_volume_attenuated": {
-   "auc": 0.41,
+   "auc": 0.487,
    "n_pos": 7,
-   "n_neg": 23
+   "n_neg": 22
   },
   "Y2_storage_ratio": {
-   "auc": 0.286,
+   "auc": 0.396,
    "n_pos": 7,
-   "n_neg": 23
+   "n_neg": 22
   },
   "Y0_shorter_distance": {
-   "auc": 0.708,
+   "auc": 0.695,
    "n_pos": 7,
-   "n_neg": 23
+   "n_neg": 22
   }
  },
  "matthew2016": {
-  "links_with_failed_upstream": 14,
+  "links_with_failed_upstream": 9,
   "downstream_also_failed": 1,
   "domino_p_overwhelm": {
-   "auc": 0.192,
+   "auc": 0.125,
    "n_pos": 1,
-   "n_neg": 13
+   "n_neg": 8
   },
   "domino_v2_volume_attenuated": {
-   "auc": 0.269,
+   "auc": 0.125,
    "n_pos": 1,
-   "n_neg": 13
+   "n_neg": 8
   },
   "Y2_storage_ratio": {
    "auc": 0.0,
    "n_pos": 1,
-   "n_neg": 13
+   "n_neg": 8
   },
   "Y0_shorter_distance": {
-   "auc": 0.923,
+   "auc": 0.875,
    "n_pos": 1,
-   "n_neg": 13
+   "n_neg": 8
   }
  },
  "florence2018": {
-  "links_with_failed_upstream": 10,
+  "links_with_failed_upstream": 9,
   "downstream_also_failed": 2,
   "domino_p_overwhelm": {
-   "auc": 0.625,
+   "auc": 0.429,
    "n_pos": 2,
-   "n_neg": 8
+   "n_neg": 7
   },
   "domino_v2_volume_attenuated": {
-   "auc": 0.75,
+   "auc": 0.571,
    "n_pos": 2,
-   "n_neg": 8
+   "n_neg": 7
   },
   "Y2_storage_ratio": {
-   "auc": 0.625,
+   "auc": 0.429,
    "n_pos": 2,
-   "n_neg": 8
+   "n_neg": 7
   },
   "Y0_shorter_distance": {
-   "auc": 0.938,
+   "auc": 0.929,
    "n_pos": 2,
-   "n_neg": 8
+   "n_neg": 7
   }
  },
  "heldout_combined": {
-  "links_with_failed_upstream": 24,
+  "links_with_failed_upstream": 18,
   "downstream_also_failed": 3,
   "domino_p_overwhelm": {
-   "auc": 0.524,
+   "auc": 0.367,
    "n_pos": 3,
-   "n_neg": 21
+   "n_neg": 15
   },
   "domino_v2_volume_attenuated": {
-   "auc": 0.603,
+   "auc": 0.411,
    "n_pos": 3,
-   "n_neg": 21
+   "n_neg": 15
   },
   "Y2_storage_ratio": {
-   "auc": 0.381,
+   "auc": 0.333,
    "n_pos": 3,
-   "n_neg": 21
+   "n_neg": 15
   },
   "Y0_shorter_distance": {
-   "auc": 0.873,
+   "auc": 0.822,
    "n_pos": 3,
-   "n_neg": 21
+   "n_neg": 15
   }
  },
  "audit": {
   "Michigan": {
-   "links": 803,
-   "rating_gaps": 281,
+   "links": 760,
+   "rating_gaps": 282,
    "gaps_p>=0.5": 39,
    "gaps_p>=0.5_both_checks": 19,
    "gaps_p>=0.5_volume_only": 20
   },
   "South Carolina": {
-   "links": 2216,
-   "rating_gaps": 514,
-   "gaps_p>=0.5": 104,
+   "links": 1954,
+   "rating_gaps": 542,
+   "gaps_p>=0.5": 47,
    "gaps_p>=0.5_both_checks": 0,
-   "gaps_p>=0.5_volume_only": 104
+   "gaps_p>=0.5_volume_only": 47
   }
  }
 }

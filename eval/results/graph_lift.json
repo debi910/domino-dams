@@ -9,39 +9,39 @@
   "pairs": 4658,
   "rates": {
    "downstream": {
-    "pairs": 37,
+    "pairs": 36,
     "v_failed": 10,
-    "rate": 0.2703
+    "rate": 0.2778
    },
    "none": {
-    "pairs": 4577,
+    "pairs": 4580,
     "v_failed": 264,
-    "rate": 0.0577
+    "rate": 0.0576
    },
    "upstream": {
-    "pairs": 44,
+    "pairs": 42,
     "v_failed": 10,
-    "rate": 0.2273
+    "rate": 0.2381
    }
   },
   "rates_by_band": {
-   "(-0.001, 2.0] | downstream": "5/12",
-   "(-0.001, 2.0] | none": "6/28",
+   "(-0.001, 2.0] | downstream": "5/13",
+   "(-0.001, 2.0] | none": "6/27",
    "(-0.001, 2.0] | upstream": "5/12",
-   "(10.0, 25.0] | downstream": "0/6",
-   "(10.0, 25.0] | none": "204/3790",
-   "(10.0, 25.0] | upstream": "0/2",
-   "(2.0, 5.0] | downstream": "5/17",
-   "(2.0, 5.0] | none": "8/178",
+   "(10.0, 25.0] | downstream": "0/4",
+   "(10.0, 25.0] | none": "204/3793",
+   "(10.0, 25.0] | upstream": "0/1",
+   "(2.0, 5.0] | downstream": "5/15",
+   "(2.0, 5.0] | none": "8/180",
    "(2.0, 5.0] | upstream": "5/22",
-   "(5.0, 10.0] | downstream": "0/2",
-   "(5.0, 10.0] | none": "46/581",
-   "(5.0, 10.0] | upstream": "0/8"
+   "(5.0, 10.0] | downstream": "0/4",
+   "(5.0, 10.0] | none": "46/580",
+   "(5.0, 10.0] | upstream": "0/7"
   },
-  "MH_odds_ratio_downstream_vs_none": 3.81,
-  "perm_p_downstream": 0.0029,
-  "MH_odds_ratio_upstream_vs_none": 2.63,
-  "perm_p_upstream": 0.0207,
+  "MH_odds_ratio_downstream_vs_none": 3.6,
+  "perm_p_downstream": 0.0055,
+  "MH_odds_ratio_upstream_vs_none": 2.76,
+  "perm_p_upstream": 0.0138,
   "leave_one_event_out": {
    "sc2015": {
     "pairs": 3390,
@@ -53,7 +53,7 @@
     "pairs": 616,
     "positives": 44,
     "auc_no_graph": 0.52,
-    "auc_graph": 0.517
+    "auc_graph": 0.519
    },
    "florence2018": {
     "pairs": 652,
@@ -67,9 +67,9 @@
   "pairs": 860,
   "rates": {
    "downstream": {
-    "pairs": 31,
+    "pairs": 32,
     "v_failed": 10,
-    "rate": 0.3226
+    "rate": 0.3125
    },
    "none": {
     "pairs": 787,
@@ -77,32 +77,32 @@
     "rate": 0.0762
    },
    "upstream": {
-    "pairs": 42,
+    "pairs": 41,
     "v_failed": 10,
-    "rate": 0.2381
+    "rate": 0.2439
    }
   },
   "rates_by_band": {
-   "(-0.001, 2.0] | downstream": "5/12",
-   "(-0.001, 2.0] | none": "6/28",
+   "(-0.001, 2.0] | downstream": "5/13",
+   "(-0.001, 2.0] | none": "6/27",
    "(-0.001, 2.0] | upstream": "5/12",
-   "(2.0, 5.0] | downstream": "5/17",
-   "(2.0, 5.0] | none": "8/178",
+   "(2.0, 5.0] | downstream": "5/15",
+   "(2.0, 5.0] | none": "8/180",
    "(2.0, 5.0] | upstream": "5/22",
-   "(5.0, 10.0] | downstream": "0/2",
-   "(5.0, 10.0] | none": "46/581",
-   "(5.0, 10.0] | upstream": "0/8"
+   "(5.0, 10.0] | downstream": "0/4",
+   "(5.0, 10.0] | none": "46/580",
+   "(5.0, 10.0] | upstream": "0/7"
   },
-  "MH_odds_ratio_downstream_vs_none": 4.59,
-  "perm_p_downstream": 0.0015,
-  "MH_odds_ratio_upstream_vs_none": 2.76,
-  "perm_p_upstream": 0.0165,
+  "MH_odds_ratio_downstream_vs_none": 4.0,
+  "perm_p_downstream": 0.005,
+  "MH_odds_ratio_upstream_vs_none": 2.82,
+  "perm_p_upstream": 0.015,
   "leave_one_event_out": {
    "sc2015": {
     "pairs": 632,
     "positives": 64,
     "auc_no_graph": 0.54,
-    "auc_graph": 0.543
+    "auc_graph": 0.542
    },
    "matthew2016": {
     "pairs": 114,
@@ -114,7 +114,7 @@
     "pairs": 114,
     "positives": 6,
     "auc_no_graph": 0.701,
-    "auc_graph": 0.741
+    "auc_graph": 0.738
    }
   }
  },
@@ -122,42 +122,41 @@
   "pairs": 16567,
   "rates": {
    "downstream": {
-    "pairs": 48,
+    "pairs": 45,
     "v_failed": 10,
-    "rate": 0.2083
+    "rate": 0.2222
    },
    "none": {
-    "pairs": 16464,
+    "pairs": 16480,
     "v_failed": 692,
     "rate": 0.042
    },
    "upstream": {
-    "pairs": 55,
+    "pairs": 42,
     "v_failed": 10,
-    "rate": 0.1818
+    "rate": 0.2381
    }
   },
   "rates_by_band": {
-   "(-0.001, 2.0] | downstream": "5/12",
-   "(-0.001, 2.0] | none": "6/28",
+   "(-0.001, 2.0] | downstream": "5/13",
+   "(-0.001, 2.0] | none": "6/27",
    "(-0.001, 2.0] | upstream": "5/12",
-   "(10.0, 25.0] | downstream": "0/6",
-   "(10.0, 25.0] | none": "204/3790",
-   "(10.0, 25.0] | upstream": "0/2",
-   "(2.0, 5.0] | downstream": "5/17",
-   "(2.0, 5.0] | none": "8/178",
+   "(10.0, 25.0] | downstream": "0/4",
+   "(10.0, 25.0] | none": "204/3793",
+   "(10.0, 25.0] | upstream": "0/1",
+   "(2.0, 5.0] | downstream": "5/15",
+   "(2.0, 5.0] | none": "8/180",
    "(2.0, 5.0] | upstream": "5/22",
-   "(25.0, 50.0] | downstream": "0/11",
-   "(25.0, 50.0] | none": "428/11887",
-   "(25.0, 50.0] | upstream": "0/11",
-   "(5.0, 10.0] | downstream": "0/2",
-   "(5.0, 10.0] | none": "46/581",
-   "(5.0, 10.0] | upstream": "0/8"
+   "(25.0, 50.0] | downstream": "0/9",
+   "(25.0, 50.0] | none": "428/11900",
+   "(5.0, 10.0] | downstream": "0/4",
+   "(5.0, 10.0] | none": "46/580",
+   "(5.0, 10.0] | upstream": "0/7"
   },
-  "MH_odds_ratio_downstream_vs_none": 3.02,
-  "perm_p_downstream": 0.0095,
-  "MH_odds_ratio_upstream_vs_none": 2.1,
-  "perm_p_upstream": 0.047,
+  "MH_odds_ratio_downstream_vs_none": 3.08,
+  "perm_p_downstream": 0.0105,
+  "MH_odds_ratio_upstream_vs_none": 2.76,
+  "perm_p_upstream": 0.014,
   "leave_one_event_out": {
    "sc2015": {
     "pairs": 12279,
@@ -169,7 +168,7 @@
     "pairs": 2381,
     "positives": 156,
     "auc_no_graph": 0.525,
-    "auc_graph": 0.521
+    "auc_graph": 0.525
    },
    "florence2018": {
     "pairs": 1907,

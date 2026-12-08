@@ -2,9 +2,10 @@
  "nid_rows": 91886,
  "excluded": {
   "outside_lower_48": 272,
-  "no_coordinates": 160
+  "no_coordinates": 160,
+  "no_nid_id": 1
  },
- "dams_lower48": 91456,
+ "dams_lower48": 91455,
  "network": {
   "flowlines": 2691339,
   "duplicate_hydroseq": 0,
@@ -12,25 +13,25 @@
   "outlets_national": 7936
  },
  "snap_quality": {
-  "nearest_only": 33577,
-  "da_match": 32468,
-  "da_mismatch": 22429,
-  "none": 2980
+  "nearest_only": 32606,
+  "da_match": 32001,
+  "da_mismatch": 21817,
+  "none": 5029
  },
- "links": 74286,
- "links_cross_state": 3675,
- "rating_gaps": 16372,
- "flagged": 1989,
- "flagged_both_checks": 807,
- "flagged_confident_placement": 566,
- "reaches_on_paths": 564458,
+ "links": 69249,
+ "links_cross_state": 3863,
+ "rating_gaps": 16840,
+ "flagged": 1835,
+ "flagged_both_checks": 713,
+ "flagged_confident_placement": 541,
+ "reaches_on_paths": 564147,
  "per_state": {
   "Alabama": {
-   "links": 1915,
-   "rating_gaps": 677,
-   "flagged": 86,
-   "flagged_both_checks": 44,
-   "flagged_confident_placement": 37
+   "links": 1859,
+   "rating_gaps": 779,
+   "flagged": 51,
+   "flagged_both_checks": 28,
+   "flagged_confident_placement": 16
   },
   "Arizona": {
    "links": 202,
@@ -47,22 +48,22 @@
    "flagged_confident_placement": 10
   },
   "California": {
-   "links": 949,
+   "links": 943,
    "rating_gaps": 240,
-   "flagged": 17,
+   "flagged": 16,
    "flagged_both_checks": 2,
    "flagged_confident_placement": 3
   },
   "Colorado": {
    "links": 1429,
-   "rating_gaps": 419,
+   "rating_gaps": 418,
    "flagged": 66,
    "flagged_both_checks": 48,
    "flagged_confident_placement": 31
   },
   "Connecticut": {
    "links": 1117,
-   "rating_gaps": 266,
+   "rating_gaps": 265,
    "flagged": 32,
    "flagged_both_checks": 11,
    "flagged_confident_placement": 27
@@ -75,15 +76,15 @@
    "flagged_confident_placement": 3
   },
   "Florida": {
-   "links": 551,
+   "links": 529,
    "rating_gaps": 95,
    "flagged": 46,
    "flagged_both_checks": 30,
    "flagged_confident_placement": 12
   },
   "Georgia": {
-   "links": 4856,
-   "rating_gaps": 715,
+   "links": 4848,
+   "rating_gaps": 722,
    "flagged": 32,
    "flagged_both_checks": 0,
    "flagged_confident_placement": 7
@@ -96,46 +97,46 @@
    "flagged_confident_placement": 6
   },
   "Illinois": {
-   "links": 1498,
-   "rating_gaps": 534,
-   "flagged": 47,
-   "flagged_both_checks": 14,
-   "flagged_confident_placement": 5
+   "links": 1390,
+   "rating_gaps": 526,
+   "flagged": 62,
+   "flagged_both_checks": 11,
+   "flagged_confident_placement": 4
   },
   "Indiana": {
-   "links": 882,
+   "links": 880,
    "rating_gaps": 237,
-   "flagged": 42,
+   "flagged": 43,
    "flagged_both_checks": 36,
    "flagged_confident_placement": 2
   },
   "Iowa": {
-   "links": 3792,
-   "rating_gaps": 725,
-   "flagged": 44,
-   "flagged_both_checks": 33,
-   "flagged_confident_placement": 1
+   "links": 3492,
+   "rating_gaps": 913,
+   "flagged": 46,
+   "flagged_both_checks": 37,
+   "flagged_confident_placement": 2
   },
   "Kansas": {
-   "links": 5166,
-   "rating_gaps": 1213,
+   "links": 5091,
+   "rating_gaps": 1214,
    "flagged": 17,
    "flagged_both_checks": 12,
    "flagged_confident_placement": 2
   },
   "Kentucky": {
-   "links": 856,
-   "rating_gaps": 221,
-   "flagged": 14,
+   "links": 823,
+   "rating_gaps": 224,
+   "flagged": 15,
    "flagged_both_checks": 0,
    "flagged_confident_placement": 0
   },
   "Louisiana": {
-   "links": 526,
-   "rating_gaps": 149,
-   "flagged": 9,
-   "flagged_both_checks": 8,
-   "flagged_confident_placement": 1
+   "links": 472,
+   "rating_gaps": 141,
+   "flagged": 12,
+   "flagged_both_checks": 11,
+   "flagged_confident_placement": 2
   },
   "Maine": {
    "links": 497,
@@ -152,52 +153,52 @@
    "flagged_confident_placement": 1
   },
   "Massachusetts": {
-   "links": 1193,
-   "rating_gaps": 340,
+   "links": 1192,
+   "rating_gaps": 338,
    "flagged": 70,
    "flagged_both_checks": 34,
-   "flagged_confident_placement": 37
+   "flagged_confident_placement": 36
   },
   "Michigan": {
-   "links": 803,
-   "rating_gaps": 281,
+   "links": 760,
+   "rating_gaps": 282,
    "flagged": 39,
    "flagged_both_checks": 19,
-   "flagged_confident_placement": 24
+   "flagged_confident_placement": 23
   },
   "Minnesota": {
    "links": 869,
-   "rating_gaps": 258,
+   "rating_gaps": 263,
    "flagged": 26,
    "flagged_both_checks": 7,
    "flagged_confident_placement": 19
   },
   "Mississippi": {
-   "links": 4950,
-   "rating_gaps": 548,
+   "links": 4945,
+   "rating_gaps": 565,
    "flagged": 15,
    "flagged_both_checks": 3,
    "flagged_confident_placement": 4
   },
   "Missouri": {
-   "links": 4735,
-   "rating_gaps": 682,
-   "flagged": 208,
-   "flagged_both_checks": 27,
-   "flagged_confident_placement": 10
+   "links": 4027,
+   "rating_gaps": 803,
+   "flagged": 189,
+   "flagged_both_checks": 23,
+   "flagged_confident_placement": 8
   },
   "Montana": {
-   "links": 2041,
-   "rating_gaps": 329,
-   "flagged": 33,
-   "flagged_both_checks": 19,
+   "links": 1648,
+   "rating_gaps": 336,
+   "flagged": 23,
+   "flagged_both_checks": 5,
    "flagged_confident_placement": 12
   },
   "Nebraska": {
-   "links": 2153,
-   "rating_gaps": 446,
-   "flagged": 57,
-   "flagged_both_checks": 53,
+   "links": 1633,
+   "rating_gaps": 316,
+   "flagged": 33,
+   "flagged_both_checks": 13,
    "flagged_confident_placement": 0
   },
   "Nevada": {
@@ -208,11 +209,11 @@
    "flagged_confident_placement": 5
   },
   "New Hampshire": {
-   "links": 643,
+   "links": 641,
    "rating_gaps": 203,
-   "flagged": 57,
+   "flagged": 56,
    "flagged_both_checks": 16,
-   "flagged_confident_placement": 34
+   "flagged_confident_placement": 35
   },
   "New Jersey": {
    "links": 698,
@@ -223,57 +224,57 @@
   },
   "New Mexico": {
    "links": 209,
-   "rating_gaps": 41,
+   "rating_gaps": 39,
    "flagged": 3,
    "flagged_both_checks": 0,
    "flagged_confident_placement": 1
   },
   "New York": {
-   "links": 1575,
-   "rating_gaps": 542,
-   "flagged": 89,
-   "flagged_both_checks": 22,
+   "links": 1461,
+   "rating_gaps": 530,
+   "flagged": 60,
+   "flagged_both_checks": 16,
    "flagged_confident_placement": 30
   },
   "North Carolina": {
-   "links": 3490,
-   "rating_gaps": 955,
-   "flagged": 195,
+   "links": 3491,
+   "rating_gaps": 954,
+   "flagged": 193,
    "flagged_both_checks": 66,
    "flagged_confident_placement": 62
   },
   "North Dakota": {
-   "links": 541,
+   "links": 539,
    "rating_gaps": 104,
    "flagged": 2,
    "flagged_both_checks": 0,
    "flagged_confident_placement": 1
   },
   "Ohio": {
-   "links": 1199,
-   "rating_gaps": 395,
-   "flagged": 52,
-   "flagged_both_checks": 32,
+   "links": 1140,
+   "rating_gaps": 401,
+   "flagged": 44,
+   "flagged_both_checks": 24,
    "flagged_confident_placement": 6
   },
   "Oklahoma": {
-   "links": 4238,
-   "rating_gaps": 734,
-   "flagged": 22,
+   "links": 3444,
+   "rating_gaps": 798,
+   "flagged": 21,
    "flagged_both_checks": 18,
-   "flagged_confident_placement": 2
+   "flagged_confident_placement": 3
   },
   "Oregon": {
-   "links": 535,
-   "rating_gaps": 196,
+   "links": 534,
+   "rating_gaps": 195,
    "flagged": 33,
    "flagged_both_checks": 4,
    "flagged_confident_placement": 16
   },
   "Pennsylvania": {
-   "links": 1279,
-   "rating_gaps": 258,
-   "flagged": 28,
+   "links": 1227,
+   "rating_gaps": 244,
+   "flagged": 19,
    "flagged_both_checks": 1,
    "flagged_confident_placement": 7
   },
@@ -285,31 +286,31 @@
    "flagged_confident_placement": 9
   },
   "South Carolina": {
-   "links": 2216,
-   "rating_gaps": 514,
-   "flagged": 104,
+   "links": 1954,
+   "rating_gaps": 542,
+   "flagged": 47,
    "flagged_both_checks": 0,
-   "flagged_confident_placement": 23
+   "flagged_confident_placement": 20
   },
   "South Dakota": {
-   "links": 1693,
-   "rating_gaps": 220,
+   "links": 1455,
+   "rating_gaps": 231,
    "flagged": 32,
    "flagged_both_checks": 32,
    "flagged_confident_placement": 10
   },
   "Tennessee": {
-   "links": 760,
-   "rating_gaps": 274,
-   "flagged": 19,
+   "links": 802,
+   "rating_gaps": 303,
+   "flagged": 51,
    "flagged_both_checks": 0,
-   "flagged_confident_placement": 3
+   "flagged_confident_placement": 4
   },
   "Texas": {
-   "links": 6262,
-   "rating_gaps": 1456,
-   "flagged": 133,
-   "flagged_both_checks": 88,
+   "links": 5140,
+   "rating_gaps": 1473,
+   "flagged": 118,
+   "flagged_both_checks": 80,
    "flagged_confident_placement": 11
   },
   "Utah": {
@@ -321,42 +322,42 @@
   },
   "Vermont": {
    "links": 329,
-   "rating_gaps": 85,
-   "flagged": 8,
+   "rating_gaps": 86,
+   "flagged": 9,
    "flagged_both_checks": 1,
    "flagged_confident_placement": 2
   },
   "Virginia": {
-   "links": 2259,
-   "rating_gaps": 122,
-   "flagged": 18,
+   "links": 2207,
+   "rating_gaps": 125,
+   "flagged": 21,
    "flagged_both_checks": 2,
    "flagged_confident_placement": 6
   },
   "Washington": {
-   "links": 568,
-   "rating_gaps": 131,
-   "flagged": 55,
-   "flagged_both_checks": 28,
-   "flagged_confident_placement": 6
+   "links": 559,
+   "rating_gaps": 132,
+   "flagged": 54,
+   "flagged_both_checks": 27,
+   "flagged_confident_placement": 5
   },
   "West Virginia": {
-   "links": 402,
+   "links": 397,
    "rating_gaps": 35,
    "flagged": 5,
    "flagged_both_checks": 3,
    "flagged_confident_placement": 0
   },
   "Wisconsin": {
-   "links": 877,
-   "rating_gaps": 338,
+   "links": 854,
+   "rating_gaps": 340,
    "flagged": 16,
-   "flagged_both_checks": 8,
+   "flagged_both_checks": 7,
    "flagged_confident_placement": 9
   },
   "Wyoming": {
-   "links": 930,
-   "rating_gaps": 182,
+   "links": 919,
+   "rating_gaps": 216,
    "flagged": 9,
    "flagged_both_checks": 3,
    "flagged_confident_placement": 4

@@ -13,19 +13,19 @@ check() {
   if printf '%s' "$out" | python3 -c "import json,sys; rows=json.load(sys.stdin)['data']; ok=bool($3); print(('PASS ' if ok else 'FAIL ')+sys.argv[1]+': '+str(rows if len(rows)<6 else str(len(rows))+' rows')[:200]); sys.exit(0 if ok else 1)" "$1"; then :; else FAIL=1; fi
 }
 check "graph size" "MATCH (n) RETURN labels(n)[0] AS label, count(*) AS n ORDER BY label" \
-  "{r['label']: r['n'] for r in rows} == {'Dam': 91456, 'Event': 4, 'Reach': 564458, 'Run': 1}"
-check "dam-to-dam links" "MATCH (:Dam)-[f:FLOWS_TO]->(:Dam) RETURN count(f) AS n" "rows[0]['n'] == 74285"
-check "one-hop rating gaps" "MATCH (u:Dam)-[:FLOWS_TO]->(d:Dam) WHERE u.hazard_rank < d.hazard_rank RETURN count(*) AS gaps" "rows[0]['gaps'] == 16371"
+  "{r['label']: r['n'] for r in rows} == {'Dam': 91455, 'Event': 4, 'Reach': 564147, 'Run': 1}"
+check "dam-to-dam links" "MATCH (:Dam)-[f:FLOWS_TO]->(:Dam) RETURN count(f) AS n" "rows[0]['n'] == 69249"
+check "one-hop rating gaps" "MATCH (u:Dam)-[:FLOWS_TO]->(d:Dam) WHERE u.hazard_rank < d.hazard_rank RETURN count(*) AS gaps" "rows[0]['gaps'] == 16840"
 check "links re-walked in Cypher along DOWNSTREAM reaches" "$(grep -v '^//' queries/check_links.cypher)" \
-  "rows[0]['links_checked'] == rows[0]['consistent'] == 64241"
+  "rows[0]['links_checked'] == rows[0]['consistent'] == 59897"
 check "links derived in Cypher alone vs Python (Michigan)" "$(grep -v '^//' queries/derive_links.cypher)" \
-  "rows[0]['dams_with_a_dam_downstream'] == 762 and rows[0]['agree_with_python'] == 749"
+  "rows[0]['dams_with_a_dam_downstream'] == 727 and rows[0]['agree_with_python'] == 713"
 check "Tittabawassee chain (2020 cascade)" "MATCH p=(:Dam {id:'MI00547'})-[:FLOWS_TO*3]->(:Dam {id:'MI00550'}) RETURN [n IN nodes(p) | n.name] AS chain" \
   "rows and rows[0]['chain'] == ['Secord Dam', 'Smallwood Dam', 'Edenville Dam', 'Sanford Dam']"
 check "national audit (queries/consistency.cypher)" "$(grep -v '^//' queries/consistency.cypher)" \
-  "len(rows) == 608 and sum(1 for r in rows if r['hops'] > 1) == 61 and sum(1 for r in rows if r['tier'] == 'A') == 103"
+  "len(rows) == 579 and sum(1 for r in rows if r['hops'] > 1) == 57 and sum(1 for r in rows if r['tier'] == 'A') == 104"
 check "Twelve Mile Creek what-if (2015 cascade)" "$(grep -v '^//' queries/tools/what_if.cypher | sed 's/\$id/\"SCD01717\"/')" \
-  "[r['reached_name'] for r in rows] == [\"Gibson's Pond Dam\", 'Lexington Old Mill Pond Dam']"
+  "[r['reached_name'] for r in rows] == [\"Gibson's Pond Dam\", 'Lexington Old Mill Pond Dam', 'Wilbur and Marge Corley Dam']"
 echo "MCP: tools/list + one read_cypher call"
 MCP=$(printf '%s\n' '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-06-18","capabilities":{},"clientInfo":{"name":"smoke","version":"0"}}}' \
   '{"jsonrpc":"2.0","method":"notifications/initialized"}' '{"jsonrpc":"2.0","id":2,"method":"tools/list"}' \
