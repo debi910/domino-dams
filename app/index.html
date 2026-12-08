@@ -75,7 +75,12 @@ select.state:focus-visible, .seg button:focus-visible, .row:focus-visible, .btn:
 .search::placeholder { color: var(--ink-3); }
 .search:focus { outline: none; border-color: var(--hair-2); }
 .list { overflow: auto; padding: 8px; flex: 1; scrollbar-width: thin; }
-.row { display: grid; grid-template-columns: 1fr auto; gap: 2px 10px; padding: 10px 12px; border-radius: 11px; cursor: pointer; user-select: none; border: 1px solid transparent; }
+.row { display: grid; grid-template-columns: 1fr auto; gap: 2px 10px; padding: 10px 12px; border-radius: 11px; cursor: pointer; user-select: none; border: 1px solid transparent;
+  transition: background-color 150ms var(--ease), transform 160ms var(--ease); animation: rowIn 320ms var(--ease) both; }
+.row:active { transform: scale(.985); }
+@keyframes rowIn { from { opacity: 0; transform: translateY(6px); } }
+.btn, .crumbs button, .seg button, .iconbtn, .close { transition: transform 160ms var(--ease), background-color 150ms var(--ease), color 150ms var(--ease); }
+.seg button:active, .iconbtn:active, .close:active { transform: scale(.96); }
 @media (hover: hover) { .row:hover { background: var(--paper); } }
 .row.sel { background: var(--paper); border-color: var(--hair-2); }
 .row .t { font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -90,8 +95,14 @@ select.state:focus-visible, .seg button:focus-visible, .row:focus-visible, .btn:
 .more { width: 100%; margin: 6px 0 4px; }
 
 /* drawer */
-.drawer { position: fixed; top: 80px; right: 16px; bottom: 16px; width: 400px; border-radius: 16px; z-index: 4; overflow: auto; display: none; scrollbar-width: thin; }
-.drawer.open { display: block; }
+.drawer { position: fixed; top: 80px; right: 16px; bottom: 16px; width: 400px; border-radius: 16px; z-index: 4; overflow: auto; scrollbar-width: thin;
+  transform: translateX(calc(100% + 24px)); transition: transform 420ms cubic-bezier(0.32, 0.72, 0, 1); }
+.drawer.open { transform: none; }
+.chainlist li { animation: rowIn 300ms var(--ease) both; }
+details .body { animation: rowIn 240ms var(--ease); }
+.intro svg .falls { transform-box: fill-box; transform-origin: 100% 100%; animation: tip 560ms cubic-bezier(0.77, 0, 0.175, 1) both; }
+.intro .txt { animation: fadeUp 380ms var(--ease) both; }
+@keyframes fadeUp { from { opacity: 0; transform: translateY(8px); filter: blur(3px); } }
 .drawer .in { padding: 20px 20px 28px; }
 .close { position: sticky; top: 12px; float: right; margin: 12px 12px 0 0; width: 32px; height: 32px; border-radius: 9px; border: 1px solid var(--hair); background: var(--paper); cursor: pointer; z-index: 2; }
 .drawer h3 { font: 400 26px/1.15 Fraunces; margin: 8px 0 6px; letter-spacing: -.01em; }
@@ -104,7 +115,7 @@ select.state:focus-visible, .seg button:focus-visible, .row:focus-visible, .btn:
 .stat .l { font-size: 11px; color: var(--ink-3); margin-top: 4px; line-height: 1.3; }
 .dominoes { width: 100%; height: 120px; margin: 10px 0 0; display: block; overflow: visible; }
 .dominoes .tile { transform-box: fill-box; transform-origin: 100% 100%; }
-.dominoes.go .tile.falls { animation: tip 420ms ease-in both; }
+.dominoes.go .tile.falls { animation: tip 560ms cubic-bezier(0.77, 0, 0.175, 1) both; }
 @keyframes tip { to { transform: rotate(var(--r, 22deg)); } }
 details { border-top: 1px solid var(--hair); }
 details summary { list-style: none; cursor: pointer; padding: 13px 0; font-weight: 500; display: flex; justify-content: space-between; align-items: center; user-select: none; }
@@ -154,6 +165,9 @@ a { color: var(--river); text-decoration: none; } a:hover { text-decoration: und
 .console textarea { width: 100%; height: 150px; background: var(--paper); color: var(--ink); border: 1px solid var(--hair); border-radius: 10px; padding: 12px; font: 13px/1.5 PlexMono; resize: vertical; }
 .console pre { flex: 1; overflow: auto; }
 .console h2 { font: 400 26px Fraunces; margin: 0; }
+.console .ex { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.console .ex button { border: 1px solid var(--hair-2); background: var(--paper); border-radius: 999px; padding: 5px 11px; font-size: 12.5px; cursor: pointer; }
+@media (hover: hover) { .console .ex button:hover { background: var(--card); } }
 .console .row2 { display: flex; gap: 10px; align-items: center; }
 
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
@@ -199,7 +213,8 @@ a { color: var(--river); text-decoration: none; } a:hover { text-decoration: und
 WHERE NOT ()-[:FLOWS_TO]->(u) AND NOT (d)-[:FLOWS_TO]->()
 RETURN [n IN nodes(p) | n.name + ' (' + coalesce(n.hazard,'?') + ')'] AS chain
 ORDER BY length(p) DESC LIMIT 25</textarea>
-  <div class="row2"><button class="btn" id="run">Run query</button><span class="place" id="qtime"></span></div>
+  <div class="ex" id="ex"><span class="place">Try:</span></div>
+  <div class="row2"><button class="btn" id="run">Run query</button><span class="place" id="qtime">Edit any number or name and run it again. Nothing here is pre-recorded.</span></div>
   <pre id="out"></pre>
 </section>
 
@@ -277,7 +292,7 @@ render();  // the list appears before the map finishes
 // ---------- map: flat, light, no terrain ----------
 const HOME = { center: [-96.5, 38.6], zoom: wide() ? 3.6 : 2.6 };
 const map = new maplibregl.Map({
-  container: "map", ...HOME, pitch: 0, maxPitch: 0, dragRotate: false, pitchWithRotate: false, fadeDuration: 0,
+  container: "map", ...HOME, pitch: 0, maxPitch: 70,
   attributionControl: { compact: true },
   style: { version: 8, sources: {
       osm: { type: "raster", tiles: ["https://tile.openstreetmap.org/{z}/{x}/{y}.png"], tileSize: 256, maxzoom: 19,
@@ -288,8 +303,7 @@ const map = new maplibregl.Map({
     ] }
 });
 window.dominoMap = map;
-map.touchZoomRotate.disableRotation();
-map.addControl(new maplibregl.NavigationControl({ showCompass: false }), "bottom-left");
+map.addControl(new maplibregl.NavigationControl({ visualizePitch: true }), "bottom-left");
 
 await new Promise((res) => map.loaded() ? res() : map.on("load", res));
 map.addSource("paths", { type: "geojson", data: fc([]) });
@@ -304,28 +318,81 @@ map.addLayer({ id: "flags", type: "circle", source: "flags", paint: {
 map.addSource("chain", { type: "geojson", data: fc([]) });
 map.addLayer({ id: "chain-halo", type: "line", source: "chain", layout: { "line-cap": "round", "line-join": "round" }, paint: { "line-color": "#ffffff", "line-width": 8 } });
 map.addLayer({ id: "chain", type: "line", source: "chain", layout: { "line-cap": "round", "line-join": "round" }, paint: { "line-color": "#d9401f", "line-width": 3.5 } });
+map.addLayer({ id: "chain-flow", type: "line", source: "chain", paint: { "line-color": "#ffffff", "line-width": 2, "line-dasharray": [0, 4, 3] } });
 map.addSource("sel", { type: "geojson", data: fc([]) });
 map.addLayer({ id: "sel", type: "circle", source: "sel", paint: { "circle-radius": 7, "circle-color": ["get", "c"], "circle-stroke-color": "#16202a", "circle-stroke-width": 2 } });
 
 const go = (o) => map[RM ? "jumpTo" : "easeTo"]({ ...o, duration: 700 });
 const pad = () => wide() ? { left: 400, right: 440, top: 100, bottom: 50 } : { left: 30, right: 30, top: 90, bottom: 40 };
 const fit = (coords, extra = {}) => { if (!coords.length) return; const b = coords.reduce((b, c) => b.extend(c), new maplibregl.LngLatBounds(coords[0], coords[0]));
-  map.fitBounds(b, { padding: pad(), maxZoom: 13, duration: RM ? 0 : 700, ...extra }); };
+  map.fitBounds(b, { padding: pad(), maxZoom: 13, duration: RM ? 0 : 900, pitch: depth ? 50 : 0, bearing: depth ? -15 : 0, ...extra }); };
+
+// ---------- 3. once the page is usable, add depth and motion ----------
+// Nothing here blocks the list or the first map view. Slow machines and ?lite skip terrain.
+const LITE = RM || new URLSearchParams(location.search).has("lite") || !wide() || (navigator.hardwareConcurrency || 8) <= 2;
+let depth = false, colsUp = false;
+function rect(lon, lat, w, h, rot = 0) {  // a w x h metre footprint, rotated, as a GeoJSON ring
+  const kx = 1 / (111320 * Math.cos(lat * Math.PI / 180)), ky = 1 / 110540, c = Math.cos(rot), sn = Math.sin(rot);
+  return [[-w / 2, -h / 2], [w / 2, -h / 2], [w / 2, h / 2], [-w / 2, h / 2], [-w / 2, -h / 2]].map(([x, y]) => [lon + (x * c - y * sn) * kx, lat + (x * sn + y * c) * ky]);
+}
+function tween(ms, fn) { return new Promise((res) => { if (RM) { fn(1); return res(); } const t0 = performance.now();
+  const step = (t) => { const k = Math.max(0, Math.min(1, (t - t0) / ms)); fn(1 - Math.pow(1 - k, 3)); k < 1 ? requestAnimationFrame(step) : res(); }; requestAnimationFrame(step); }); }
+const DEM = ["https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png"];
+function enhance() {
+  const ur = N.under_rated.filter((r) => r.lat != null);
+  map.addSource("cols", { type: "geojson", data: fc(ur.map((r) => ({ type: "Feature", properties: { id: r.dam, h: 8000 + Math.sqrt(r.buildings_below_reached_dam || 0) * 2600, c: HZ[r.chain_reaches] || "#9aa0a4" },
+    geometry: { type: "Polygon", coordinates: [rect(r.lon, r.lat, 15000, 15000)] } }))) });
+  map.addLayer({ id: "cols", type: "fill-extrusion", source: "cols", maxzoom: 8.5, paint: { "fill-extrusion-color": ["get", "c"], "fill-extrusion-height": 0, "fill-extrusion-opacity": 0.9, "fill-extrusion-vertical-gradient": true } }, "chain-halo");
+  map.addSource("tiles", { type: "geojson", data: fc(ur.map((r) => ({ type: "Feature", properties: { id: r.dam, h: 20 + Math.sqrt(r.buildings_below_reached_dam || 0) * 2.2, c: HZ[r.nid_hazard] || "#9aa0a4" },
+    geometry: { type: "Polygon", coordinates: [rect(r.lon, r.lat, 90, 36, 0.5)] } }))) });
+  map.addLayer({ id: "tiles", type: "fill-extrusion", source: "tiles", minzoom: 8.5, paint: { "fill-extrusion-color": ["get", "c"], "fill-extrusion-height": ["get", "h"], "fill-extrusion-opacity": 0.95 } }, "chain-halo");
+  map.setLayerZoomRange("flags", 8.5, 24);
+  hover("cols"); hover("tiles");
+  if (!LITE) {
+    map.addSource("dem", { type: "raster-dem", tiles: DEM, tileSize: 256, encoding: "terrarium", maxzoom: 13, attribution: "Terrain: Mapzen / AWS Terrain Tiles" });
+    map.addSource("dem3d", { type: "raster-dem", tiles: DEM, tileSize: 256, encoding: "terrarium", maxzoom: 13 });
+    map.addLayer({ id: "hill", type: "hillshade", source: "dem", paint: { "hillshade-shadow-color": "#8f846c", "hillshade-highlight-color": "#fffdf8", "hillshade-accent-color": "#c9bea4", "hillshade-exaggeration": 0.45 } }, "paths");
+    map.setTerrain({ source: "dem3d", exaggeration: 1.4 });
+  }
+  fetch("./data/rivers_us.json").then((r) => r.json()).then((RIV) => {  // big rivers, faded in
+    map.addSource("rivers", { type: "geojson", data: RIV });
+    map.addLayer({ id: "rivers", type: "line", source: "rivers", paint: { "line-color": "#2b7fb0", "line-opacity": 0,
+      "line-width": ["interpolate", ["linear"], ["zoom"], 3, ["*", 0.25, ["-", ["get", "o"], 6]], 8, ["*", 0.9, ["-", ["get", "o"], 6]]] } }, "paths");
+    tween(900, (k) => map.setPaintProperty("rivers", "line-opacity", 0.6 * k));
+  }).catch(() => {});
+  depth = true;
+  if ($("intro").classList.contains("gone")) showDepth();
+}
+function showDepth() {
+  if (!depth || colsUp) return; colsUp = true;
+  if (!state && !$("drawer").classList.contains("open")) map.easeTo({ pitch: 45, bearing: -10, duration: RM ? 0 : 1600 });
+  tween(1200, (k) => map.setPaintProperty("cols", "fill-extrusion-height", ["*", ["get", "h"], k]));
+}
+let enhanced = false; const kick = () => { if (enhanced) return; enhanced = true; enhance(); };
+map.once("idle", () => setTimeout(kick, 50)); setTimeout(kick, 1500);  // whichever comes first; slow tiles must not hold it back
+
+// water flowing down the selected chain: step through dash patterns (MapLibre's "animate a line" example)
+const DASH = [[0, 4, 3], [0.5, 4, 2.5], [1, 4, 2], [1.5, 4, 1.5], [2, 4, 1], [2.5, 4, 0.5], [3, 4, 0], [0, 0.5, 3, 3.5], [0, 1, 3, 3], [0, 1.5, 3, 2.5], [0, 2, 3, 2], [0, 2.5, 3, 1.5], [0, 3, 3, 1], [0, 3.5, 3, 0.5]];
+let dashStep = -1, flowOn = false;
+function flow(t) { if (!flowOn || document.hidden) return; const k = Math.floor(t / 70) % DASH.length; if (k !== dashStep) { map.setPaintProperty("chain-flow", "line-dasharray", DASH[k]); dashStep = k; } requestAnimationFrame(flow); }
+function startFlow() { if (RM || flowOn) return; flowOn = true; requestAnimationFrame(flow); }
+document.addEventListener("visibilitychange", () => { if (!document.hidden && flowOn) requestAnimationFrame(flow); });
 
 const tip = new maplibregl.Popup({ closeButton: false, closeOnClick: false, offset: 10, className: "tip" });
-for (const L of ["flags", "sdams"]) {
+function hover(L) {
   map.on("mousemove", L, (e) => { map.getCanvas().style.cursor = "pointer"; const id = e.features[0].properties.id; const d = byId[id] || under[id] || {};
     tip.setLngLat(e.lngLat).setHTML(`<b>${esc(d.name)}</b><br>${chip(d.hazard || d.nid_hazard)}${under[id] ? ` <span class="arrow">→</span> ${chip(under[id].chain_reaches)}` : ""}`).addTo(map); });
   map.on("mouseleave", L, () => { map.getCanvas().style.cursor = ""; tip.remove(); });
   map.on("click", L, (e) => { tip.remove(); openDam(e.features[0].properties.id); });
 }
+hover("flags"); hover("sdams");
 
 // ---------- state loading: JSON + Relate graph, paths afterwards ----------
 let loading = null;
 async function loadState(slug, { fitIt = true } = {}) {
   if (slug === state && (g || !slug)) { if (fitIt && slug) fitState(); return; }
   state = slug; $("state").value = slug; mode = mode === "links" ? "links" : "flagged";
-  if (!slug) { g = null; byId = {}; map.getSource("paths").setData(fc([])); map.getSource("sdams").setData(fc([])); status(); render(); if (fitIt) go({ ...HOME }); return; }
+  if (!slug) { g = null; byId = {}; map.getSource("paths").setData(fc([])); map.getSource("sdams").setData(fc([])); status(); render(); if (fitIt) go({ ...HOME, pitch: depth ? 45 : 0, bearing: depth ? -10 : 0 }); return; }
   $("ph").textContent = "Loading " + N.overview.find((o) => o.slug === slug).state + "…"; $("list").innerHTML = ""; $("stxt").textContent = "loading state…";
   const t0 = performance.now();
   const [G] = await Promise.all([fetch(`./data/states/${slug}.json`).then((r) => r.json()), relateReady]);
@@ -348,7 +415,7 @@ async function loadState(slug, { fitIt = true } = {}) {
     map.getSource("paths").setData(fc(feats));
   }).catch(() => {});
 }
-function fitState() { const own = g.dams.filter((d) => d.state === g.state && d.lat != null); fit(own.map((d) => [d.lon, d.lat]), { padding: { ...pad(), right: 60 } }); }
+function fitState() { const own = g.dams.filter((d) => d.state === g.state && d.lat != null); fit(own.map((d) => [d.lon, d.lat]), { padding: { ...pad(), right: 60 }, pitch: depth ? 35 : 0, bearing: 0 }); }
 function status() {
   if (!RelateDb) return;
   $("stxt").textContent = g ? `${g.state} · ${g.dams.length.toLocaleString()} dams in Relate WASM · built in ${g.ms} ms` : `Relate WASM ready · ${N.totals.dams.toLocaleString()} dams nationally`;
@@ -400,7 +467,7 @@ async function openDam(id, rowEl) {
   const s = rs[0].s; const hit = rs.filter((r) => r.id);
   const nxt = Object.fromEntries(g.links.map((l) => [l.up_id, l.dn_id])); const want = new Set(hit.map((r) => r.id)); const segs = []; let cur = id; const seen = new Set();
   while (nxt[cur] && want.has(nxt[cur]) && !seen.has(cur)) { seen.add(cur); const c = paths[cur + ">" + nxt[cur]]; if (c) segs.push({ type: "Feature", properties: {}, geometry: { type: "LineString", coordinates: c } }); cur = nxt[cur]; }
-  map.getSource("chain").setData(fc(segs));
+  map.getSource("chain").setData(fc(segs)); startFlow();
   const pts = [id, ...hit.map((r) => r.id)].map((i) => byId[i]).filter((d) => d?.lat != null);
   map.getSource("sel").setData(fc(pts.map((d) => pt(d.lon, d.lat, { c: HZ[d.hazard] || "#9aa0a4" }))));
   fit(segs.flatMap((f) => f.geometry.coordinates).concat(pts.map((d) => [d.lon, d.lat])));
@@ -439,7 +506,7 @@ function dominoSvg(s, hit) {  // the chain as dominoes; the last dam reached sta
   const all = [{ hazard: s.hazard, b: s.buildings_10km }, ...hit].slice(0, 9); const n = all.length, W = 360;
   const step = n > 1 ? Math.min(52, (W - 60) / (n - 1)) : 0, x0 = (W - (n - 1) * step - 17) / 2;
   const tiles = all.map((d, i) => { const x = x0 + i * step, h = 54 + Math.min(40, Math.sqrt(d.b || 0) * 0.9);
-    return `<rect class="tile ${i < n - 1 ? "falls" : ""}" style="animation-delay:${i * 90}ms;--r:${i < n - 1 ? 22 : 0}deg" x="${x}" y="${108 - h}" width="17" height="${h}" rx="2.5" fill="${HZ[d.hazard] || "#9aa0a4"}" stroke="#fffdf8" stroke-width="2"/>`; }).join("");
+    return `<rect class="tile ${i < n - 1 ? "falls" : ""}" style="animation-delay:${200 + i * 160}ms;--r:${i < n - 1 ? 22 : 0}deg" x="${x}" y="${108 - h}" width="17" height="${h}" rx="2.5" fill="${HZ[d.hazard] || "#9aa0a4"}" stroke="#fffdf8" stroke-width="2"/>`; }).join("");
   return `<svg class="dominoes" viewBox="0 0 ${W} 112" role="img" aria-label="Chain of ${n} dams"><line x1="0" y1="109" x2="${W}" y2="109" stroke="#cfc7b3"/>${tiles}</svg>
     <div class="place" style="text-align:center;font-size:11px">${n > 1 ? "this dam, then each dam its failure could reach · height = buildings below" : "no dam below that the screen says it would overwhelm"}</div>`;
 }
@@ -449,7 +516,7 @@ $("state").onchange = () => { closeDrawer(); limit = 150; loadState($("state").v
 $("home").onclick = () => { closeDrawer(); limit = 150; loadState(""); };
 $("search").oninput = () => { limit = 150; render(); };
 $("close").onclick = closeDrawer;
-function closeDrawer() { $("drawer").classList.remove("open"); map.getSource("chain").setData(fc([])); map.getSource("sel").setData(fc([])); document.querySelectorAll(".row.sel").forEach((x) => x.classList.remove("sel")); }
+function closeDrawer() { flowOn = false; $("drawer").classList.remove("open"); map.getSource("chain").setData(fc([])); map.getSource("sel").setData(fc([])); document.querySelectorAll(".row.sel").forEach((x) => x.classList.remove("sel")); }
 function seg(m) { $("seg").querySelectorAll("button").forEach((x) => x.classList.toggle("on", x.dataset.mode === m)); }
 $("seg").querySelectorAll("button").forEach((b) => b.onclick = async () => {
   const m = b.dataset.mode; seg(m);
@@ -457,12 +524,31 @@ $("seg").querySelectorAll("button").forEach((b) => b.onclick = async () => {
   $("console").classList.add("hidden"); mode = m; limit = 150; if (m === "links" && !state) await loadState("michigan"); else render();
 });
 $("run").onclick = async () => { $("out").textContent = "Running…"; await relateReady; if (!state) await loadState("michigan");
-  try { const t0 = performance.now(); const r = q($("q").value); $("qtime").textContent = `${r.length} rows · ${Math.round(performance.now() - t0)} ms in Relate WASM`; $("out").textContent = JSON.stringify(r, null, 1); }
+  try { const t0 = performance.now(); const r = q($("q").value); $("qtime").textContent = `${r.length} rows · ${Math.round(performance.now() - t0)} ms, computed just now by Relate WASM over ${g.state} (${g.dams.length.toLocaleString()} dams)`; $("out").textContent = JSON.stringify(r, null, 1); }
   catch (e) { $("qtime").textContent = ""; $("out").textContent = "Error: " + e.message; } };
+const EX = [
+  ["Longest chains", $("q").value],
+  ["Dams a failure reaches in 3 hops", `MATCH p = (u:Dam)-[:FLOWS_TO*3]->(d:Dam)
+WHERE all(r IN relationships(p) WHERE r.p_overwhelm >= 0.5)
+RETURN u.name AS starts_at, u.hazard AS rated, d.name AS reaches, d.hazard AS reached_rating,
+       reduce(km = 0.0, r IN relationships(p) | km + r.river_km) AS river_km
+ORDER BY river_km LIMIT 20`],
+  ["Rating gaps by county", `MATCH (u:Dam)-[f:FLOWS_TO]->(d:Dam)
+WHERE u.hazard_rank < d.hazard_rank AND f.p_overwhelm >= 0.5
+RETURN u.county AS county, count(*) AS gaps, sum(d.buildings_10km) AS buildings_below
+ORDER BY gaps DESC LIMIT 15`],
+  ["Dams that failed in a documented event", `MATCH (d:Dam)-[:FAILED_IN]->(e:Event)
+OPTIONAL MATCH (d)-[f:FLOWS_TO]->(n:Dam)
+RETURN e.name AS event, d.name AS dam, d.hazard AS rated, n.name AS next_dam_below, f.river_km AS km
+ORDER BY event, dam`],
+  ["Graph size", `MATCH (d:Dam) WITH count(d) AS dams
+MATCH ()-[f:FLOWS_TO]->() RETURN dams, count(f) AS links`]
+];
+EX.forEach(([label, cy]) => { const b = document.createElement("button"); b.textContent = label; b.onclick = () => { $("q").value = cy; $("run").click(); }; $("ex").append(b); });
 addEventListener("keydown", (e) => { if (e.key === "Escape") { if (!$("intro").classList.contains("gone")) endIntro(); else if (!$("console").classList.contains("hidden")) { seg(mode); $("console").classList.add("hidden"); } else closeDrawer(); } });
 
 // ---------- three-card introduction (static, no camera moves) ----------
-const D = (cols) => `<svg viewBox="0 0 560 96" aria-hidden="true"><line x1="10" y1="88" x2="550" y2="88" stroke="#cfc7b3"/>${cols.map(([x, c, r = 0]) => `<rect x="${x}" y="22" width="20" height="64" rx="3" fill="${c}" transform="rotate(${r} ${x + 20} 86)"/>`).join("")}</svg>`;
+const D = (cols) => `<svg viewBox="0 0 560 96" aria-hidden="true"><line x1="10" y1="88" x2="550" y2="88" stroke="#cfc7b3"/>${cols.map(([x, c, r = 0], i) => `<rect class="${r ? "falls" : ""}" style="--r:${r}deg;animation-delay:${300 + i * 180}ms" x="${x}" y="22" width="20" height="64" rx="3" fill="${c}"/>`).join("")}</svg>`;
 const STEPS = [
   { h: `${N.totals.dams.toLocaleString()} US dams. <em>Each rated alone.</em>`, p: "The National Inventory of Dams gives every dam a hazard class (Low, Significant or High) for what its own failure would do, as if no other dam existed.",
     a: D([[150, HZ.Low], [270, HZ.Significant], [390, HZ.High]]) },
@@ -473,8 +559,8 @@ const STEPS = [
 ];
 let ii = 0;
 function showStep(i) { ii = i; const s = STEPS[i]; $("istep").textContent = `How it works · ${i + 1} of 3`; [...$("idots").children].forEach((d, j) => d.classList.toggle("on", j <= i));
-  $("itxt").innerHTML = `${s.a}<h1>${s.h}</h1><p>${s.p}</p>`; $("inext").textContent = i === STEPS.length - 1 ? "Start exploring" : "Next"; $("inext").focus(); }
-function endIntro() { $("intro").classList.add("gone"); $("scrim").classList.add("gone"); localStorage.setItem("domino.seen", "1"); }
+  $("itxt").innerHTML = `<div class="txt">${s.a}<h1>${s.h}</h1><p>${s.p}</p></div>`; $("inext").textContent = i === STEPS.length - 1 ? "Start exploring" : "Next"; $("inext").focus(); }
+function endIntro() { $("intro").classList.add("gone"); $("scrim").classList.add("gone"); localStorage.setItem("domino.seen", "1"); showDepth(); }
 $("inext").onclick = () => ii < STEPS.length - 1 ? showStep(ii + 1) : endIntro();
 $("iskip").onclick = endIntro;
 $("scrim").onclick = endIntro;
