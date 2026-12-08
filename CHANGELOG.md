@@ -39,3 +39,4 @@
 - Screen `checks` now says which checks ran: both / peak_only / volume_only / none (peak `not_applicable` no longer counts as a check).
 - App: four views. Pairs (next dam below), Chains (2-6 links of lower-rated dams reaching a higher-rated dam within N km; 143 at 50 km that the pair view can't see), Exposure (per High dam: lower-rated dams upstream within N km; 182 High dams), Cypher console. Click any dam on the map to trace its chain up and down (FLOWS_TO*1..8). Every card shows its Cypher. Queries live in `queries/`.
 - `scripts/smoke.sh`: 7-second check of the committed store with the CLI and MCP. `scripts/mcp.sh` launcher, `.mcp.json` uses it.
+- `examples/agent_session.md` + `agent_transcript.jsonl`: a Claude agent answering four dam-safety questions through Relate's MCP server only (10 tool calls, none errored), via `scripts/mcp_client.py`.
