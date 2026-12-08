@@ -1,0 +1,94 @@
+2026-12-08T17:10:34Z ls -la; ls -la data; cat questions.json
+2026-12-08T17:10:37Z cat run calls.log data/SOURCES.md data/known_chains.csv data/sc20*.csv; zcat data/nid_2026-12-08.csv.gz | head -3; python -c "
+import pandas as pd
+for v in [\"03N\",\"04\"]:
+  n=pd.read_parquet(f\"data/{v}_network.parquet\"); print(n.dtypes); print(n.head(3).T); print(len(n))
+  f=pd.read_parquet(f\"data/{v}_flowlines.parquet\"); print(f.dtypes, len(f))
+"
+2026-12-08T17:11:05Z python snap.py
+2026-12-08T17:11:14Z python -c "
+import pandas as pd
+r=pd.read_parquet(\"work/snap.parquet\")
+print(r.groupby([\"vpu\",\"state\"]).size())
+nid=pd.read_csv(\"data/nid_2026-12-08.csv.gz\",skiprows=1,usecols=[\"NID ID\",\"State\",\"Latitude\"],low_memory=False)
+print(nid[nid.State.isin([\"Michigan\",\"South Carolina\"])].groupby(\"State\").size())
+print(r.dist_km.describe())
+"
+2026-12-08T17:11:31Z python -c "
+from q import *
+pd.set_option(\"display.width\",250); pd.set_option(\"display.max_columns\",20)
+ids=[\"MI00547\",\"MI00548\",\"MI00549\",\"MI00550\",\"SCD01717\",\"SCD00959\",\"SCD00958\",\"SCD00028\",\"SCD00029\",\"MI00137\",\"MI00392\",\"MI00581\",\"MI00592\",\"MI00799\",\"MI00125\",\"MI00238\",\"SC00529\",\"MI00525\",\"MI00532\"]
+print(r[r.nid.isin(ids)][[\"nid\",\"name\",\"river\",\"gnis\",\"how\",\"dist_km\",\"comid\",\"meas\",\"hazard\"]])
+print(set(ids)-set(r.nid))
+for i in ids:
+  if i in R.index: print(i, downstream(i,n=4))
+"
+2026-12-08T17:11:44Z python -c "
+import pandas as pd
+pd.set_option(\"display.width\",250); pd.set_option(\"display.max_rows\",100)
+r=pd.read_parquet(\"work/snap.parquet\")
+x=r[(r.how==\"near\")&r.gnis.notna()]
+print(len(x), len(r[r.how==\"near\"]))
+print(x[x.state==\"Michigan\"][[\"nid\",\"name\",\"river\",\"gnis\",\"dist_km\",\"da\"]].sample(40,random_state=1))
+print(r[r.nid.isin([\"MI02675\",\"MI02676\",\"MI00146\",\"MI00136\"])][[\"nid\",\"name\",\"river\",\"gnis\",\"how\",\"dist_km\",\"da\"]])
+print(r.nid.duplicated().sum())
+"
+2026-12-08T17:11:48Z python insp.py
+2026-12-08T17:12:01Z python - <<EOF
+s=open("snap.py").read()
+old="""        o=np.argsort(dist)
+        best=idx[o[0]]; bd=dist[o[0]]; how=\x27near\x27"""
+new="""        o=np.argsort(dist)
+        best=idx[o[0]]; bd=dist[o[0]]; how=\x27near\x27
+        if rn==\x27TRIB\x27:
+            par=norm(re.sub(r\x27(?i)^.*?(tributary|trib\\.?|tr)\\b[ -]*(to|of)?\x27,\x27\x27,row.river))
+            bad=np.array([par!=\x27\x27 and gn[j]!=\x27\x27 and (gn[j]==par or par in gn[j] or gn[j] in par) for j in idx])
+            ok=[k for k in o if not bad[k] and dist[k]<=0.5]
+            if not ok: continue
+            best=idx[ok[0]]; bd=dist[ok[0]]; how=\x27trib\x27"""
+assert old in s; s=s.replace(old,new)
+s=s.replace("meas=meas,","meas=meas,L=L,")
+s=s.replace("r=pd.DataFrame(out);","r=pd.DataFrame(out); r=r.sort_values([\x27da\x27,\x27dist_km\x27],ascending=[False,True]).drop_duplicates(\x27nid\x27);")
+open("snap.py","w").write(s)
+EOF
+python snap.py && grep -n "TRIB\|par=" snap.py | head
+2026-12-08T17:12:12Z python - <<"EOF"
+L=open("snap.py").read().split("\n")
+L[35]="            par=norm(re.sub(r\"(?i)^.*?(tributary|trib\\.?|tr)\\b[ -]*(to|of)?\",\"\",row.river))"
+L[36]="            bad=np.array([par!=\"\" and gn[j]!=\"\" and (gn[j]==par or par in gn[j] or gn[j] in par or difflib.SequenceMatcher(None,par,gn[j]).ratio()>0.8) for j in idx])"
+L[0]=L[0]+", difflib"
+open("snap.py","w").write("\n".join(L))
+EOF
+sed -n "1p;36,37p" snap.py | cat -A | cut -c1-200; python snap.py
+2026-12-08T17:12:28Z python a1.py
+2026-12-08T17:12:37Z sed -i "s/x.Index, round/x.nid, round/; s/if x.Index != nid/if x.nid != nid/" q.py && grep -c "x.nid" q.py && python -c "
+from q import *
+for i in [\"SC00529\",\"MI00525\",\"MI00532\"]: print(i, upstream(i, maxkm=45))
+print(r[r.nid.isin([\"SCD04062\",\"MI00801\"])].to_string())
+"; python -c "
+import pandas as pd
+nid=pd.read_csv(\"data/nid_2026-12-08.csv.gz\",skiprows=1,low_memory=False)
+x=nid[nid[\"NID ID\"].isin([\"SCD04062\",\"MI00801\"])]
+print(x[[\"NID ID\",\"Dam Name\",\"River or Stream Name\",\"Latitude\",\"Longitude\",\"Hazard Potential Classification\"]].to_string())
+"
+2026-12-08T17:12:52Z python a2.py
+2026-12-08T17:12:56Z sed -i "s/ids = \[\x27SC\x27 + s for s in f.state_id.dropna()\]/ids = [\x27SCD\x27 + s[1:].zfill(5) for s in f.state_id.dropna()]/" a2.py && grep -n "zfill" a2.py && python a2.py | head -40
+2026-12-08T17:13:02Z python -c "
+import pandas as pd
+from q import R
+nid=pd.read_csv(\"data/nid_2026-12-08.csv.gz\",skiprows=1,low_memory=False)
+for st,co in [(\"Michigan\",\"Midland\"),(\"South Carolina\",\"Lexington\")]:
+  x=nid[(nid.State==st)&(nid.County.str.upper()==co.upper())&(nid[\"Hazard Potential Classification\"]==\"High\")]
+  print(st,len(x)); print(x[[\"NID ID\",\"Dam Name\",\"River or Stream Name\"]][~x[\"NID ID\"].isin(R.index)].to_string())
+print(nid[nid[\"NID ID\"].isin([\"MI00549\",\"SCD00024\",\"WI00875\"])][[\"NID ID\",\"Dam Name\",\"State\",\"County\",\"River or Stream Name\",\"Latitude\",\"Longitude\"]].to_string())
+"
+2026-12-08T17:13:08Z python - <<"EOF"
+import json
+a={"Q01":"MI00550","Q02":["MI00547","MI00548","MI00549","MI00550"],"Q03":"SCD00959","Q04":"SCD00958","Q05":"SCD04434",
+"Q06":{"id":"MI00136","km":0.377},"Q07":{"id":"MI00588","km":12.9},"Q08":{"id":"MI00064","km":13.771},"Q09":{"id":"MI00451","km":1.853},
+"Q10":["MI00146"],"Q11":["MI00122","MI01597"],"Q12":[],"Q13":[],"Q14":["MI00201"],"Q15":["WI00875","MI00531"],
+"Q16":7,"Q17":["SCD00959->SCD00958","SCD01717->SCD00959","SCD00029->SCD00028","SCD00581->SCD00580","SCD00579->SCD00580","SCD00594->SCD00595","SCD00599->SCD00600"],
+"Q18":{"id":"SC00224","count":194},"Q19":{"id":"MI00550","count":29},"Q20":148}
+json.dump(a,open("answers.json","w"),indent=1); print(len(a))
+EOF
+wc -l calls.log
