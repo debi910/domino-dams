@@ -39,3 +39,9 @@ Raw-file answers to the basin-wide questions moved from run to run: Q18 upstream
 
 ## Graph errors the agents found
 Two of the four Domino agents flagged that the graph's answers to Q18 and Q19 look like placement errors: Bush Gardens Dam (SCD05059, river "Tr-Saluda River") was attached to the Saluda main stem 1 km away by nearest-line snapping, and Tertiary Pond Dam (MI02676, a Dow brine pond) sits on the Tittabawassee main stem. All four raw-file agents instead answered Saluda Dam and Sanford Dam, which are probably right. So on Q18-Q19 the answer key (Domino's graph) is likely wrong, and Domino's agents were consistently wrong with it. A check of the whole store finds 5,993 dams whose NID river is a tributary ("Tr-X") but which are snapped onto river X itself; 29 of the 608 flags have one in their chain.
+
+# After the fix: re-keying the same 20 questions on the rebuilt store
+
+After the tributary-snapping fix (domino/snap.py) and the national rebuild, `rekey.py` recomputed the answer key for the same 20 questions (`answer_key_rebuilt.json`). Four answers change: Q11 (MI00801 drops out), Q18 (now Upper Quail Hollow Dam SCD02261, 272 upstream), Q19 (now Sanford Dam MI00550, 36 upstream, which is what all four raw-file agents answered), Q20 (159). The runs above were not repeated; scored against the new key, the old-graph Domino answers get 90.8 and the raw-file runs 92.5, 97.5, 90.0 and 87.5.
+
+So, plainly: the raw-file agents' independent snapping caught a class of error in Domino's graph that Domino's own agents could only suspect, and after the fix their basin-wide answers sit closer to the graph than before. Q18's new answer is itself a nearest-line snap (a "Tr-Senn Branch" dam placed on the Saluda 905 m away), so basin-wide counts remain the least certain part of the graph.
