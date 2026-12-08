@@ -59,6 +59,9 @@ def main(nid_path, store_path=ROOT / "store/domino.rl", seed=7):
         res = pd.DataFrame([screen.screen_link(by[u], by[d], km, rng)
                             for u, d, km in zip(links.up_id, links.dn_id, links.river_km)])
         links = pd.concat([links.reset_index(drop=True), res], axis=1)
+        links["vol_ratio"] = links.release_m3 / links.surcharge_dn_m3.where(links.surcharge_dn_m3 > 0)
+        links["checks"] = np.where(links.peak_check.ne("unknown") & links.vol_check.ne("unknown"), "physics",
+                                   np.where(links.vol_check.ne("unknown"), "volume_only", "none"))
         keep = sorted({c for p in paths.values() for c in p})
         reach = net[net.comid.isin(keep)]
         all_s.append(s); all_links.append(links); all_reach.append(reach)

@@ -28,10 +28,10 @@ def snap(dams: pd.DataFrame, flowlines: gpd.GeoDataFrame, network: pd.DataFrame)
     for i, (dam_id, da) in enumerate(zip(dams["dam_id"], dams["da_sqmi"])):
         p = pts.iloc[i]
         if p is None or p.is_empty or not np.isfinite(p.x):
-            out.append((dam_id, pd.NA, np.nan, "none", np.nan)); continue
+            out.append((dam_id, pd.NA, np.nan, "none", np.nan, np.nan)); continue
         idx = tree.query(p.buffer(SEARCH_M), predicate="intersects")
         if len(idx) == 0:
-            out.append((dam_id, pd.NA, np.nan, "none", np.nan)); continue
+            out.append((dam_id, pd.NA, np.nan, "none", np.nan, np.nan)); continue
         c = fl.iloc[idx]
         d = c.distance(p).to_numpy()
         net_da = c["totda_sqkm"].to_numpy(dtype=float)
@@ -44,7 +44,9 @@ def snap(dams: pd.DataFrame, flowlines: gpd.GeoDataFrame, network: pd.DataFrame)
                 j = int(np.argmin(d)); quality = "da_mismatch"
         else:
             j = int(np.argmin(d)); quality = "nearest_only"
-        out.append((dam_id, int(c["comid"].iloc[j]), float(d[j]), quality, float(net_da[j])))
-    res = pd.DataFrame(out, columns=["dam_id", "comid", "snap_m", "snap_quality", "net_da_sqkm"])
+        line = c.geometry.iloc[j]
+        frac = float(line.project(p, normalized=True)) if line.length > 0 else 0.0  # NHDPlus lines run downstream
+        out.append((dam_id, int(c["comid"].iloc[j]), float(d[j]), quality, float(net_da[j]), frac))
+    res = pd.DataFrame(out, columns=["dam_id", "comid", "snap_m", "snap_quality", "net_da_sqkm", "pos_frac"])
     res["comid"] = res["comid"].astype("Int64")
     return res
