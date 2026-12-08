@@ -310,8 +310,8 @@ map.addSource("paths", { type: "geojson", data: fc([]) });
 map.addLayer({ id: "paths", type: "line", source: "paths", minzoom: 6.5, paint: { "line-color": "#2b7fb0", "line-width": 1.3, "line-opacity": 0.55 } });
 map.addSource("sdams", { type: "geojson", data: fc([]) });
 map.addLayer({ id: "sdams", type: "circle", source: "sdams", minzoom: 5.5, paint: {
-  "circle-radius": ["interpolate", ["linear"], ["zoom"], 6, 2.2, 12, 6], "circle-color": ["get", "c"], "circle-stroke-color": "#fffdf8", "circle-stroke-width": 0.8, "circle-opacity": 0.85 } });
-map.addSource("flags", { type: "geojson", data: fc(N.under_rated.filter((r) => r.lat != null).map((r) => pt(r.lon, r.lat, { id: r.dam, r: Math.sqrt(r.buildings_below_reached_dam || 0), c: HZ[r.chain_reaches] || "#9aa0a4" }))) });
+  "circle-radius": ["interpolate", ["linear"], ["zoom"], 6, 2.2, 12, 6], "circle-color": ["get", "c"], "circle-stroke-color": "#fffdf8", "circle-stroke-width": 0.8, "circle-opacity": ["get", "o"], "circle-stroke-opacity": ["get", "o"] } });
+map.addSource("flags", { type: "geojson", data: fc(N.under_rated.filter((r) => r.lat != null).map((r) => pt(r.lon, r.lat, { id: r.dam, st: r.state, r: Math.sqrt(r.buildings_below_reached_dam || 0), c: HZ[r.chain_reaches] || "#9aa0a4" }))) });
 map.addLayer({ id: "flags", type: "circle", source: "flags", paint: {
   "circle-radius": ["interpolate", ["linear"], ["zoom"], 3, ["+", 2.5, ["*", 0.14, ["get", "r"]]], 9, ["+", 6, ["*", 0.4, ["get", "r"]]]],
   "circle-color": ["get", "c"], "circle-opacity": 0.28, "circle-stroke-color": ["get", "c"], "circle-stroke-width": 1.4 } });
@@ -321,6 +321,32 @@ map.addLayer({ id: "chain", type: "line", source: "chain", layout: { "line-cap":
 map.addLayer({ id: "chain-flow", type: "line", source: "chain", paint: { "line-color": "#ffffff", "line-width": 2, "line-dasharray": [0, 4, 3] } });
 map.addSource("sel", { type: "geojson", data: fc([]) });
 map.addLayer({ id: "sel", type: "circle", source: "sel", paint: { "circle-radius": 7, "circle-color": ["get", "c"], "circle-stroke-color": "#16202a", "circle-stroke-width": 2 } });
+
+// state outlines (Census 2017 cartographic boundaries via us-atlas): the chosen state is drawn, the rest dimmed
+let OUT = null;
+fetch("./data/states_outline.json").then((r) => r.json()).then((O) => {
+  OUT = Object.fromEntries(O.features.map((f) => [f.properties.slug, f]));
+  map.addSource("outl", { type: "geojson", data: O });
+  map.addLayer({ id: "st-dim", type: "fill", source: "outl", filter: ["==", ["get", "slug"], ""], paint: { "fill-color": "#f4f0e6", "fill-opacity": 0 } }, "paths");
+  map.addLayer({ id: "st-lines", type: "line", source: "outl", paint: { "line-color": "#9c937e", "line-width": ["interpolate", ["linear"], ["zoom"], 3, 0.5, 8, 1.2], "line-opacity": 0.6 } }, "paths");
+  map.addLayer({ id: "st-halo", type: "line", source: "outl", filter: ["==", ["get", "slug"], ""], layout: { "line-join": "round" }, paint: { "line-color": "#fffdf8", "line-width": 7, "line-opacity": 0.9 } }, "paths");
+  map.addLayer({ id: "st-sel", type: "line", source: "outl", filter: ["==", ["get", "slug"], ""], layout: { "line-join": "round" }, paint: { "line-color": "#16202a", "line-width": 2.2 } }, "paths");
+  outline(state);
+}).catch(() => {});
+function outline(slug) {
+  const name = N.overview.find((o) => o.slug === slug)?.state;
+  map.setFilter("flags", name ? ["==", ["get", "st"], name] : null);
+  if (map.getLayer("cols")) {  // national columns would crowd a state view: show flagged dams as circles there instead
+    map.setLayoutProperty("cols", "visibility", slug ? "none" : "visible");
+    map.setLayerZoomRange("flags", slug ? 0 : 8.5, 24);
+  }
+  if (!map.getLayer("st-sel")) return;
+  const f = ["==", ["get", "slug"], slug || ""];
+  map.setFilter("st-sel", f); map.setFilter("st-halo", f);
+  if (slug) { map.setFilter("st-dim", ["!=", ["get", "slug"], slug]); tween(500, (k) => map.setPaintProperty("st-dim", "fill-opacity", 0.72 * k)); }
+  else map.setFilter("st-dim", ["==", ["get", "slug"], ""]);
+}
+function outlineCoords(slug) { const f = OUT?.[slug]; return f ? f.geometry.coordinates.flatMap((poly) => poly[0]) : []; }
 
 const go = (o) => map[RM ? "jumpTo" : "easeTo"]({ ...o, duration: 700 });
 const pad = () => wide() ? { left: 400, right: 440, top: 100, bottom: 50 } : { left: 30, right: 30, top: 90, bottom: 40 };
@@ -347,17 +373,18 @@ function enhance() {
     geometry: { type: "Polygon", coordinates: [rect(r.lon, r.lat, 90, 36, 0.5)] } }))) });
   map.addLayer({ id: "tiles", type: "fill-extrusion", source: "tiles", minzoom: 8.5, paint: { "fill-extrusion-color": ["get", "c"], "fill-extrusion-height": ["get", "h"], "fill-extrusion-opacity": 0.95 } }, "chain-halo");
   map.setLayerZoomRange("flags", 8.5, 24);
+  outline(state);
   hover("cols"); hover("tiles");
   if (!LITE) {
     map.addSource("dem", { type: "raster-dem", tiles: DEM, tileSize: 256, encoding: "terrarium", maxzoom: 13, attribution: "Terrain: Mapzen / AWS Terrain Tiles" });
     map.addSource("dem3d", { type: "raster-dem", tiles: DEM, tileSize: 256, encoding: "terrarium", maxzoom: 13 });
-    map.addLayer({ id: "hill", type: "hillshade", source: "dem", paint: { "hillshade-shadow-color": "#8f846c", "hillshade-highlight-color": "#fffdf8", "hillshade-accent-color": "#c9bea4", "hillshade-exaggeration": 0.45 } }, "paths");
+    map.addLayer({ id: "hill", type: "hillshade", source: "dem", paint: { "hillshade-shadow-color": "#8f846c", "hillshade-highlight-color": "#fffdf8", "hillshade-accent-color": "#c9bea4", "hillshade-exaggeration": 0.45 } }, map.getLayer("st-dim") ? "st-dim" : "paths");
     map.setTerrain({ source: "dem3d", exaggeration: 1.4 });
   }
   fetch("./data/rivers_us.json").then((r) => r.json()).then((RIV) => {  // big rivers, faded in
     map.addSource("rivers", { type: "geojson", data: RIV });
     map.addLayer({ id: "rivers", type: "line", source: "rivers", paint: { "line-color": "#2b7fb0", "line-opacity": 0,
-      "line-width": ["interpolate", ["linear"], ["zoom"], 3, ["*", 0.25, ["-", ["get", "o"], 6]], 8, ["*", 0.9, ["-", ["get", "o"], 6]]] } }, "paths");
+      "line-width": ["interpolate", ["linear"], ["zoom"], 3, ["*", 0.25, ["-", ["get", "o"], 6]], 8, ["*", 0.9, ["-", ["get", "o"], 6]]] } }, map.getLayer("st-dim") ? "st-dim" : "paths");
     tween(900, (k) => map.setPaintProperty("rivers", "line-opacity", 0.6 * k));
   }).catch(() => {});
   depth = true;
@@ -392,6 +419,7 @@ let loading = null;
 async function loadState(slug, { fitIt = true } = {}) {
   if (slug === state && (g || !slug)) { if (fitIt && slug) fitState(); return; }
   state = slug; $("state").value = slug; mode = mode === "links" ? "links" : "flagged";
+  outline(slug);
   if (!slug) { g = null; byId = {}; map.getSource("paths").setData(fc([])); map.getSource("sdams").setData(fc([])); status(); render(); if (fitIt) go({ ...HOME, pitch: depth ? 45 : 0, bearing: depth ? -10 : 0 }); return; }
   $("ph").textContent = "Loading " + N.overview.find((o) => o.slug === slug).state + "…"; $("list").innerHTML = ""; $("stxt").textContent = "loading state…";
   const t0 = performance.now();
@@ -405,7 +433,7 @@ async function loadState(slug, { fitIt = true } = {}) {
   q("UNWIND $rows AS r MATCH (d:Dam {id: r.dam_id}), (e:Event {id: r.event_id}) CREATE (d)-[:FAILED_IN {source: r.source}]->(e)", { rows: g.failed_in });
   g.ms = Math.round(performance.now() - t0);
   byId = Object.fromEntries(g.dams.map((d) => [d.id, d]));
-  map.getSource("sdams").setData(fc(g.dams.filter((d) => d.lat != null).map((d) => pt(d.lon, d.lat, { id: d.id, c: HZ[d.hazard] || "#9aa0a4" }))));
+  map.getSource("sdams").setData(fc(g.dams.filter((d) => d.lat != null).map((d) => pt(d.lon, d.lat, { id: d.id, c: HZ[d.hazard] || "#9aa0a4", o: d.state === g.state ? 0.9 : 0.3 }))));
   status(); render();
   if (fitIt) fitState();
   paths = {};
@@ -415,7 +443,8 @@ async function loadState(slug, { fitIt = true } = {}) {
     map.getSource("paths").setData(fc(feats));
   }).catch(() => {});
 }
-function fitState() { const own = g.dams.filter((d) => d.state === g.state && d.lat != null); fit(own.map((d) => [d.lon, d.lat]), { padding: { ...pad(), right: 60 }, pitch: depth ? 35 : 0, bearing: 0 }); }
+function fitState() { const oc = outlineCoords(state); const own = g.dams.filter((d) => d.state === g.state && d.lat != null);
+  fit(oc.length ? oc : own.map((d) => [d.lon, d.lat]), { padding: { ...pad(), right: 60 }, pitch: depth ? 35 : 0, bearing: 0 }); }
 function status() {
   if (!RelateDb) return;
   $("stxt").textContent = g ? `${g.state} · ${g.dams.length.toLocaleString()} dams in Relate WASM · built in ${g.ms} ms` : `Relate WASM ready · ${N.totals.dams.toLocaleString()} dams nationally`;

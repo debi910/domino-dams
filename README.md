@@ -149,6 +149,7 @@ python pipeline/export_app.py && python -m http.server -d app 8000
 | Failure records | real, each row sourced | `data/truth/SOURCES.md` |
 | Flood room below a dam | proxy: max − normal storage | NID |
 | Buildings below a dam | proxy: footprints within 300 m of the 10 km of river below; not an inundation map, ignores valley shape and elevation | Overture Maps 2026-11-18.0 (ODbL/CDLA per source) |
+| State outlines in the app | real: Census Bureau cartographic boundaries 2017, 1:10m | us-atlas 3.0.1 TopoJSON redistribution (ISC), `pipeline/export_states.py` |
 | Breach peak | model estimate: Froehlich (1995); embankments only | NID height |
 | Attenuation with distance | **assumption**: exp(−k·km), k uniform 0.005–0.05 per km, not fitted | Published alternatives (Washington Ecology TN1 curves, NRCS TR-66) need inputs we don't have at this scale |
 | Screening spreads | **assumption**: storage ±25%, height ±10%. `p_overwhelm` is a screening score, not a calibrated probability. | |
@@ -165,4 +166,4 @@ Known limits:
 Claude (Anthropic), via Claude Code, wrote most of the code and docs under Debi's direction. Three independent Claude reviewers (software engineer, dam-safety engineer, hackathon judge) critiqued the build. Their findings, such as a height-loader bug and flood-room artefacts, were fixed and are logged in the CHANGELOG. Every number comes from the committed code and data.
 
 ## License
-Apache-2.0. Vendored: Relate-WASM (Apache-2.0), MapLibre GL JS (BSD-3-Clause), Fraunces and IBM Plex fonts (SIL OFL 1.1). Terrain: Mapzen/AWS Terrain Tiles. Map tiles © OpenStreetMap contributors. Building footprints © Overture Maps Foundation and contributors.
+Apache-2.0. Vendored: Relate-WASM (Apache-2.0), MapLibre GL JS (BSD-3-Clause), Fraunces and IBM Plex fonts (SIL OFL 1.1). Terrain: Mapzen/AWS Terrain Tiles. Map tiles © OpenStreetMap contributors. State outlines: US Census Bureau via us-atlas (ISC). Building footprints © Overture Maps Foundation and contributors.
