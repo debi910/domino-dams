@@ -59,6 +59,9 @@ select.state:focus-visible, .seg button:focus-visible, .row:focus-visible, .btn:
 .seg button:active { transform: scale(.97); }
 .seg .pill { position: absolute; left: 4px; top: 4px; height: 42px; border-radius: 10px; background: var(--bone); transition: transform 250ms var(--ease-out), width 250ms var(--ease-out); }
 .spacer { flex: 1; pointer-events: none; }
+.crumbs button, .seg button, select.state, .brand b { white-space: nowrap; }
+@media (max-width: 1240px) { .status { display: none; } }
+@media (max-width: 1020px) { #home, .crumbs .sep { display: none; } .seg button { padding: 0 10px; } }
 .status { font: 12px PlexMono; color: var(--bone-3); background: var(--ink-2); border: 1px solid var(--hair); border-radius: 10px; padding: 6px 10px; white-space: nowrap; }
 .iconbtn { width: 52px; height: 52px; border-radius: 14px; background: var(--ink-2); border: 1px solid var(--hair); cursor: pointer; font: 600 17px Fraunces; transition: transform 160ms var(--ease-out); }
 .iconbtn:active { transform: scale(.96); }
