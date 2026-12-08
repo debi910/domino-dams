@@ -25,3 +25,4 @@
 - Reframe (Debi's decision): audit ranked by river distance, then released volume vs flood room below; breach physics shown only where height + spillway exist. App and README rewritten; README has the results table and the real/proxy/assumption table.
 - Links carry a placement confidence (2 = both dams drainage-checked, 1 = nearest line within 150 m, 0 = weaker): 416 / 944 / 1,558 links. The app lists rating gaps the screen flags first, then by placement confidence, then by river distance, so snapping artefacts don't top the list.
 - Live demo deployed on Netlify (static app/ folder): https://celadon-crumble-6f96f3.netlify.app/ — checked: 3,420 dams, 2,918 links load, 738 audit rows, map tiles load.
+- Map tiles switched from CARTO (now asks for an API key off localhost) to OpenStreetMap standard tiles.
