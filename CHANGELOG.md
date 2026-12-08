@@ -42,3 +42,4 @@
 - `examples/agent_session.md` + `agent_transcript.jsonl`: a Claude agent answering four dam-safety questions through Relate's MCP server only (10 tool calls, none errored), via `scripts/mcp_client.py`.
 - Tests: 12 pytest unit tests (network walk/ordering/cap, screen determinism and missing-input handling, NID loader height fill, dedupe and flood-room artefacts). CI (GitHub Actions): checksum-verified Relate CLI, unit tests, smoke test of the committed store.
 - Provenance: a `(:Run)` node in the store records NID snapshot + sha256, river network, code commit, seed, attenuation range, draws, link cap and scenario.
+- README rewritten after review: removed the wrong '4% heights' claim and the 'NID rates each dam on its own' overclaim; 18 km labelled as Domino's own figure; graph checks, chain/exposure counts, MCP agent session; physics AUCs moved to a 'What did not work' section.
