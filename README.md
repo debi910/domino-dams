@@ -2,6 +2,8 @@
 
 On 19 May 2020, Edenville Dam on Michigan's Tittabawassee River failed. Its flood went 18 km downstream and overtopped and destroyed Sanford Dam ([ASCE Civil Engineering, May 2022](https://asce.org/publications-and-news/civil-engineering-source/civil-engineering-magazine/article/2022/05/michigan-dam-failures-were-foreseeable-and-preventable-report-finds)). Dams fail in chains. The U.S. National Inventory of Dams (NID), however, rates each dam's hazard **on its own**. FEMA's federal guidelines (FEMA P-333) say a dam whose failure would contribute to the failure of a dam below it should be rated at least as high as that dam.
 
+**Live demo: https://celadon-crumble-6f96f3.netlify.app/** (runs Relate as WebAssembly in your browser; no login).
+
 **Domino** builds the river network between dams as a graph in [Relate](https://github.com/relatedb/relate). It finds which dams really sit in series, then lists every upstream dam that is rated *below* the dam it drains into, ranked by how close the two are and how much water the upstream dam would release.
 
 ## Ours vs simple methods (real data, committed results)
