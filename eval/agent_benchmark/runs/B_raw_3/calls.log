@@ -1,0 +1,18 @@
+2026-12-08T17:18:27Z ls -la . data; cat questions.json
+2026-12-08T17:18:31Z cat data/SOURCES.md; cat data/known_chains.csv; cat data/sc20*.csv; zcat data/nid_2026-12-08.csv.gz | head -3; python -c "
+import pandas as pd
+for v in [\"03N\",\"04\"]:
+  d=pd.read_parquet(f\"data/{v}_network.parquet\"); print(d.dtypes); print(d.head(3).T); print(len(d))
+"
+2026-12-08T17:18:52Z time python prep.py
+2026-12-08T17:18:58Z python look.py MI00547 MI00548 MI00549 MI00550 SCD01717 SCD00959 SCD00958 SCD00028 SCD00029
+2026-12-08T17:19:14Z python snap.py
+2026-12-08T17:19:28Z python a1.py
+2026-12-08T17:19:46Z python a2.py
+2026-12-08T17:19:56Z python fix.py && python a3.py
+2026-12-08T17:20:06Z python a4.py; python look.py MI00238 SC00529
+2026-12-08T17:20:17Z python a5.py
+2026-12-08T17:20:27Z python a6.py
+2026-12-08T17:20:36Z python a7.py
+2026-12-08T17:20:52Z python snap2.py && python fix.py && python a8.py && python a1.py | grep -A1 "^S"
+2026-12-08T17:21:04Z python w.py && python -c "import json;print(len(json.load(open(\"answers.json\"))))"

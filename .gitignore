@@ -7,3 +7,4 @@ node_modules/
 .env
 data/national/reaches.parquet
 data/national/reach_edges.parquet
+data/nhd_national/

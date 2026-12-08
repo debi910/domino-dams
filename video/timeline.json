@@ -1,0 +1,123 @@
+{
+ "segments": [
+  {
+   "name": "s1_valley",
+   "frames": "/tmp/fr_valley",
+   "voice": [
+    [
+     "01-hook",
+     1.0
+    ]
+   ],
+   "start": 0.0,
+   "dur": 21.5
+  },
+  {
+   "name": "s2_nation",
+   "frames": "/tmp/fr_nation",
+   "voice": [
+    [
+     "02-gap",
+     0.3
+    ],
+    [
+     "03-graph",
+     15.3
+    ],
+    [
+     "05-national",
+     30.9
+    ]
+   ],
+   "start": 21.5,
+   "dur": 43.6
+  },
+  {
+   "name": "s3_app_cascade",
+   "app": "/tmp/fr_app",
+   "t0": 1796747175.401,
+   "t1": 1796747185.401,
+   "voice": [
+    [
+     "04-cascade",
+     0.4
+    ]
+   ],
+   "start": 65.1,
+   "dur": 10.03
+  },
+  {
+   "name": "s4_app_cypher",
+   "app": "/tmp/fr_app",
+   "t0": 1796747187.747,
+   "t1": 1796747198.747,
+   "voice": [
+    [
+     "06-live",
+     0.6
+    ]
+   ],
+   "start": 75.13,
+   "dur": 11.03
+  },
+  {
+   "name": "s5_agent",
+   "frames": "/tmp/fr_agent",
+   "voice": [
+    [
+     "07-agent",
+     0.4
+    ]
+   ],
+   "start": 86.17,
+   "dur": 10.8
+  },
+  {
+   "name": "s6_close",
+   "frames": "/tmp/fr_close",
+   "voice": [
+    [
+     "08-close",
+     0.3
+    ]
+   ],
+   "start": 96.97,
+   "dur": 15.0
+  }
+ ],
+ "voice": [
+  [
+   "01-hook",
+   1.0
+  ],
+  [
+   "02-gap",
+   21.8
+  ],
+  [
+   "03-graph",
+   36.8
+  ],
+  [
+   "05-national",
+   52.4
+  ],
+  [
+   "04-cascade",
+   65.5
+  ],
+  [
+   "06-live",
+   75.73333299999999
+  ],
+  [
+   "07-agent",
+   86.566666
+  ],
+  [
+   "08-close",
+   97.26666599999999
+  ]
+ ],
+ "total": 111.96666599999999
+}

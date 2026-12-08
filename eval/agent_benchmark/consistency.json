@@ -1,0 +1,18 @@
+{
+ "A_domino": {
+  "runs": 4,
+  "agree": 20,
+  "share": 1.0,
+  "disagree_on": []
+ },
+ "B_raw": {
+  "runs": 4,
+  "agree": 17,
+  "share": 0.85,
+  "disagree_on": [
+   "Q18",
+   "Q19",
+   "Q20"
+  ]
+ }
+}

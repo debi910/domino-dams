@@ -1,0 +1,5 @@
+exec(open('q.py').read())
+net=pd.read_parquet('data/03N_network.parquet').set_index('comid')
+for c in [11749815,11748743,11749819]: print(c, net.loc[c,['length_km','pathlength_km','dn_comid','totda_sqkm']].to_dict())
+x=net.loc[11748743]; p=x.pathlength_km+x.length_km*(1-0.2215)
+w=Si.loc['NC01385']; print('Wilds dist from nearest snap', w.pos-p, 'east dike', Si.loc['SC83011'].pos-p)

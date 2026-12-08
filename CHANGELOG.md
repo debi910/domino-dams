@@ -89,3 +89,11 @@
 - README: claims softened where the screen has no demonstrated skill; tier counts; building total 199,823 over 442 reached dams counted once; "How we check the graph" says what the link re-walk does and does not prove; the v2 volume attenuation is labelled as having no physical basis. New example: Cedar Lake Dam → Scoville Reservoir Dam (CT, tier A).
 - App first screen: a "Start here" card for the 2015 Twelve Mile Creek cascade; the intro ends on it. Tier filter chips; state lists show the audit Cypher they just ran with its time; console results as a table, read-only, with "This state's audit" as an example.
 - `examples/agent_session.md` re-recorded on the national store by a Claude agent limited to the `domino-tools` MCP server (`scripts/mcp_call.py`, every call in `examples/agent_transcript.jsonl`).
+
+## 2026-12-08 (night IST) - demo video
+- 1:52 demo video: 3D Twelve Mile Creek cascade, 3D national graph (91,455 dams, 74,285 links, 608 flags), real app recording (cascade + Cypher console), recorded MCP agent answer, what did not work, end card. Natural voice from Kokoro (am_michael) run locally. Sources in `video/`; captions `video/domino-demo.en.srt`.
+
+## 2026-12-08 (late night IST) - agent benchmark, tributary snapping fix, rebuild
+- Agent benchmark (eval/agent_benchmark/, pre-registered): Domino MCP agent 100 vs raw-files agent 88.3 (pre-set 30-point gap not met); 4 runs each: Domino agents agree on 20/20 answers, raw-file agents on 17/20 (pre-set 20-point gap not met, 15).
+- Bug found by the benchmark agents: 5,993 dams the NID lists on a tributary ("Tr-X") were snapped onto river X itself. `domino/snap.py` now excludes flowlines named X for such dams (spelling-tolerant; tests/test_snap_tributary.py); 6,442 dams re-placed, 1,135 left unplaced.
+- Rebuilt national graph, exposure, store, app data, evaluation: 69,249 links (was 74,285), 16,840 rating gaps (16,371), 579 flags (608; 57 multi-hop, was 61), tiers A 104 / B 170 / C 305 (103 / 180 / 325), buildings 198,608 over 433 reached dams. Graph-lift OR 3.6, p = 0.006 (3.8, 0.003). Held-out storms re-scored: breach 0.37 vs distance 0.82 (0.52 vs 0.87). Twelve Mile Creek what-if now also reaches Wilbur and Marge Corley Dam (Low), which held in 2015.

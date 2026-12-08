@@ -1,0 +1,111 @@
+2026-12-08T17:18:28Z ls -la; ls -la data; cat questions.json
+2026-12-08T17:18:32Z cat run calls.log; cd data; cat SOURCES.md known_chains.csv sc*.csv; python -c "
+import pandas as pd
+for v in [\"03N\",\"04\"]:
+  n=pd.read_parquet(f\"{v}_network.parquet\"); print(n.dtypes); print(n.head(3).T); print(len(n))
+  f=pd.read_parquet(f\"{v}_flowlines.parquet\"); print(f.dtypes, len(f))
+"; zcat nid_2026-12-08.csv.gz | head -3
+2026-12-08T17:18:58Z python snap.py
+2026-12-08T17:19:22Z python q1.py
+2026-12-08T17:19:41Z python diag.py MI00549,SC00529,SCD04095,SCD04062,SCD04341,MI02675,MI02676 1.5
+2026-12-08T17:19:52Z python -c "
+import pandas as pd
+n=pd.read_csv(\"data/nid_2026-12-08.csv.gz\",skiprows=1,low_memory=False)
+print(n[\"NID ID\"].duplicated().sum())
+print(n[n[\"NID ID\"].isin([\"SC00529\",\"MI00549\",\"MI00550\"])][[\"NID ID\",\"Dam Name\",\"Other Names\",\"Latitude\",\"Longitude\",\"Is Associated Structure?\",\"River or Stream Name\",\"Dam Length (Ft)\",\"NID Height (Ft)\"]].to_string())
+"
+2026-12-08T17:19:59Z python - <<EOF
+import re
+s=open("snap.py").read()
+s=s.replace("nid = nid[[\x27nid\x27,","nid[\x27assoc\x27]=nid[\x27Is Associated Structure?\x27].eq(\x27Yes\x27)\nnid = nid[[\x27assoc\x27,\x27nid\x27,")
+open("snap.py","w").write(s)
+EOF
+grep -n assoc snap.py
+2026-12-08T17:20:14Z python snap.py 2>&1|tail; sed -i "s/.comid., .gnis., .dist_m., .match., .near_dist., .meas./\x27comid\x27, \x27gnis\x27, \x27dist_m\x27, \x27match\x27, \x27ftype\x27, \x27meas\x27/" net.py; python q1.py 2>&1 | tail -45
+2026-12-08T17:20:37Z python snap.py 2>&1|tail -4; python q1.py 2>&1 | tail -45
+2026-12-08T17:21:01Z python -c "
+import pandas as pd
+n=pd.read_parquet(\"data/04_network.parquet\")
+print(n.ftype.value_counts()); print(n[n.gnis_name.fillna(\"\").str.contains(\"Saginaw River\")].sort_values(\"hydroseq\").head(3)[[\"comid\",\"pathlength_km\",\"length_km\",\"dn_comid\",\"ftype\"]])
+x=n.set_index(\"comid\"); c=int(n[n.gnis_name.fillna(\"\").str.contains(\"Saginaw River\")].sort_values(\"hydroseq\").comid.iloc[0])
+for i in range(4):
+  r=x.loc[c]; print(c,r.gnis_name,r.ftype,r.pathlength_km,r.length_km,r.dn_comid); c=r.dn_comid
+"; python diag.py MI00801,MI01815
+2026-12-08T17:21:07Z python - <<EOF
+s=open("net.py").read()
+s=s.replace("""    c2dn = {}
+""","""    c2dn = {}
+    stop = set(n.comid[(n.ftype == \"Coastline\") | (n.pathlength_km < 0)].astype(\"int64\"))
+""")
+s=s.replace("""        c2dn[c] = hs2c.get(d)
+""","""        c2dn[c] = None if c in stop else hs2c.get(d)
+        if c2dn[c] in stop: c2dn[c] = None
+""")
+open("net.py","w").write(s)
+EOF
+python q1.py | grep -E "MI0054|MI00525|MI00581"
+2026-12-08T17:21:17Z time python q2.py
+2026-12-08T17:21:31Z sed -i "s/ids = \[.SC. + s for s in f.state_id.dropna()\]/ids = [\"SCD0\" + s[1:] for s in f.state_id.dropna()]/" q2.py; grep -n "SCD0" q2.py; python -c "
+import pandas as pd
+pd.set_option(\"display.width\",250)
+n=pd.read_csv(\"data/nid_2026-12-08.csv.gz\",skiprows=1,low_memory=False)
+n=n[~n[\"Is Associated Structure?\"].eq(\"Yes\")]
+c=[\"NID ID\",\"Dam Name\",\"River or Stream Name\",\"Hazard Potential Classification\",\"Latitude\",\"Longitude\",\"County\"]
+print(n[(n.State==\"Michigan\")&(n.County==\"Midland\")][c].to_string())
+print(n[(n.Latitude.between(34.9,35.2))&(n.Longitude.between(-83.1,-82.8))][c].to_string())
+print(n[n[\"NID ID\"]==\"SCD02261\"][c])
+print(n[n.State==\"Michigan\"].shape, n[n.State==\"Michigan\"][\"Hazard Potential Classification\"].value_counts())
+"; python diag.py SCD02261 0.8
+2026-12-08T17:21:50Z python - <<EOF
+s=open("snap.py").read()
+s=s.replace("""            if match: continue
+            score = dist[k] + (0 if not g else 150)
+            ok = dist[k] <= 1000
+            match = False""","""            side = match
+            score = dist[k] + (400 if match else (0 if not g else 150))
+            ok = dist[k] <= 1000""")
+s=s.replace("""            score = dist[k] - (600 if match else 0)""","""            side = False
+            score = dist[k] - (600 if match else 0)""")
+s=s.replace("rows.append((pi[k], gi[k], comids[k], dist[k], match, score))","rows.append((pi[k], gi[k], comids[k], dist[k], match, score, side))")
+s=s.replace("\x27match\x27, \x27score\x27])","\x27match\x27, \x27score\x27, \x27side\x27])")
+s=s.replace("match=bb.match,","match=bb.match, side=bb.side,")
+open("snap.py","w").write(s)
+n=open("net.py").read()
+n=n.replace("for r in S.itertuples():\n","for r in S.itertuples():\n    if r.side: continue\n")
+n=n.replace("\x27match\x27, \x27ftype\x27","\x27match\x27, \x27side\x27, \x27ftype\x27")
+open("net.py","w").write(n)
+EOF
+python snap.py | tail -2; python -c "
+import pandas as pd; s=pd.read_csv(\"snapped.csv\"); print(s.side.sum(), s.groupby([\"vpu\",\"side\"]).size())"; python q1.py | grep -- "->" ; python q2.py
+2026-12-08T17:22:09Z python diag.py SCD00024 1.5; python -c "
+from net import *
+for d,k in sorted(upstream(\"SC00529\",40),key=lambda x:x[1]): print(d,S.loc[d,\"name\"],S.loc[d,\"haz\"],S.loc[d,\"river\"],k,S.loc[d,\"side\"])
+print(upstream(\"SC00706\",25))
+"
+2026-12-08T17:22:21Z python -c "
+import pandas as pd
+n=pd.read_csv(\"data/nid_2026-12-08.csv.gz\",skiprows=1,low_memory=False)
+c=[\"NID ID\",\"Dam Name\",\"River or Stream Name\",\"Hazard Potential Classification\",\"Latitude\",\"Longitude\",\"County\",\"Is Associated Structure?\"]
+print(n[(n[\"NID ID\"]==\"SCD00024\")|n[\"Dam Name\"].str.contains(\"Elizabeth\",na=False)&(n.State==\"South Carolina\")][c].to_string())
+"; python diag.py SC00529 0.4
+2026-12-08T17:22:28Z sed -i "s/nid = pd.read_csv(.data\/nid_2026-12-08.csv.gz., skiprows=1, low_memory=False).set_index(.NID ID.)/nid = pd.read_csv(\"data\/nid_2026-12-08.csv.gz\", skiprows=1, low_memory=False); nid = nid[nid[\"Is Associated Structure?\"].ne(\"Yes\")].drop_duplicates(\"NID ID\").set_index(\"NID ID\")/" diag.py; python diag.py SC00529 0.4; python -c "
+import pandas as pd
+n=pd.read_csv(\"data/nid_2026-12-08.csv.gz\",skiprows=1,low_memory=False)
+c=[\"NID ID\",\"Dam Name\",\"River or Stream Name\",\"Hazard Potential Classification\",\"Latitude\",\"Longitude\",\"County\"]
+print(n[n.Latitude.between(34.10,34.125)&n.Longitude.between(-81.0,-80.975)][c].to_string())
+"
+2026-12-08T17:22:37Z python -c "
+import pandas as pd
+n=pd.read_parquet(\"data/03N_network.parquet\").set_index(\"comid\")
+print(n.loc[[11749815,11748743,11749819],[\"length_km\",\"pathlength_km\",\"gnis_name\",\"wb_comid\"]])
+s=pd.read_csv(\"snapped.csv\").set_index(\"nid\"); print(s.loc[\"SC00529\",[\"frac\",\"meas\"]])
+"
+2026-12-08T17:22:46Z python -c "
+import json
+a={\"Q01\":\"MI00550\",\"Q02\":[\"MI00547\",\"MI00548\",\"MI00549\",\"MI00550\"],\"Q03\":\"SCD00959\",\"Q04\":\"SCD00958\",\"Q05\":\"SCD04434\",
+\"Q06\":{\"id\":\"MI00136\",\"km\":0.377},\"Q07\":{\"id\":\"MI00588\",\"km\":12.9},\"Q08\":{\"id\":\"MI00064\",\"km\":13.771},\"Q09\":{\"id\":\"MI00451\",\"km\":1.853},
+\"Q10\":[\"MI00146\"],\"Q11\":[\"MI00122\",\"MI01597\"],\"Q12\":[],\"Q13\":[],\"Q14\":[\"MI00201\"],\"Q15\":[\"WI00875\",\"MI00531\"],
+\"Q16\":7,\"Q17\":[\"SCD01717->SCD00959\",\"SCD00959->SCD00958\",\"SCD00029->SCD00028\",\"SCD00581->SCD00580\",\"SCD00579->SCD00580\",\"SCD00594->SCD00595\",\"SCD00599->SCD00600\"],
+\"Q18\":{\"id\":\"SC00224\",\"count\":261},\"Q19\":{\"id\":\"MI00550\",\"count\":37},\"Q20\":168}
+json.dump(a,open(\"answers.json\",\"w\"),indent=1); print(len(a))
+"; wc -l calls.log

@@ -1,0 +1,79 @@
+1
+00:00:01,000 --> 00:00:04,353
+October 2015. A flood hits South Carolina.
+
+2
+00:00:04,403 --> 00:00:07,757
+On Twelve Mile Creek, Barr Lake Dam fails.
+
+3
+00:00:07,807 --> 00:00:14,806
+Its water takes out Gibson's Pond, then Lexington Old Mill Pond. Three dams. One chain.
+
+4
+00:00:14,856 --> 00:00:20,235
+A state study had warned about exactly this, fifteen years earlier.
+
+5
+00:00:21,800 --> 00:00:30,224
+Yet the National Inventory of Dams rates all ninety-one thousand US dams one at a time, as if no other dam existed.
+
+6
+00:00:30,274 --> 00:00:36,193
+A dam rated low hazard can sit right above a high hazard dam it could knock down.
+
+7
+00:00:36,800 --> 00:00:39,608
+Domino turns that inventory into a graph.
+
+8
+00:00:39,658 --> 00:00:45,811
+Every dam is snapped to the national river network and linked to the next dam downstream.
+
+9
+00:00:45,861 --> 00:00:51,875
+Seventy-four thousand links, stored in Relate, an embedded graph database, as one file.
+
+10
+00:00:52,400 --> 00:01:00,558
+Run across the country, it flags six hundred and eight dams in forty-five states, each rated below a dam it could topple.
+
+11
+00:01:00,608 --> 00:01:04,425
+Evidence tiers put the strongest hundred and three first.
+
+12
+00:01:05,500 --> 00:01:08,164
+The app opens on the 2015 cascade.
+
+13
+00:01:08,214 --> 00:01:14,389
+One Cypher query walks the river and finds the same chain the state predicted.
+
+14
+00:01:15,733 --> 00:01:20,787
+Nothing is pre-recorded. Relate runs inside your browser as WebAssembly.
+
+15
+00:01:20,837 --> 00:01:24,686
+Edit the query, run it again, and see how long it took.
+
+16
+00:01:26,567 --> 00:01:33,342
+The same store is served over MCP, so an AI agent can ask what happens if a dam fails.
+
+17
+00:01:33,392 --> 00:01:36,437
+The agent explains. The graph computes.
+
+18
+00:01:37,267 --> 00:01:39,186
+And we say what didn't work.
+
+19
+00:01:39,236 --> 00:01:46,853
+Our breach physics was no better than distance alone, so we rank by evidence, not by a model we can't defend.
+
+20
+00:01:46,903 --> 00:01:49,526
+Domino. Because dams don't fail alone.

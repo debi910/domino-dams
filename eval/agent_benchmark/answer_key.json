@@ -1,0 +1,148 @@
+[
+ {
+  "answer": "MI00550",
+  "id": "Q01",
+  "kind": "next_id"
+ },
+ {
+  "answer": [
+   "MI00547",
+   "MI00548",
+   "MI00549",
+   "MI00550"
+  ],
+  "id": "Q02",
+  "kind": "ordered_ids"
+ },
+ {
+  "answer": "SCD00959",
+  "id": "Q03",
+  "kind": "next_id"
+ },
+ {
+  "answer": "SCD00958",
+  "id": "Q04",
+  "kind": "next_id"
+ },
+ {
+  "answer": {
+   "name_contains": "Forest Lake"
+  },
+  "id": "Q05",
+  "kind": "next_id_or_name"
+ },
+ {
+  "answer": {
+   "id": "MI00136",
+   "km": 0.376
+  },
+  "id": "Q06",
+  "kind": "next_id_km"
+ },
+ {
+  "answer": {
+   "id": "MI00588",
+   "km": 12.994
+  },
+  "id": "Q07",
+  "kind": "next_id_km"
+ },
+ {
+  "answer": {
+   "id": "MI00064",
+   "km": 13.771
+  },
+  "id": "Q08",
+  "kind": "next_id_km"
+ },
+ {
+  "answer": {
+   "id": "MI00451",
+   "km": 1.855
+  },
+  "id": "Q09",
+  "kind": "next_id_km"
+ },
+ {
+  "answer": [
+   "MI00146"
+  ],
+  "id": "Q10",
+  "kind": "id_set"
+ },
+ {
+  "answer": [
+   "MI00122",
+   "MI00801",
+   "MI01597"
+  ],
+  "id": "Q11",
+  "kind": "id_set"
+ },
+ {
+  "answer": [],
+  "id": "Q12",
+  "kind": "id_set"
+ },
+ {
+  "answer": [],
+  "id": "Q13",
+  "kind": "id_set"
+ },
+ {
+  "answer": [
+   "MI00201"
+  ],
+  "id": "Q14",
+  "kind": "id_set"
+ },
+ {
+  "answer": [
+   "MI00531",
+   "WI00875"
+  ],
+  "id": "Q15",
+  "kind": "id_set"
+ },
+ {
+  "answer": 7,
+  "id": "Q16",
+  "kind": "count"
+ },
+ {
+  "answer": [
+   "SCD00029->SCD00028",
+   "SCD00579->SCD00580",
+   "SCD00581->SCD00580",
+   "SCD00594->SCD00595",
+   "SCD00599->SCD00600",
+   "SCD00959->SCD00958",
+   "SCD01717->SCD00959"
+  ],
+  "id": "Q17",
+  "kind": "pair_set"
+ },
+ {
+  "answer": {
+   "count": 299,
+   "id": "SCD05059",
+   "runner_up": 270
+  },
+  "id": "Q18",
+  "kind": "argmax_count"
+ },
+ {
+  "answer": {
+   "count": 61,
+   "id": "MI02676",
+   "runner_up": 60
+  },
+  "id": "Q19",
+  "kind": "argmax_count"
+ },
+ {
+  "answer": 160,
+  "id": "Q20",
+  "kind": "count_tol"
+ }
+]

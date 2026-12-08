@@ -1,13 +1,37 @@
 {
   "voice_note": "Kokoro-82M (Apache-2.0), voice am_michael, speed 1.0; one WAV per line, 24 kHz mono",
   "lines": [
-    {"id": "01-hook", "text": "October 2015. A flood hits South Carolina. On Twelve Mile Creek, Barr Lake Dam fails. Its water takes out Gibson's Pond, then Lexington Old Mill Pond. Three dams. One chain. A state study had warned about exactly this, fifteen years earlier."},
-    {"id": "02-gap", "text": "Yet the National Inventory of Dams rates all ninety-one thousand US dams one at a time, as if no other dam existed. A dam rated low hazard can sit right above a high hazard dam it could knock down."},
-    {"id": "03-graph", "text": "Domino turns that inventory into a graph. Every dam is snapped to the national river network and linked to the next dam downstream. Seventy-four thousand links, stored in Relate, an embedded graph database, as one file."},
-    {"id": "04-cascade", "text": "The app opens on the 2015 cascade. One Cypher query walks the river and finds the same chain the state predicted."},
-    {"id": "05-national", "text": "Run across the country, it flags six hundred and eight dams in forty-five states, each rated below a dam it could topple. Evidence tiers put the strongest hundred and three first."},
-    {"id": "06-live", "text": "Nothing is pre-recorded. Relate runs inside your browser as WebAssembly. Edit the query, run it again, and see how long it took."},
-    {"id": "07-agent", "text": "The same store is served over MCP, so an AI agent can ask what happens if a dam fails. The agent explains. The graph computes."},
-    {"id": "08-close", "text": "And we say what didn't work. Our breach physics was no better than distance alone, so we rank by evidence, not by a model we can't defend. Domino. Because dams don't fail alone."}
+    {
+      "id": "01-hook",
+      "text": "October 2015. A flood hits South Carolina. On Twelve Mile Creek, Barr Lake Dam fails. Its water takes out Gibson's Pond, then Lexington Old Mill Pond. Three dams. One chain. A state study had warned about exactly this, fifteen years earlier."
+    },
+    {
+      "id": "02-gap",
+      "text": "Yet the National Inventory of Dams rates all ninety-one thousand US dams one at a time, as if no other dam existed. A dam rated low hazard can sit right above a high hazard dam it could knock down."
+    },
+    {
+      "id": "03-graph",
+      "text": "Domino turns that inventory into a graph. Dams are snapped to the national river network and linked to the next dam downstream. Sixty-nine thousand links, stored in Relate, an embedded graph database, as one file."
+    },
+    {
+      "id": "04-cascade",
+      "text": "The app opens on the 2015 cascade. One Cypher query walks the river and finds the same chain the state predicted."
+    },
+    {
+      "id": "05-national",
+      "text": "Run across the country, it flags five hundred and seventy-nine dams in forty-five states, each rated below a dam it could topple. Evidence tiers put the strongest hundred and four first."
+    },
+    {
+      "id": "06-live",
+      "text": "Nothing is pre-recorded. Relate runs inside your browser as WebAssembly. Edit the query, run it again, and see how long it took."
+    },
+    {
+      "id": "07-agent",
+      "text": "The same store is served over MCP, so an AI agent can ask what happens if a dam fails. The agent explains. The graph computes."
+    },
+    {
+      "id": "08-close",
+      "text": "And we say what didn't work. Our breach physics was no better than distance alone, so we rank by evidence, not by a model we can't defend. Domino. Because dams don't fail alone."
+    }
   ]
 }

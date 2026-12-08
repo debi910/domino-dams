@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><style>
+html,body{margin:0;width:1920px;height:1080px;overflow:hidden;background:#f4efe4;font-family:Inter,sans-serif;color:#1d1a16}
+.k{font:700 18px Inter;letter-spacing:.2em;color:#d9401f;text-transform:uppercase}
+#hd{position:absolute;left:120px;top:90px}
+#hd h1{font:700 64px Inter;letter-spacing:-.02em;margin:12px 0 0}
+#hd p{font:400 28px Inter;color:#3a342c;margin:10px 0 0}
+#win{position:absolute;left:120px;right:120px;top:300px;bottom:150px;background:#fffdf8;border-radius:22px;box-shadow:0 24px 60px rgba(60,40,10,.14);padding:40px 56px;overflow:hidden}
+.q{margin-left:auto;width:fit-content;max-width:1100px;background:#1d1a16;color:#fff;font:500 27px Inter;padding:18px 26px;border-radius:20px 20px 4px 20px;line-height:1.35}
+.tools{display:flex;gap:14px;margin:28px 0 0;flex-wrap:wrap}
+.tool{font:500 21px "DejaVu Sans Mono",monospace;background:#eef3f5;color:#204a5e;padding:10px 16px;border-radius:10px;border:1px solid #cfdde3}
+.tool b{color:#0f6b4f}
+.ans{margin-top:28px;font:400 26px Inter;line-height:1.4;max-width:1500px}
+table{border-collapse:collapse;margin-top:18px;font:500 23px Inter}
+td,th{padding:10px 22px;text-align:left;border-bottom:1px solid #e6dfd0}
+th{font:700 16px Inter;letter-spacing:.12em;color:#8a8170;text-transform:uppercase}
+.hi{color:#d9401f;font-weight:700}
+.cav{margin-top:20px;font:400 22px Inter;color:#6b6152}
+.cav b{background:#f6e2c8;color:#8a4b0b;padding:2px 10px;border-radius:6px}
+.fade{opacity:0;transform:translateY(14px)}
+</style></head><body>
+<div id="hd"><div class="k">AI agent · MCP · relate serve</div><h1>The agent explains. The graph computes.</h1><p>A real recorded session: an AI agent whose only access is Domino's MCP tools over the Relate store.</p></div>
+<div id="win">
+  <div class="q fade" id="q"></div>
+  <div class="tools" id="tools"></div>
+  <div class="ans fade" id="ans">Two dams could follow, and <b>both are on record as failed in the October 2015 flood</b>:
+    <table><tr><th>Reached dam</th><th>Hazard</th><th>River km</th><th>Hops</th><th>Buildings below</th></tr>
+    <tr><td>Gibson's Pond Dam</td><td class="hi">High</td><td>2.1</td><td>1</td><td>955</td></tr>
+    <tr><td>Lexington Old Mill Pond Dam</td><td class="hi">High</td><td>3.9</td><td>2</td><td>849</td></tr></table>
+    <div class="cav">Caveat it raised itself: <b>tier C</b>, both hops rest on the volume check alone (spillway data missing).</div></div>
+</div>
+<script>
+const Q = "Barr Lake Dam in Lexington County, South Carolina failed in October 2015. If it failed again on a sunny day, which dams could follow, and how does that compare with the 2015 failures on record?";
+const TOOLS = ['find_dam <b>"Barr Lake"</b>', 'what_if <b>SCD01717</b>', 'explain_dam <b>SCD01717</b>', 'read_cypher <b>MATCH p=(s)-[:FLOWS_TO*1..10]-&gt;(d) …</b>'];
+const tw = document.getElementById("tools"); TOOLS.forEach((t) => { const d = document.createElement("div"); d.className = "tool fade"; d.innerHTML = "⚙ " + t; tw.append(d); });
+const ease = (x) => x <= 0 ? 0 : x >= 1 ? 1 : x * x * (3 - 2 * x);
+const show = (el, k) => { el.style.opacity = k; el.style.transform = `translateY(${(1 - k) * 14}px)`; };
+window.renderAt = (t) => {
+  const q = document.getElementById("q"); show(q, ease(t / 0.4)); q.textContent = Q.slice(0, Math.floor(Math.max(0, t - 0.2) * 80)) || " ";
+  [...tw.children].forEach((c, i) => show(c, ease((t - 2.7 - i * 0.5) / 0.35)));
+  show(document.getElementById("ans"), ease((t - 5.0) / 0.6));
+  return true;
+};
+window.ready = true;
+</script></body></html>

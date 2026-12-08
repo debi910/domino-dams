@@ -2,8 +2,8 @@
  "source": "Overture Maps buildings, release 2026-11-18.0, s3://overturemaps-us-west-2",
  "corridor_km": 10.0,
  "buffer_m": 300.0,
- "corridors": 78089,
- "row_groups_read": 6692,
- "buildings_scanned": 130623925,
- "seconds": 789
+ "corridors": 73711,
+ "row_groups_read": 6660,
+ "buildings_scanned": 129959834,
+ "seconds": 650
 }
