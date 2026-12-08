@@ -1,0 +1,47 @@
+2026-12-08T17:18:27Z ls -la data; cat questions.json; ls
+2026-12-08T17:18:30Z cd data; cat SOURCES.md; cat known_chains.csv; cat sc20*.csv; python -c "
+import pandas as pd
+for v in [\"03N\",\"04\"]:
+  n=pd.read_parquet(v+\"_network.parquet\"); print(n.dtypes); print(n.head(3).T); print(len(n))
+"; zcat nid_2026-12-08.csv.gz | head -3
+2026-12-08T17:18:59Z time python snap.py
+2026-12-08T17:19:13Z python -c "
+from g import *
+pd.set_option(\"display.width\",250)
+ids=[\"MI00549\",\"MI00547\",\"MI00548\",\"MI00550\",\"SCD01717\",\"SCD00959\",\"SCD00958\",\"SCD00028\",\"SCD00029\",\"MI00137\",\"MI00392\",\"MI00581\",\"MI00592\",\"MI00799\",\"MI00125\",\"MI00238\",\"SC00529\",\"MI00525\",\"MI00532\"]
+print(info.loc[[i for i in ids if i in info.index],[\"name\",\"river\",\"da\",\"comid\",\"frac\",\"snapkm\",\"gnis\",\"haz\"]])
+print([i for i in ids if i not in info.index])
+for i in ids:
+  if i in info.index: print(i, [(o,round(k,2),info.loc[o,\"name\"]) for o,k in down(i,first=True)])
+"
+2026-12-08T17:19:23Z python snap.py >/dev/null; python -c "
+from g import *
+print(info.loc[\"SC00529\"])
+print(S.assoc.value_counts())
+"
+2026-12-08T17:19:37Z python q.py
+2026-12-08T17:20:03Z time python snap.py; python -c "
+import pandas as pd
+S=pd.read_csv(\"snapped.csv\"); print(S.state.value_counts())
+for i in [\"MI00549\",\"SC00529\",\"MI00548\"]:
+  for r in S[S.nid==i].itertuples(): print(r.nid,r.name,r.comid,r.frac,r.cands)
+n=pd.read_parquet(\"data/04_network.parquet\").set_index(\"comid\")
+"
+2026-12-08T17:20:27Z python look.py 03N 11748743 11749815; python look.py 04 13048119 13048133 13047221
+2026-12-08T17:20:39Z cp snapped.csv snapped_v1.csv; sed -i "s/pen+=0.3\*min/pen+=1.0*min/" snap.py; grep -n "pen+=1.0" snap.py; python snap.py >/dev/null; python -c "
+import pandas as pd
+a=pd.read_csv(\"snapped_v1.csv\").set_index([\"nid\",\"name\"]); b=pd.read_csv(\"snapped.csv\").set_index([\"nid\",\"name\"])
+j=a.join(b,rsuffix=\"2\"); d=j[j.comid!=j.comid2]; print(len(d)); print(d[[\"comid\",\"comid2\",\"snapkm\",\"snapkm2\",\"da\",\"gnis\",\"gnis2\"]].head(30))
+"; python q.py 2>&1 | head -8
+2026-12-08T17:21:09Z sed -i "s/assoc=r\['Is Associated Structure?'\],/assoc=r['Is Associated Structure?'],rstate=r.State,/" snap.py && python snap.py > /dev/null && head -c 300 snapped.csv
+2026-12-08T17:21:26Z python -c "
+from g import *
+print(S.ok.value_counts()); print(S[~S.ok][[\"nid\",\"name\",\"river\",\"gnis\",\"snapkm\",\"da\"]].sample(25,random_state=1).to_string())
+"; python q.py
+2026-12-08T17:21:55Z sed -i 's/if t>0 and (t\/(da\*2.59)>10 or t\/(da\*2.59)<0.1): return False/if t>0 and r.snapkm>0.1 and (t\/(da*2.59)>10 or t\/(da*2.59)<0.1): return False/' g.py && grep -n 'snapkm>0.1' g.py
+2026-12-08T17:21:55Z python ans.py
+2026-12-08T17:22:12Z sed -i "s/if g and core and core\[0\]\[:5\]==g.split()\[0\]\[:5\]: return False/import difflib\n        if g and core and difflib.SequenceMatcher(None,core[0],g.split()[0]).ratio()>0.75: return False/" g.py && sed -i "s/c=S\[(S.rstate==st)/c=S[S.ok\&(S.rstate==st)/" ans.py && grep -n difflib g.py && grep -n 'S.ok&' ans.py && python ans.py | grep -E '^Q1[89] |Q20|Q16|Q19|Q18' ; zcat data/nid_2026-12-08.csv.gz | grep -i 'Lake Elizabeth' | grep -i carolina | cut -c1-300; python -c "
+from g import *
+for i in ['WI00875','MI00532','MI00531','NC01385']: print(i, info.loc[i,['name','lat','lon','rstate','comid','frac','river']].tolist())
+"
+2026-12-08T17:22:21Z python -c "import json;print(json.dumps(json.load(open(\"answers.json\"))))"
