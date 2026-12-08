@@ -51,7 +51,7 @@ def write(path, reaches, reach_edges, dams, sits_on, flows_to, events=None, fail
                  "CREATE (a)-[:DOWNSTREAM]->(b)", _rows(reach_edges))
     _batched(db, "UNWIND $rows AS r CREATE (d:Dam) SET d = r", _rows(dams))
     _batched(db, "UNWIND $rows AS r MATCH (d:Dam {id: r.dam_id}), (x:Reach {comid: r.comid}) "
-                 "CREATE (d)-[:SITS_ON {snap_m: r.snap_m, quality: r.snap_quality}]->(x)", _rows(sits_on))
+                 "CREATE (d)-[:SITS_ON {snap_m: r.snap_m, quality: r.snap_quality, pos: r.pos_frac}]->(x)", _rows(sits_on))
     _batched(db, "UNWIND $rows AS r MATCH (a:Dam {id: r.up_id}), (b:Dam {id: r.dn_id}) "
                  "CREATE (a)-[f:FLOWS_TO]->(b) SET f = r", _rows(flows_to))
     if events is not None:

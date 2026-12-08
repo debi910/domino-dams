@@ -59,19 +59,20 @@
 <header>
   <div class="logo"><span></span><span></span><span></span></div>
   <div><h1>Domino</h1><div class="tag">Dams rated as if they stood alone, that sit above a dam rated higher</div></div>
-  <nav><button id="tabAudit" class="on">Audit</button><button id="tabCypher">Cypher</button></nav>
+  <nav><button data-mode="pairs" class="on">Pairs</button><button data-mode="chains">Chains</button><button data-mode="exposure">Exposure</button><button data-mode="cypher">Cypher</button></nav>
   <div id="status">loading Relate (WASM)…</div>
 </header>
 <main id="auditView">
   <section id="list">
     <div class="filters">
       <label><input type="checkbox" id="onlyFlags" checked> only rating gaps</label>
+      <label>within <select id="maxKm"><option>10</option><option>25</option><option selected>50</option><option>100</option></select> km</label>
       <label><input type="checkbox" id="onlyFailed"> involved in a documented failure</label>
     </div>
     <div id="rows"></div>
   </section>
   <div id="map"></div>
-  <aside id="card"><h2>Pick a pair</h2><p class="missing">Each row is an upstream dam and the next dam below it on the river, linked through the river network in a Relate graph.</p></aside>
+  <aside id="card"><h2>Pick a row, or click any dam</h2><p class="missing"><b>Pairs</b>: a dam and the next dam below it. <b>Chains</b>: lower-rated dams that reach a higher-rated dam through other lower-rated dams. <b>Exposure</b>: for each High-hazard dam, how many lower-rated dams sit upstream. Every list is a Cypher query over the Relate graph running in this page; the query is shown on each card.</p></aside>
 </main>
 <section id="console">
   <h2>Ask the graph in Cypher</h2>
@@ -105,90 +106,152 @@ q("UNWIND $rows AS r CREATE (e:Event) SET e = r", { rows: g.events });
 q("UNWIND $rows AS r MATCH (d:Dam {id: r.dam_id}), (e:Event {id: r.event_id}) CREATE (d)-[:FAILED_IN {source: r.source}]->(e)", { rows: g.failed_in });
 $("status").textContent = `${g.dams.length} dams · ${g.links.length} river links · Relate WASM`;
 
-const AUDIT = `
+const FAILS = `OPTIONAL MATCH (u)-[:FAILED_IN]->(eu:Event) OPTIONAL MATCH (d)-[:FAILED_IN]->(ed:Event)`;
+const Q = {
+  pairs: `
 MATCH (u:Dam)-[f:FLOWS_TO]->(d:Dam)
+WHERE f.placement >= 0 AND f.river_km <= $maxKm
 OPTIONAL MATCH (u)-[:FAILED_IN]->(eu:Event)
 OPTIONAL MATCH (d)-[:FAILED_IN]->(ed:Event)
-WITH u, f, d, collect(DISTINCT eu.name) AS ufail, collect(DISTINCT ed.name) AS dfail
-RETURN u.id AS uid, u.name AS uname, u.hazard AS uh, u.hazard_rank AS ur,
-       d.id AS did, d.name AS dname, d.hazard AS dh, d.hazard_rank AS dr,
-       f.river_km AS km, f.travel_h AS hrs, f.p_overwhelm AS p, f.checks AS checks, f.vol_ratio AS vr, f.placement AS pl,
-       (u.hazard_rank IS NOT NULL AND d.hazard_rank IS NOT NULL AND u.hazard_rank < d.hazard_rank) AS gap, ufail, dfail
-ORDER BY gap DESC,
-  CASE WHEN (f.checks = 'physics' AND f.p_overwhelm >= 0.5) OR (f.checks = 'volume_only' AND f.vol_ratio > 1) THEN 1 ELSE 0 END DESC,
-  pl DESC, km ASC, coalesce(vr, 0) DESC`;
+WITH u, f, d, collect(DISTINCT eu.name) + collect(DISTINCT ed.name) AS fails
+WITH u, f, d, fails, (u.hazard_rank IS NOT NULL AND d.hazard_rank IS NOT NULL AND u.hazard_rank < d.hazard_rank) AS gap,
+     (f.p_overwhelm >= 0.5) AS concern
+RETURN u.id AS uid, d.id AS did, [u.id, d.id] AS ids, u.name AS uname, u.hazard AS uh, d.name AS dname, d.hazard AS dh,
+       f.river_km AS km, f.p_overwhelm AS p, f.checks AS checks, f.vol_ratio AS vr, f.placement AS pl, gap, concern, fails
+ORDER BY gap DESC, concern DESC, pl DESC, km ASC`,
+  chains: `
+MATCH p = (u:Dam)-[:FLOWS_TO*2..6]->(d:Dam)
+WHERE u.hazard_rank IS NOT NULL AND d.hazard_rank IS NOT NULL AND u.hazard_rank < d.hazard_rank
+  AND all(r IN relationships(p) WHERE r.placement >= 1)
+  AND all(n IN nodes(p)[1..-1] WHERE n.hazard_rank IS NOT NULL AND n.hazard_rank < d.hazard_rank)
+WITH u, d, p, reduce(s = 0.0, r IN relationships(p) | s + r.river_km) AS km
+WHERE km <= $maxKm
+RETURN u.id AS uid, d.id AS did, [n IN nodes(p) | n.id] AS ids, [n IN nodes(p) | n.name] AS names,
+       [n IN nodes(p) | n.hazard] AS hz, u.release_af AS rel, km, length(p) AS hops
+ORDER BY d.hazard_rank DESC, km ASC`,
+  exposure: `
+MATCH p = (u:Dam)-[:FLOWS_TO*1..6]->(d:Dam)
+WHERE d.hazard = 'High' AND u.hazard_rank IS NOT NULL AND u.hazard_rank < 3
+  AND all(r IN relationships(p) WHERE r.placement >= 1)
+WITH d, u, [n IN nodes(p) | n.id] AS pid, reduce(s = 0.0, r IN relationships(p) | s + r.river_km) AS km
+WHERE km <= $maxKm
+WITH d, u, min(km) AS km, collect(pid) AS pids
+WITH d, count(u) AS n_up, sum(u.release_af) AS rel, collect(u.id) AS ups, min(km) AS nearest, collect(pids) AS paths
+RETURN d.id AS did, d.name AS dname, d.state AS st, n_up, rel, nearest, ups, paths
+ORDER BY n_up DESC, rel DESC`,
+  trace: `
+MATCH (x:Dam {id: $id})
+OPTIONAL MATCH pu = (a:Dam)-[:FLOWS_TO*1..8]->(x)
+OPTIONAL MATCH pd = (x)-[:FLOWS_TO*1..8]->(b:Dam)
+WITH x, collect(DISTINCT a.id) AS ups, collect(DISTINCT b.id) AS downs,
+     max(reduce(s = 0.0, r IN relationships(pd) | s + r.river_km)) AS km_down
+RETURN properties(x) AS x, ups, downs, km_down`
+};
 
 const map = L.map("map", { zoomControl: true }).setView([39, -86], 5);
 L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { attribution: "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap</a> contributors", maxZoom: 18 }).addTo(map);
 const byId = Object.fromEntries(g.dams.map((d) => [d.id, d]));
 const colour = { High: "#c8361d", Significant: "#e08a1e", Low: "#5b7f95" };
-const layer = L.layerGroup().addTo(map);
+const base = L.layerGroup().addTo(map), hi = L.layerGroup().addTo(map);
+for (const d of g.dams) if (d.lat) L.circleMarker([d.lat, d.lon], { radius: 3, color: "#13202b", weight: .5, fillColor: colour[d.hazard] || "#999", fillOpacity: .55 })
+  .bindTooltip(`${esc(d.name)} · ${esc(d.hazard || "?")}`).on("click", () => trace(d.id)).addTo(base);
+const hz = (h) => `<span class="hz ${h}">${esc(h || "?")}</span>`;
+let mode = "pairs", rows = [];
 
-function draw(rows) {
-  layer.clearLayers();
-  const pts = [];
-  for (const r of rows) {
-    const a = byId[r.uid], b = byId[r.did];
-    if (!a?.lat || !b?.lat) continue;
-    L.polyline([[a.lat, a.lon], [b.lat, b.lon]], { color: r.gap ? "#c8361d" : "#8a8f93", weight: r.gap ? 3 : 1.5, opacity: .8 }).addTo(layer);
-    for (const [d, id] of [[a, r.uid], [b, r.did]]) {
-      L.circleMarker([d.lat, d.lon], { radius: 5, color: "#13202b", weight: 1, fillColor: colour[d.hazard] || "#999", fillOpacity: 1 })
-        .bindTooltip(`${esc(d.name)} · ${esc(d.hazard || "?")}`).addTo(layer);
-      pts.push([d.lat, d.lon]);
-    }
-  }
-  if (pts.length) map.fitBounds(pts, { padding: [30, 30], maxZoom: 12 });
+function highlight(ids, fit = true) {
+  hi.clearLayers();
+  const pts = ids.map((i) => byId[i]).filter((d) => d?.lat).map((d) => [d.lat, d.lon]);
+  const set = new Set(ids);  // draw the real FLOWS_TO links among the highlighted dams
+  for (const l of g.links) if (set.has(l.up_id) && set.has(l.dn_id)) { const a = byId[l.up_id], b = byId[l.dn_id];
+    if (a?.lat && b?.lat) L.polyline([[a.lat, a.lon], [b.lat, b.lon]], { color: "#c8361d", weight: 3 }).addTo(hi); }
+  ids.forEach((i) => { const d = byId[i]; if (d?.lat) L.circleMarker([d.lat, d.lon], { radius: 7, color: "#13202b", weight: 2, fillColor: colour[d.hazard] || "#999", fillOpacity: 1 }).bindTooltip(`${esc(d.name)} · ${esc(d.hazard || "?")}`).on("click", () => trace(d.id)).addTo(hi); });
+  if (fit && pts.length) map.fitBounds(pts, { padding: [40, 40], maxZoom: 12 });
 }
+const params = () => ({ maxKm: +$("maxKm").value });
+const pairMeta = (r) => r.checks === "both" || r.checks === "peak_only" ? `breach check: overwhelms in ${Math.round(r.p * 100)}% of draws`
+  : r.checks === "volume_only" ? `releases ${fmt(r.vr, 1)}× the flood room below` : "screen: inputs missing";
 
 function render() {
-  const rows = q(AUDIT).filter((r) => (!$("onlyFlags").checked || r.gap) && (!$("onlyFailed").checked || r.ufail.length || r.dfail.length));
-  $("rows").innerHTML = rows.map((r, i) => `
-    <div class="row" data-i="${i}">
-      <div class="pair"><span class="hz ${r.uh}">${esc(r.uh || "?")}</span> ${esc(r.uname)}</div>
-      <div class="pair"><span class="arrow">↓ ${fmt(r.km, 1)} km</span></div>
-      <div class="pair"><span class="hz ${r.dh}">${esc(r.dh || "?")}</span> ${esc(r.dname)}</div>
-      <div class="meta">${r.checks === "physics" ? `breach physics: overwhelms in ${Math.round(r.p * 100)}% of draws` : r.vr ? `releases ${fmt(r.vr, 1)}× the flood room below` : "volume: inputs missing"}${r.ufail.length || r.dfail.length ? " · documented failure" : ""} · placement ${["weak", "fair", "drainage-checked"][r.pl] ?? "?"}</div>
-      ${r.checks === "physics" ? `<div class="bar"><i style="width:${r.p * 100}%"></i></div>` : ""}
-    </div>`).join("") || '<p class="missing">No pairs match.</p>';
-  document.querySelectorAll(".row").forEach((el) => el.onclick = () => { document.querySelectorAll(".row").forEach((x) => x.classList.remove("sel")); el.classList.add("sel"); card(rows[+el.dataset.i]); });
-  draw(rows);
+  if (mode === "pairs") {
+    rows = q(Q.pairs, params()).filter((r) => (!$("onlyFlags").checked || r.gap) && (!$("onlyFailed").checked || r.fails.length));
+    $("rows").innerHTML = rows.map((r, i) => `<div class="row" data-i="${i}">
+      <div class="pair">${hz(r.uh)} ${esc(r.uname)}</div><div class="pair"><span class="arrow">↓ ${fmt(r.km, 1)} km</span></div>
+      <div class="pair">${hz(r.dh)} ${esc(r.dname)}</div>
+      <div class="meta">${pairMeta(r)}${r.fails.length ? " · documented failure" : ""} · placement ${["weak", "fair", "drainage-checked"][r.pl] ?? "?"}</div>
+      ${r.checks === "both" || r.checks === "peak_only" ? `<div class="bar"><i style="width:${r.p * 100}%"></i></div>` : ""}</div>`).join("");
+  } else if (mode === "chains") {
+    rows = q(Q.chains, params());
+    $("rows").innerHTML = `<div class="meta" style="margin-bottom:8px">${rows.length} chains of 2–6 links that the pair view cannot see</div>` + rows.map((r, i) => `<div class="row" data-i="${i}">
+      ${r.names.map((n, j) => `<div class="pair">${hz(r.hz[j])} ${esc(n)}</div>`).join('<div class="pair"><span class="arrow">↓</span></div>')}
+      <div class="meta">${r.hops} links · ${fmt(r.km, 1)} km · first dam releases ${fmt(r.rel)} acre-ft</div></div>`).join("");
+  } else if (mode === "exposure") {
+    rows = q(Q.exposure, params());
+    $("rows").innerHTML = rows.map((r, i) => `<div class="row" data-i="${i}">
+      <div class="pair">${hz("High")} ${esc(r.dname)} <span class="meta">${esc(r.st)}</span></div>
+      <div class="meta">${r.n_up} lower-rated dam${r.n_up > 1 ? "s" : ""} upstream within ${params().maxKm} km · ${fmt(r.rel)} acre-ft · nearest ${fmt(r.nearest, 1)} km</div></div>`).join("");
+  }
+  if (!rows.length) $("rows").innerHTML += '<p class="missing">Nothing matches.</p>';
+  document.querySelectorAll(".row").forEach((el) => el.onclick = () => { document.querySelectorAll(".row").forEach((x) => x.classList.remove("sel")); el.classList.add("sel"); pick(rows[+el.dataset.i]); });
+  hi.clearLayers();
 }
 
-function card(r) {
+function pick(r) {
+  highlight(mode === "exposure" ? [...new Set(r.paths.flat(2))] : r.ids);
+  if (mode === "pairs") return pairCard(r);
+  if (mode === "chains") return $("card").innerHTML = `<h2>${esc(r.names[0])} → ${esc(r.names.at(-1))}</h2>
+    <div class="verdict flag">A ${esc(r.hz[0])} dam ${fmt(r.km, 1)} km and ${r.hops} dams above a ${esc(r.hz.at(-1))} dam, with only lower-rated dams in between. FEMA P-333 asks that a dam whose failure would contribute to a downstream failure be rated at least as high.</div>
+    <h3>The chain</h3>${r.names.map((n, j) => `<div class="meta">${j + 1}. ${hz(r.hz[j])} ${esc(n)} <span class="missing">${esc(r.ids[j])}</span></div>`).join("")}
+    <h3>The query behind this list</h3><pre>${esc(Q.chains.trim())}</pre>`;
+  if (mode === "exposure") return $("card").innerHTML = `<h2>${esc(r.dname)}</h2>
+    <div class="verdict">${r.n_up} lower-rated dam${r.n_up > 1 ? "s" : ""} drain into this High-hazard dam within ${params().maxKm} km of river, holding ${fmt(r.rel)} acre-ft at normal pool.</div>
+    <h3>Upstream, lower-rated</h3>${r.ups.map((i) => `<div class="meta">${hz(byId[i]?.hazard)} ${esc(byId[i]?.name)} · ${fmt(byId[i]?.release_af)} acre-ft</div>`).join("")}
+    <h3>The query behind this list</h3><pre>${esc(Q.exposure.trim())}</pre>`;
+}
+
+function trace(id) {
+  const t = q(Q.trace, { id })[0];
+  highlight([...t.ups, id, ...t.downs]);
+  $("card").innerHTML = `<h2>${esc(t.x.name)}</h2><div class="verdict">${hz(t.x.hazard)} ${esc(t.x.id)} · ${t.ups.length} dam${t.ups.length === 1 ? "" : "s"} upstream and ${t.downs.length} downstream within 8 links${t.downs.length ? ` (${fmt(t.km_down, 1)} km to the farthest)` : ""}.</div>
+    <table><tr><td>Normal storage released</td><td>${fmt(t.x.release_af)} acre-ft</td></tr><tr><td>Height (${esc(t.x.height_source || "?")})</td><td>${fmt(t.x.height_ft)} ft</td></tr>
+    <tr><td>Flood room</td><td>${t.x.flood_room_af ? fmt(t.x.flood_room_af) + " acre-ft" : `<span class="missing">${esc(t.x.flood_room_note)}</span>`}</td></tr>
+    <tr><td>Embankment</td><td>${esc(t.x.embankment)}</td></tr><tr><td>Placement</td><td>${esc(t.x.snap_quality)} (${fmt(t.x.snap_m)} m)</td></tr></table>
+    <h3>The query behind this card</h3><pre>${esc(Q.trace.trim())}</pre>`;
+}
+
+function pairCard(r) {
   const f = q("MATCH (u:Dam {id: $u})-[f:FLOWS_TO]->(d:Dam {id: $d}) RETURN properties(f) AS f, properties(u) AS u, properties(d) AS d", { u: r.uid, d: r.did })[0];
   const fails = q("MATCH (x:Dam)-[s:FAILED_IN]->(e:Event) WHERE x.id IN [$u, $d] RETURN x.name AS dam, e.name AS event, e.date AS date, s.source AS src", { u: r.uid, d: r.did });
-  const flag = r.gap && ((r.checks === "physics" && r.p >= 0.5) || (r.checks !== "physics" && (r.vr ?? 0) > 1));
+  const peak = f.f.peak_check === "exceeds" || f.f.peak_check === "within";
   $("card").innerHTML = `
     <h2>${esc(f.u.name)} → ${esc(f.d.name)}</h2>
-    <div class="verdict ${flag ? "flag" : ""}">${r.gap
-      ? `Upstream rated <b>${esc(r.uh)}</b>, ${fmt(r.km, 1)} km above a dam rated <b>${esc(r.dh)}</b>.` + (r.checks === "physics" ? ` With height and spillway on record, a breach overwhelms the dam below in ${Math.round(r.p * 100)}% of simulated cases.` : r.vr ? ` It holds ${fmt(r.vr, 1)}× the flood room left in the dam below. Height or spillway data are missing, so no breach-peak estimate is shown.` : " Storage data are missing.")
-      : "Ratings are consistent along this link."}</div>
-    <h3>Upstream breach</h3>
-    <table>
-      <tr><td>Storage released</td><td>${fmt(f.u.storage_af)} acre-ft</td></tr>
-      <tr><td>Height</td><td>${fmt(f.u.height_ft)} ft</td></tr>
-      <tr><td>Breach peak (Froehlich 1995)</td><td>${fmt(f.f.qp_up_cms)} m³/s</td></tr>
-      <tr><td>Peak arriving below (median)</td><td>${fmt(f.f.q_arrive_cms)} m³/s</td></tr>
-    </table>
-    <h3>Dam below</h3>
-    <table>
-      <tr><td>Spillway capacity</td><td>${fmt(f.f.q_spill_dn_cms)} m³/s</td></tr>
-      <tr><td>Flood storage left (max − normal)</td><td>${fmt(f.f.surcharge_dn_m3 / 1233.48)} acre-ft</td></tr>
+    <div class="verdict ${r.gap && r.concern ? "flag" : ""}">${r.gap ? `Upstream rated <b>${esc(r.uh)}</b>, ${fmt(r.km, 1)} km above a dam rated <b>${esc(r.dh)}</b>. ` : "Ratings are consistent along this link. "}
+      ${r.checks === "none" ? "The screen can't run: inputs are missing." : `Sunny-day screen: overwhelms the dam below in ${Math.round(r.p * 100)}% of draws (${r.checks === "both" ? "volume and spillway checks" : r.checks === "peak_only" ? "spillway check only" : "volume check only"}).`}</div>
+    <h3>Upstream breach</h3><table>
+      <tr><td>Released (normal pool${f.u.natural_lake_cap ? ", capped: natural lake" : ""})</td><td>${fmt(f.u.release_af)} acre-ft</td></tr>
+      <tr><td>Height (${esc(f.u.height_source || "?")})</td><td>${fmt(f.u.height_ft)} ft</td></tr>
+      <tr><td>Embankment</td><td>${esc(f.u.embankment)}</td></tr>
+      <tr><td>Breach peak (Froehlich 1995)</td><td>${peak ? fmt(f.f.qp_up_cms) + " m³/s" : `<span class="missing">${esc(f.f.peak_check)}</span>`}</td></tr>
+      <tr><td>Peak arriving below (median)</td><td>${peak ? fmt(f.f.q_arrive_cms) + " m³/s" : '<span class="missing">—</span>'}</td></tr></table>
+    <h3>Dam below</h3><table>
+      <tr><td>Spillway capacity</td><td>${fmt(f.d.max_discharge_cfs ? f.d.max_discharge_cfs * 0.0283168 : null)} m³/s</td></tr>
+      <tr><td>Flood room (max − normal)</td><td>${f.d.flood_room_af ? fmt(f.d.flood_room_af) + " acre-ft" : `<span class="missing">${esc(f.d.flood_room_note)}</span>`}</td></tr>
       <tr><td>River distance</td><td>${fmt(f.f.river_km, 1)} km</td></tr>
-      <tr><td>Travel time at mean flow</td><td>${fmt(f.f.travel_h, 1)} h</td></tr>
-    </table>
+      <tr><td>Travel time at mean flow</td><td>${fmt(f.f.travel_h, 1)} h</td></tr></table>
     <h3>Documented failures</h3>
     ${fails.length ? fails.map((x) => `<div class="meta">${esc(x.dam)}: ${esc(x.event)} (${esc(x.date)}) · <a href="${esc(x.src)}" target="_blank" rel="noopener">source</a></div>`).join("") : '<p class="missing">none on record here</p>'}
-    <h3>Snapping</h3>
+    <h3>Placement on the river</h3>
     <div class="meta">upstream: ${esc(f.u.snap_quality)} (${fmt(f.u.snap_m)} m) · below: ${esc(f.d.snap_quality)} (${fmt(f.d.snap_m)} m)</div>
-    <h3>The query behind this card</h3>
-    <pre>MATCH (u:Dam {id: '${esc(r.uid)}'})-[f:FLOWS_TO]->(d:Dam {id: '${esc(r.did)}'})
-RETURN f, u, d</pre>`;
+    <p class="meta">A flag is a reason for an engineer to look, not a finding that a rating is wrong.</p>
+    <h3>The query behind this list</h3><pre>${esc(Q.pairs.trim())}</pre>`;
 }
 
-$("onlyFlags").onchange = render; $("onlyFailed").onchange = render;
-$("tabAudit").onclick = () => { $("auditView").style.display = "grid"; $("console").style.display = "none"; $("tabAudit").classList.add("on"); $("tabCypher").classList.remove("on"); map.invalidateSize(); };
-$("tabCypher").onclick = () => { $("auditView").style.display = "none"; $("console").style.display = "block"; $("tabCypher").classList.add("on"); $("tabAudit").classList.remove("on"); };
+$("onlyFlags").onchange = render; $("onlyFailed").onchange = render; $("maxKm").onchange = render;
+document.querySelectorAll("nav button").forEach((b) => b.onclick = () => {
+  document.querySelectorAll("nav button").forEach((x) => x.classList.toggle("on", x === b));
+  const cy = b.dataset.mode === "cypher";
+  $("auditView").style.display = cy ? "none" : "grid"; $("console").style.display = cy ? "block" : "none";
+  if (!cy) { mode = b.dataset.mode; document.querySelector(".filters").style.display = "flex"; $("onlyFlags").parentElement.style.display = $("onlyFailed").parentElement.style.display = mode === "pairs" ? "" : "none"; render(); map.invalidateSize(); }
+});
 $("run").onclick = () => { try { $("out").textContent = JSON.stringify(q($("q").value), null, 1); } catch (e) { $("out").textContent = "Error: " + e.message; } };
 render();
 </script>

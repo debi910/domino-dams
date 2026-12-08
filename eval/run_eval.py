@@ -71,7 +71,7 @@ def main(nid_path):
     haz = nid.set_index("dam_id")["hazard"].map({"Low": 1, "Significant": 2, "High": 3})
     links["gap"] = links.up_id.map(haz) < links.dn_id.map(haz)
     links["state"] = links.up_id.map(nid.set_index("dam_id")["state"])
-    both = links.vol_check.ne("unknown") & links.peak_check.ne("unknown")
+    both = links.vol_check.ne("unknown") & links.peak_check.isin(["exceeds", "within"])
     res["audit"] = {s: {"links": int(len(g)), "rating_gaps": int(g.gap.sum()),
                         "gaps_p>=0.5": int((g.gap & (g.p_overwhelm >= 0.5)).sum()),
                         "gaps_p>=0.5_both_checks": int((g.gap & (g.p_overwhelm >= 0.5) & both[g.index]).sum()),

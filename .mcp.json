@@ -1,8 +1,8 @@
 {
   "mcpServers": {
     "domino": {
-      "command": "relate",
-      "args": ["serve", "--database", "store/domino.rl", "--read-only", "--mcp", "stdio"]
+      "command": "bash",
+      "args": ["scripts/mcp.sh"]
     }
   }
 }

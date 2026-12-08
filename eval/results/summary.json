@@ -108,15 +108,15 @@
    "links": 796,
    "rating_gaps": 277,
    "gaps_p>=0.5": 40,
-   "gaps_p>=0.5_both_checks": 23,
-   "gaps_p>=0.5_volume_only": 17
+   "gaps_p>=0.5_both_checks": 19,
+   "gaps_p>=0.5_volume_only": 21
   },
   "South Carolina": {
    "links": 2122,
    "rating_gaps": 461,
    "gaps_p>=0.5": 104,
-   "gaps_p>=0.5_both_checks": 2,
-   "gaps_p>=0.5_volume_only": 102
+   "gaps_p>=0.5_both_checks": 0,
+   "gaps_p>=0.5_volume_only": 104
   }
  }
 }

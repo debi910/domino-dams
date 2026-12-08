@@ -35,3 +35,7 @@
 - Links between two dams at the same point of a reach (< 10 m) get placement -1 and are never ranked.
 - Removed unused `domino/build.py`.
 - Re-run: SC 2015 dev v1 0.33 / v2 0.41 / distance 0.71; held-out v1 0.52 / v2 0.60 / distance 0.87. Flagged gaps: MI 40 (23 with both checks), SC 104.
+- Relate does the graph checks: `queries/check_links.cypher` re-walks all 2,650 walked links along the DOWNSTREAM reach graph (2,650 consistent, ~0.2 s); `queries/derive_links.cypher` derives the links in Cypher alone and agrees with Python on 2,629 of 2,650; all 21 differences are two dams at the identical point of a reach (ties). SITS_ON now carries the dam's position along its reach.
+- Screen `checks` now says which checks ran: both / peak_only / volume_only / none (peak `not_applicable` no longer counts as a check).
+- App: four views. Pairs (next dam below), Chains (2-6 links of lower-rated dams reaching a higher-rated dam within N km; 143 at 50 km that the pair view can't see), Exposure (per High dam: lower-rated dams upstream within N km; 182 High dams), Cypher console. Click any dam on the map to trace its chain up and down (FLOWS_TO*1..8). Every card shows its Cypher. Queries live in `queries/`.
+- `scripts/smoke.sh`: 7-second check of the committed store with the CLI and MCP. `scripts/mcp.sh` launcher, `.mcp.json` uses it.

@@ -59,8 +59,8 @@ def main(nid_path, store_path=ROOT / "store/domino.rl", seed=7):
                             for u, d, km in zip(links.up_id, links.dn_id, links.river_km)])
         links = pd.concat([links.reset_index(drop=True), res], axis=1)
         links["vol_ratio"] = links.release_m3 / links.surcharge_dn_m3.where(links.surcharge_dn_m3 > 0)
-        links["checks"] = np.where(links.peak_check.ne("unknown") & links.vol_check.ne("unknown"), "physics",
-                                   np.where(links.vol_check.ne("unknown"), "volume_only", "none"))
+        pk = links.peak_check.isin(["exceeds", "within"]); vo = links.vol_check.ne("unknown")
+        links["checks"] = np.select([pk & vo, pk, vo], ["both", "peak_only", "volume_only"], "none")
         # placement confidence of a link: how both dams were snapped (drainage-checked > nearest; close > far)
         sq = s.set_index("dam_id")
         def conf(i):
