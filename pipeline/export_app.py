@@ -19,13 +19,19 @@ LINK_FIELDS = ["up_id", "dn_id", "river_km", "travel_h", "p_overwhelm", "checks"
                "peak_check", "qp_up_cms", "q_arrive_cms", "q_spill_dn_cms"]
 
 
+EXACT = {"p_overwhelm", "river_km", "hazard_rank", "placement"}
+
+
 def slim(d):
     out = {}
     for k, v in d.items():
         if v is None:
             continue
         if isinstance(v, float):
-            v = round(v, 5) if k in ("lat", "lon") else round(v, 2)
+            if k in ("lat", "lon"):
+                v = round(v, 5)
+            elif k not in EXACT:  # rule inputs stay exact so the browser audit matches the store (622)
+                v = round(v, 2)
         if isinstance(v, str):
             v = v.strip()
         out[k] = v

@@ -170,7 +170,12 @@ a { color: var(--river); text-decoration: none; } a:hover { text-decoration: und
 .console { position: fixed; inset: 80px 16px 16px 392px; z-index: 6; border-radius: 16px; padding: 22px; display: flex; flex-direction: column; gap: 12px; }
 .console.hidden { display: none; }
 .console textarea { width: 100%; height: 150px; background: var(--paper); color: var(--ink); border: 1px solid var(--hair); border-radius: 10px; padding: 12px; font: 13px/1.5 PlexMono; resize: vertical; }
-.console pre { flex: 1; overflow: auto; }
+.console .out { flex: 1; overflow: auto; border: 1px solid var(--hair); border-radius: 10px; background: var(--paper); }
+.console .out table { font-size: 12.5px; }
+.console .out th { position: sticky; top: 0; background: var(--card); text-align: left; font: 500 11px PlexMono; letter-spacing: .04em; color: var(--ink-3); padding: 8px 10px; border-bottom: 1px solid var(--hair); white-space: nowrap; }
+.console .out td { padding: 6px 10px; text-align: left; font-family: Plex; color: var(--ink); vertical-align: top; }
+.console .out td.n { text-align: right; font-family: PlexMono; }
+.console .out .msg { padding: 12px; color: var(--ink-2); font: 13px PlexMono; white-space: pre-wrap; }
 .console h2 { font: 400 26px Fraunces; margin: 0; }
 .console .ex { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
 .console .ex button { border: 1px solid var(--hair-2); background: var(--paper); border-radius: 999px; padding: 5px 11px; font-size: 12.5px; cursor: pointer; }
@@ -222,7 +227,7 @@ RETURN [n IN nodes(p) | n.name + ' (' + coalesce(n.hazard,'?') + ')'] AS chain
 ORDER BY length(p) DESC LIMIT 25</textarea>
   <div class="ex" id="ex"><span class="place">Try:</span></div>
   <div class="row2"><button class="btn" id="run">Run query</button><span class="place" id="qtime">Edit any number or name and run it again. Nothing here is pre-recorded.</span></div>
-  <pre id="out"></pre>
+  <div class="out" id="out"></div>
 </section>
 
 <div class="scrim gone" id="scrim"></div>
@@ -285,7 +290,7 @@ RETURN u.id AS dam, u.name AS name, u.hazard AS nid_hazard, d.name AS to_name, d
 ORDER BY gap DESC, p DESC, km ASC`,
   whatIf: `MATCH (s:Dam {id: $id})
 OPTIONAL MATCH p = (s)-[:FLOWS_TO*1..10]->(d:Dam)
-WHERE all(r IN relationships(p) WHERE r.p_overwhelm >= 0.5)
+WHERE all(r IN relationships(p) WHERE r.p_overwhelm >= 0.5 AND r.placement >= 1)
 WITH s, d, p, reduce(k = 0.0, r IN relationships(p) | k + r.river_km) AS km
 WHERE p IS NULL OR km <= 150
 RETURN properties(s) AS s, d.id AS id, d.name AS name, d.hazard AS hazard, d.state AS state,
@@ -432,7 +437,7 @@ async function loadState(slug, { fitIt = true } = {}) {
   const t0 = performance.now();
   const [G] = await Promise.all([fetch(`./data/states/${slug}.json`).then((r) => r.json()), relateReady]);
   if (state !== slug) return;
-  g = G; db?.free?.(); db = new RelateDb();
+  g = G; db?.free?.(); db = new RelateDb(); cache = {};
   try { q("CREATE INDEX dam_id IF NOT EXISTS FOR (d:Dam) ON (d.id)"); } catch (e) { /* the graph works without it */ }
   q("UNWIND $rows AS r CREATE (d:Dam) SET d = r", { rows: g.dams });
   q("UNWIND $rows AS r MATCH (a:Dam {id: r.up_id}), (b:Dam {id: r.dn_id}) CREATE (a)-[f:FLOWS_TO]->(b) SET f = r", { rows: g.links });
@@ -458,6 +463,9 @@ function status() {
 }
 
 // ---------- list ----------
+// each state's audit runs once; search filters the cached rows instead of re-running the transitive query
+let cache = {};
+function cached(k) { const key = state + "|" + k; if (!cache[key]) { const t0 = performance.now(); cache[key] = { rows: q(Q[k], { state: g.state }), ms: Math.round(performance.now() - t0) }; } return cache[key]; }
 function render() {
   const term = $("search").value.trim().toLowerCase();
   const pk = $("pk"); pk.classList.toggle("live", !!state);
@@ -468,12 +476,12 @@ function render() {
     rows = N.under_rated.map((r) => ({ dam: r.dam, name: r.name, nid_hazard: r.nid_hazard, to_hazard: r.chain_reaches, km: r.river_km, hops: r.hops, b_dn: r.buildings_below_reached_dam, st: r.state }))
       .sort((a, b) => (b.b_dn ?? -1) - (a.b_dn ?? -1));
   } else if (mode === "flagged") {
-    const t0 = performance.now(); rows = q(Q.audit, { state: g.state }); const n = rows.length, ms = Math.round(performance.now() - t0);
+    const { rows: rr, ms } = cached("audit"); rows = rr; const n = rows.length;
     pk.textContent = `${g.state} · live Cypher in your browser · ${ms} ms`;
     $("ph").innerHTML = `<em>${n}</em> dam${n === 1 ? "" : "s"} rated below a dam ${n === 1 ? "its" : "their"} failure could reach`;
     $("ps").textContent = "Every hop passes the sunny-day breach screen, both dams are placed confidently, and the chain is at most 150 km of river.";
   } else {
-    const t0 = performance.now(); rows = q(Q.links, { state: g.state }); const ms = Math.round(performance.now() - t0);
+    const { rows: rr, ms } = cached("links"); rows = rr;
     pk.textContent = `${g.state} · live Cypher in your browser · ${ms} ms`;
     $("ph").innerHTML = `<em>${rows.length.toLocaleString()}</em> river links from ${esc(g.state)} dams`;
     $("ps").textContent = "Each dam and the next dam below it. Rating gaps first, then the strongest screen result.";
@@ -508,7 +516,6 @@ async function openDam(id, rowEl) {
   map.getSource("sel").setData(fc(pts.map((d) => pt(d.lon, d.lat, { c: HZ[d.hazard] || "#9aa0a4" }))));
   fit(segs.flatMap((f) => f.geometry.coordinates).concat(pts.map((d) => [d.lon, d.lat])));
   const higher = hit.filter((r) => rank(r.hazard) > rank(s.hazard));
-  const bsum = hit.reduce((a, r) => a + (r.b || 0), 0);
   const out = q("MATCH (u:Dam {id: $id})-[f:FLOWS_TO]->(d:Dam) RETURN properties(f) AS f, d.name AS dn", { id })[0];
   const fails = q("MATCH (x:Dam {id: $id})-[s:FAILED_IN]->(e:Event) RETURN e.name AS event, s.source AS src", { id });
   $("card").innerHTML = `
@@ -518,7 +525,7 @@ async function openDam(id, rowEl) {
     <p class="verdict">${hit.length ? `If it failed on a sunny day, the screen says <b>${hit.length} dam${hit.length > 1 ? "s" : ""}</b> below could follow${higher.length ? `, and ${higher.length} of them ${higher.length > 1 ? "are" : "is"} rated <b>higher</b> than this one` : ""}.` : "The screen finds no dam below that this one's failure would overwhelm, or the inputs are missing."}</p>
     <div class="stats"><div class="stat"><div class="v">${hit.length}</div><div class="l">dams that could follow</div></div>
       <div class="stat"><div class="v">${hit.length ? fmt(hit.at(-1).km, 1) : "0"}</div><div class="l">km of river in the chain</div></div>
-      <div class="stat"><div class="v">${fmt((s.buildings_10km || 0) + bsum)}</div><div class="l">buildings beside the river below</div></div></div>
+      <div class="stat"><div class="v">${fmt(s.buildings_10km)}</div><div class="l">buildings beside the 10 km of river below it</div></div></div>
     ${hit.length ? `<details open><summary>The chain</summary><div class="body"><ol class="chainlist">
       <li><span class="i">0</span><span>${esc(s.name)}<br>${chip(s.hazard)}</span><span class="r">${fmt(s.buildings_10km)} bldgs</span></li>
       ${hit.map((r) => `<li><span class="i">${r.hops}</span><span>${esc(r.name)}${r.state !== s.state ? ` (${esc(r.state)})` : ""}<br>${chip(r.hazard)}</span><span class="r">${fmt(r.km, 1)} km<br>${fmt(r.b)} bldgs</span></li>`).join("")}</ol></div></details>` : ""}
@@ -550,7 +557,7 @@ function dominoSvg(s, hit) {  // the chain as dominoes; the last dam reached sta
 // ---------- controls ----------
 $("state").onchange = () => { closeDrawer(); limit = 150; loadState($("state").value); };
 $("home").onclick = () => { closeDrawer(); limit = 150; loadState(""); };
-$("search").oninput = () => { limit = 150; render(); };
+let st0; $("search").oninput = () => { clearTimeout(st0); st0 = setTimeout(() => { limit = 150; render(); }, 120); };
 $("close").onclick = closeDrawer;
 function closeDrawer() { flowOn = false; $("drawer").classList.remove("open"); map.getSource("chain").setData(fc([])); map.getSource("sel").setData(fc([])); document.querySelectorAll(".row.sel").forEach((x) => x.classList.remove("sel")); }
 function seg(m) { $("seg").querySelectorAll("button").forEach((x) => x.classList.toggle("on", x.dataset.mode === m)); }
@@ -559,9 +566,20 @@ $("seg").querySelectorAll("button").forEach((b) => b.onclick = async () => {
   if (m === "cypher") { $("console").classList.remove("hidden"); if (!state) await loadState("michigan"); return; }
   $("console").classList.add("hidden"); mode = m; limit = 150; if (m === "links" && !state) await loadState("michigan"); else render();
 });
-$("run").onclick = async () => { $("out").textContent = "Running…"; await relateReady; if (!state) await loadState("michigan");
-  try { const t0 = performance.now(); const r = q($("q").value); $("qtime").textContent = `${r.length} rows · ${Math.round(performance.now() - t0)} ms, computed just now by Relate WASM over ${g.state} (${g.dams.length.toLocaleString()} dams)`; $("out").textContent = JSON.stringify(r, null, 1); }
-  catch (e) { $("qtime").textContent = ""; $("out").textContent = "Error: " + e.message; } };
+const msg = (t) => { $("out").innerHTML = `<div class="msg">${esc(t)}</div>`; };
+function table(rows) {
+  if (!rows.length) return '<div class="msg">No rows.</div>';
+  const cols = Object.keys(rows[0]);
+  const cell = (v) => v === null || v === undefined ? '<td class="missing">null</td>' : typeof v === "number" ? `<td class="n">${v.toLocaleString("en-US", { maximumFractionDigits: 3 })}</td>`
+    : `<td>${esc(Array.isArray(v) ? v.join(" → ") : typeof v === "object" ? JSON.stringify(v) : v)}</td>`;
+  return `<table><thead><tr>${cols.map((c) => `<th>${esc(c)}</th>`).join("")}</tr></thead><tbody>${rows.slice(0, 500).map((r) => `<tr>${cols.map((c) => cell(r[c])).join("")}</tr>`).join("")}</tbody></table>`;
+}
+const WRITES = /\b(CREATE|MERGE|DELETE|DETACH|SET|REMOVE|DROP|LOAD|CALL)\b/i;
+$("run").onclick = async () => { msg("Running…"); await relateReady; if (!state) await loadState("michigan");
+  const cy = $("q").value.replace(/\/\/.*$/gm, "");
+  if (WRITES.test(cy)) { $("qtime").textContent = ""; return msg("This console is read-only, so the audit on screen stays true to the store. Use MATCH … RETURN."); }
+  try { const t0 = performance.now(); const r = q(cy); $("qtime").textContent = `${r.length} rows · ${Math.round(performance.now() - t0)} ms, computed just now by Relate WASM over ${g.state} (${g.dams.length.toLocaleString()} dams)`; $("out").innerHTML = table(r); }
+  catch (e) { $("qtime").textContent = ""; msg("Error: " + e.message); } };
 const EX = [
   ["Longest chains", $("q").value],
   ["Dams a failure reaches in 3 hops", `MATCH p = (u:Dam)-[:FLOWS_TO*3]->(d:Dam)

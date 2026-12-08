@@ -3,7 +3,7 @@
 For every snapped dam we walk downstream along the NHDPlus main path (dn_comid) up to MAX_KM and
 record each dam met on the way. Consecutive dams become FLOWS_TO links carrying the river distance,
 the drainage area at both ends, mean-annual flow at the downstream dam and travel time at
-mean-annual velocity (EROM). Several dams on one reach are ordered by drainage area, then id.
+mean-annual velocity (EROM). Several dams on one reach are ordered by their position along it; dams at the same point are not ranked.
 """
 import pandas as pd
 

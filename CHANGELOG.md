@@ -74,3 +74,11 @@
 - Cypher tab: five one-click example queries, and every result says it was computed just now by Relate WASM over the chosen state, with row count and milliseconds. No artificial delay: results are fast because the state graph is in memory.
 - Choosing a state draws its outline (Census 2017 cartographic boundaries via us-atlas, `pipeline/export_states.py`), dims the rest of the country, fades neighbouring states' dams, and fits the map to the outline. National 3D columns give way to circles inside the state. All state borders show faintly at national zoom.
 - Animated logo: the three tiles topple in turn and stand back up every 7 s (faster on hover; off with reduced motion). Legend moved to the top right so the free-hosting badge at the bottom right cannot cover it.
+
+## 2026-12-08 evening (IST): fixes from the second independent review
+- Browser/store parity: the export rounded `p_overwhelm` to 2 decimals, which pushed one Wyoming link (0.4975) over the 0.5 screen, so the 48 state views summed to 623 against the store's 622. Rule inputs now stay exact; `tests/app/parity.mjs` runs the page's audit in Relate-WASM over every state file and must give 622 (in CI).
+- Buildings: the README total counted a reached dam once per flagged dam (261,569). Counted once per reached dam it is 202,618 across 455 dams. The what-if card no longer adds overlapping 10 km corridors.
+- `what_if` (MCP tool and the app card) now applies the audit's placement rule (`placement >= 1`). Barr Lake's chain is now exactly the documented 2015 cascade: Gibson's Pond, then Lexington Old Mill Pond.
+- `scripts/smoke.sh` asserts every headline number and exits non-zero on a mismatch (it only printed them before).
+- App: the state audit runs once and search filters the cached rows (typing in Texas froze for 3–4 s); the Cypher console is read-only and shows results as a table.
+- Dam count stated consistently: 91,455 with an NID id (the store also keeps one id-less record). Stale ordering docstring in `domino/network.py` fixed; README gives the relate CLI install line.

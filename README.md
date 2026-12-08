@@ -14,13 +14,13 @@ A flag is a reason for an engineer to look. It is not a finding that a rating is
 
 | | |
 |---|---|
-| NID dams placed on the river network | **91,456** (272 outside the lower 48 and 160 without coordinates left out; 2,980 had no river line within 1.5 km) |
+| NID dams placed on the river network | **91,455** with an NID id, plus one id-less record kept in the store (272 outside the lower 48 and 160 without coordinates left out; 2,980 had no river line within 1.5 km) |
 | NHDPlus V2.1 river reaches in the graph (all 21 regions, joined across regions) | **564,458** on dam paths, out of 2.69 million |
 | Dam-to-dam river links (next dam downstream, ≤ 150 km) | **74,285**, of which 3,675 cross a state line |
 | Links where the upstream dam is rated below the next dam down | 16,371 |
 | …and the sunny-day screen says its breach could overwhelm that dam (≥ 50% of draws) | 1,989 |
 | **Dams rated below a dam their failure chain reaches** (every hop screened, both dams placed confidently, ≤ 150 km; `queries/consistency.cypher`) | **622**, in 45 states; **62 of them only through a chain of 2–4 dams**, which a pairwise check cannot see |
-| Buildings beside the river (300 m, 10 km) below the dams those chains reach | 261,569 in total; 88 of the 622 chains end above a dam with 1,000+ buildings below it |
+| Buildings beside the river (300 m, 10 km) below the dams those chains reach | 202,618, counting each of the 455 reached dams once; 67 of those dams have 1,000+ buildings below them |
 
 Results by state: [`eval/results/national_summary.json`](eval/results/national_summary.json). Every flagged dam with its chain: [`eval/results/national_consistency.csv`](eval/results/national_consistency.csv).
 
@@ -75,7 +75,7 @@ These samples are tiny, and dams near each other share rainfall, so co-failure i
 
 ## Relate: mode, and what it does here
 
-**Single `.rl` file**, committed: `store/domino.rl`. It is 65 MB and holds 91,456 dams, 564,458 river reaches, 74,285 dam links, 4 failure events and 1 run-provenance node. One file is the whole national audit: clone it and query it, with no import step. The bundle is written with batched `UNWIND` and compacted with `relate clone` (190 MB → 65 MB).
+**Single `.rl` file**, committed: `store/domino.rl`. It is 65 MB and holds 91,456 dam nodes (91,455 with an NID id), 564,458 river reaches, 74,285 dam links, 4 failure events and 1 run-provenance node. One file is the whole national audit: clone it and query it, with no import step. The bundle is written with batched `UNWIND` and compacted with `relate clone` (190 MB → 65 MB).
 
 ```
 (:Dam {hazard, release_af, height_ft, buildings_10km, ...})-[:FLOWS_TO {river_km, travel_h, p_overwhelm, checks, placement}]->(:Dam)
@@ -102,7 +102,7 @@ These samples are tiny, and dams near each other share rainfall, so co-failure i
 
 **Browser (WASM).** `app/` opens with a three-step guided introduction (every dam rated alone → the Twelve Mile Creek 2015 cascade on its real river course → the 622 national flags as 3D columns), on a MapLibre 3D terrain map with the NHDPlus river network drawn from our own data. It then shows the national list of 622 flagged dams, read from the store. When you pick a state, the page loads that state's dams and links into Relate-WASM. That includes the out-of-state dams its chains reach. The page then runs the same Cypher as the MCP tools. Click any dam for a "what if it failed?" card. Every card shows its query.
 
-**CLI check.** `bash scripts/smoke.sh` takes about 3 minutes and re-walks all 64k links.
+**CLI check.** `bash scripts/smoke.sh` takes 1–2 minutes and asserts every headline number: graph size, 74,285 links, 16,371 rating gaps, all 64,241 re-walked links consistent, the Tittabawassee and Twelve Mile Creek chains, and the 622 audit result. It exits non-zero on any mismatch, and CI runs it on every push. `node tests/app/parity.mjs` loads all 48 state files into Relate-WASM and checks that the browser audit gives the same 622.
 
 ## How it works
 
@@ -128,7 +128,10 @@ These samples are tiny, and dams near each other share rainfall, so co-failure i
 ## Run it
 
 ```bash
+# relate CLI v1.5.0 (release binary; CI checks its sha256):
+#   curl -sSfL -o relate https://github.com/relatedb/relate/releases/download/v1.5.0/relate-linux-amd64 && chmod +x relate
 bash scripts/smoke.sh                                   # needs only the relate CLI
+node tests/app/parity.mjs                               # browser audit == store audit
 pip install -r requirements.txt && python -m pytest -q tests
 bash pipeline/fetch_nhd_all.sh raw/nhdall               # ~3 GB, EPA public bucket
 for v in 01 02 03N 03S 03W 04 05 06 07 08 09 10L 10U 11 12 13 14 15 16 17 18; do

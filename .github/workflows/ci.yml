@@ -17,3 +17,5 @@ jobs:
         run: python -m pytest -q tests
       - name: Smoke test the committed Relate store (CLI + MCP)
         run: bash scripts/smoke.sh
+      - name: Browser parity (Relate-WASM audit over every state file == store audit)
+        run: node tests/app/parity.mjs

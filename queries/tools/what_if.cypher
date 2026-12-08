@@ -1,8 +1,8 @@
 // What if dam $id fails (sunny day)? Every dam the failure could reach through a chain of links that each
-// pass the screen (p_overwhelm >= $p), up to 150 river km, with the buildings beside the river below each.
+// pass the screen (p_overwhelm >= $p) with both dams placed confidently (placement >= 1, the audit's rule), up to 150 river km, with the buildings beside the river below each.
 MATCH (s:Dam {id: $id})
 OPTIONAL MATCH p = (s)-[:FLOWS_TO*1..10]->(d:Dam)
-WHERE all(r IN relationships(p) WHERE r.p_overwhelm >= $p)
+WHERE all(r IN relationships(p) WHERE r.p_overwhelm >= $p AND r.placement >= 1)
 WITH s, d, p, reduce(k = 0.0, r IN relationships(p) | k + r.river_km) AS km
 WHERE p IS NULL OR km <= 150
 RETURN s.id AS start, s.name AS start_name, s.hazard AS start_hazard, s.buildings_10km AS start_buildings_10km,
