@@ -84,9 +84,9 @@ td.n, th.n { text-align: right; font-family: PlexMono; }
     <p style="font-size: 24px; line-height: 1.45;">Rivers chain them. Domino puts all 91,455 dams in the National Inventory of Dams on one river graph in <b style="color: var(--ink)">Relate</b> and asks, in Cypher, which dams are rated below a dam their failure could take down.</p>
   </div>
   <div class="stats" style="position: absolute; left: 72px; right: 72px; bottom: 96px; grid-template-columns: repeat(4, 1fr);">
-    <div class="stat"><div class="v">91,455</div><div class="l">NID dams placed on the NHDPlus river network</div></div>
-    <div class="stat"><div class="v">74,285</div><div class="l">dam-to-dam river links, 3,675 across state lines</div></div>
-    <div class="stat"><div class="v red">608</div><div class="l">dams rated below a dam their failure chain reaches</div></div>
+    <div class="stat"><div class="v">86,426</div><div class="l">of 91,455 NID dams placed on the NHDPlus river network</div></div>
+    <div class="stat"><div class="v">69,249</div><div class="l">dam-to-dam river links, 3,863 across state lines</div></div>
+    <div class="stat"><div class="v red">579</div><div class="l">dams rated below a dam their failure chain reaches</div></div>
     <div class="stat"><div class="v">1 file</div><div class="l">store/domino.rl serves the CLI, MCP and the browser (WASM)</div></div>
   </div>
   <div class="foot"><span>Relate by Neo4j Hackathon 2026</span><span>FEMA P-333 domino rule · applied transitively in Cypher</span></div>
@@ -114,7 +114,7 @@ td.n, th.n { text-align: right; font-family: PlexMono; }
       <text x="745" y="478" text-anchor="end" font-family="PlexMono" font-size="13" fill="#85898a">schematic, not to scale</text>
     </svg></div>
   <div class="shot" style="left: 880px; top: 64px; width: 548px; height: 842px;"><img src="shots/drawer.jpg" style="object-fit: cover; object-position: 50% 0%;"></div>
-  <div class="callout r" style="left: 520px; top: 268px; width: 340px;">Of the 10 dams the graph puts below Barr Lake, the screen passes <b>exactly the two that failed</b>.</div>
+  <div class="callout r" style="left: 520px; top: 268px; width: 340px;">Of the 9 dams the graph puts below Barr Lake, the screen passes <b>the two that failed</b>, then one Low dam with no failure on record.</div>
   <div class="foot"><span>Barr Lake → Gibson's Pond → Lexington Old Mill Pond · what_if Cypher, live in Relate-WASM</span><span>source: HDR for SC DHEC, Apr 2016</span></div>
 </section>
 
@@ -124,7 +124,7 @@ td.n, th.n { text-align: right; font-family: PlexMono; }
   <div style="width: 400px;">
     <div class="kick green">Live Cypher in your browser</div>
     <h2>Pick a state. <em>The audit runs right there.</em></h2>
-    <p style="font-size: 20px;">The page loads Michigan's 1,060 dams and their river links into Relate compiled to WebAssembly, draws the Census state outline, and runs the domino rule in 163 ms.</p>
+    <p style="font-size: 20px;">The page loads Michigan's 1,059 dams and their river links into Relate compiled to WebAssembly, draws the Census state outline, and runs the domino rule in about a tenth of a second.</p>
     <div class="box" style="margin-top: 30px; padding: 18px 20px;">
       <div class="kick" style="font-size: 13px;">Evidence tier on every flag</div>
       <div style="margin-top: 10px; font-size: 16px; line-height: 1.45; color: var(--ink-2);"><b class="mono" style="color: var(--ink)">A</b> both checks pass on every hop, dams drainage-matched<br><b class="mono" style="color: var(--ink)">B</b> no hop rests on storage volume alone<br><b class="mono" style="color: var(--ink)">C</b> the weakest cases, shown last</div>
@@ -147,20 +147,20 @@ td.n, th.n { text-align: right; font-family: PlexMono; }
   <div style="position: absolute; left: 446px; top: 488px; font: 13px PlexMono; color: var(--ink-3); width: 96px; text-align: center; line-height: 1.3;">snap · link<br>screen</div>
   <div class="store">
     <div class="kick" style="color: #a9b3bb;">Relate store</div>
-    <div class="fn" style="margin-top: 8px;">domino.rl</div><div class="sz">65 MB · committed · single file</div>
+    <div class="fn" style="margin-top: 8px;">domino.rl</div><div class="sz">62 MB · committed · single file</div>
     <svg width="354" height="150" viewBox="0 0 354 150">
       <g stroke="#4fb3d9" stroke-width="2" fill="none"><path d="M40 40 L130 70 L220 60 L310 100"/><path d="M60 120 L130 70"/></g>
       <g font-family="PlexMono" font-size="11" fill="#a9b3bb"><text x="66" y="48">FLOWS_TO</text><text x="236" y="72">FLOWS_TO</text></g>
       <circle cx="40" cy="40" r="11" fill="#5d7f95"/><circle cx="60" cy="120" r="11" fill="#5d7f95"/><circle cx="130" cy="70" r="13" fill="#d98a14"/><circle cx="220" cy="60" r="13" fill="#d9401f"/><circle cx="310" cy="100" r="15" fill="#d9401f"/>
     </svg>
-    <div class="row"><b>91,456</b> :Dam &nbsp; <b>564,458</b> :Reach</div>
-    <div class="row"><b>74,285</b> FLOWS_TO &nbsp;· DOWNSTREAM · SITS_ON</div>
+    <div class="row"><b>91,455</b> :Dam &nbsp; <b>564,147</b> :Reach</div>
+    <div class="row"><b>69,249</b> FLOWS_TO &nbsp;· DOWNSTREAM · SITS_ON</div>
     <div class="row"><b>4</b> :Event · FAILED_IN &nbsp;· <b>1</b> :Run (provenance)</div>
     <div class="row" style="margin-top: 14px; color: #fff;">MATCH p = (u:Dam)-[:FLOWS_TO*1..10]->(d:Dam)<br>WHERE d.hazard_rank &gt; u.hazard_rank …</div>
   </div>
   <div class="lane" style="left: 960px; width: 70px; top: 540px;"></div>
   <div class="col" style="left: 1040px; width: 388px; gap: 16px;">
-    <div class="surf"><div class="t">CLI</div><div class="m">relate -d store/domino.rl</div><p>Audit, link re-walk (64,241 / 64,241) and smoke test with asserted numbers, in CI.</p></div>
+    <div class="surf"><div class="t">CLI</div><div class="m">relate -d store/domino.rl</div><p>Audit, link re-walk (59,897 / 59,897) and smoke test with asserted numbers, in CI.</p></div>
     <div class="surf"><div class="t">MCP for AI agents</div><div class="m">relate serve --mcp · domino-tools</div><p>what_if, worst_chains, explain_dam: fixed Cypher an agent can't get subtly wrong.</p></div>
     <div class="surf"><div class="t">Browser (WebAssembly)</div><div class="m">relate-wasm · no server</div><p>Each state's graph loads in the page; the audit and what-if cards run live.</p></div>
   </div>
@@ -170,30 +170,30 @@ td.n, th.n { text-align: right; font-family: PlexMono; }
 <!-- 5. results + honesty -->
 <section class="slide" id="g5">
   <div class="kick">What it finds, and how sure we are</div>
-  <h2><em>608</em> dams in 45 states, sorted by evidence</h2>
-  <div class="bar"><div style="flex: 103; background: var(--ink);">A 103</div><div style="flex: 180; background: #4a5560;">B 180</div><div style="flex: 325; background: #a39b88;">C 325</div></div>
-  <div class="legend3"><div><b>A</b> · both checks (released volume and Froehlich breach peak) pass on every hop, every dam drainage-matched, no concrete dam below. 23 states.</div><div><b>B</b> · no hop rests on the volume check alone.</div><div><b>C</b> · a hop rests on volume alone, or a concrete or masonry dam is below. 61 of the 608 are found only through chains of 2–4 dams.</div></div>
+  <h2><em>579</em> dams in 45 states, sorted by evidence</h2>
+  <div class="bar"><div style="flex: 104; background: var(--ink);">A 104</div><div style="flex: 170; background: #4a5560;">B 170</div><div style="flex: 305; background: #a39b88;">C 305</div></div>
+  <div class="legend3"><div><b>A</b> · both checks (released volume and Froehlich breach peak) pass on every hop, every dam drainage-matched, no concrete dam below. 23 states.</div><div><b>B</b> · no hop rests on the volume check alone.</div><div><b>C</b> · a hop rests on volume alone, or a concrete or masonry dam is below. 57 of the 579 are found only through chains of 2–4 dams.</div></div>
   <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 26px; margin-top: 34px;">
     <div class="box">
       <div class="kick green" style="font-size: 13px;">Does the river graph matter? (pre-registered)</div>
       <table style="margin-top: 8px;"><tr><th>Neighbour of a failed SC dam, same distance</th><th class="n">Odds ratio</th><th class="n">p</th></tr>
-        <tr><td>Downstream on the graph</td><td class="n good">3.8</td><td class="n">0.003</td></tr>
-        <tr><td>Upstream on the graph</td><td class="n">2.6</td><td class="n">0.02</td></tr>
+        <tr><td>Downstream on the graph</td><td class="n good">3.6</td><td class="n">0.006</td></tr>
+        <tr><td>Upstream on the graph</td><td class="n">2.8</td><td class="n">0.014</td></tr>
         <tr><td>Not connected</td><td class="n">1</td><td class="n"></td></tr></table>
       <p style="font-size: 15px; margin-top: 10px;">Documented chains linked correctly: 6 / 6 (nearest-river snapping: 5 / 6).</p>
     </div>
     <div class="box">
       <div class="kick red" style="font-size: 13px;">What did not work (reported, not hidden)</div>
       <table style="margin-top: 8px;"><tr><th>Predicting co-failure (AUC)</th><th class="n">Breach screen</th><th class="n">Distance</th></tr>
-        <tr><td>SC flood 2015</td><td class="n bad">0.33</td><td class="n">0.71</td></tr>
-        <tr><td>Matthew + Florence, held out</td><td class="n bad">0.52</td><td class="n">0.87</td></tr></table>
-      <p style="font-size: 15px; margin-top: 10px;">So a flag is a reason for an engineer to look, not a finding that a rating is wrong.</p>
+        <tr><td>SC flood 2015</td><td class="n bad">0.42</td><td class="n">0.70</td></tr>
+        <tr><td>Matthew + Florence, held out</td><td class="n bad">0.37</td><td class="n">0.82</td></tr></table>
+      <p style="font-size: 15px; margin-top: 10px;">Held-out row re-scored after the tributary-snapping fix (before it: 0.52 vs 0.87). So a flag is a reason for an engineer to look, not a finding that a rating is wrong.</p>
     </div>
   </div>
   <div class="stats" style="margin-top: 26px;">
-    <div class="stat"><div class="v">61</div><div class="l">flags found only through chains of 2–4 dams: a pairwise check cannot see them</div></div>
-    <div class="stat"><div class="v">64,241 / 64,241</div><div class="l">pipeline links re-walked along the river reaches in Cypher, consistent</div></div>
-    <div class="stat"><div class="v">608 = 608</div><div class="l">browser audit in Relate-WASM over all 48 state files equals the store audit (in CI)</div></div>
+    <div class="stat"><div class="v">57</div><div class="l">flags found only through chains of 2–4 dams: a pairwise check cannot see them</div></div>
+    <div class="stat"><div class="v">59,897 / 59,897</div><div class="l">pipeline links re-walked along the river reaches in Cypher, consistent</div></div>
+    <div class="stat"><div class="v">579 = 579</div><div class="l">browser audit in Relate-WASM over all 48 state files equals the store audit (in CI)</div></div>
   </div>
   <div class="foot"><span>NID snapshot 2026-12-08 · Overture 2026-11-18.0</span><span>eval/graph_lift.py · eval/run_eval.py</span></div>
 </section>
@@ -211,7 +211,7 @@ td.n, th.n { text-align: right; font-family: PlexMono; }
       <div class="msg u">Barr Lake Dam failed in October 2015. If it failed again on a sunny day, which dams could follow, and how does that compare with the 2015 failures?</div>
       <div class="tool"><b>find_dam</b> {"name": "Barr Lake", "state": "South Carolina"} → SCD01717</div>
       <div class="tool"><b>what_if</b> {"dam_id": "SCD01717"} &nbsp;·&nbsp; <b>explain_dam</b> · <b>read_cypher</b></div>
-      <div class="msg a">The screen says two dams could follow: <b>Gibson's Pond</b> (2.1 km) and <b>Lexington Old Mill Pond</b> (3.9 km). Both are on record as failed in October 2015. Of the 10 dams the graph places downstream, they are the only two with a 2015 failure, and exactly the two the screen passes.<br><br><span style="color: var(--ink-3); font-size: 16px;">Caveats: both hops are volume-only (tier C) because Barr Lake has no discharge on record; it is placed by nearest river line; 2015 was a rain flood, so this is consistent with the screen, not a validation of it.</span></div>
+      <div class="msg a">The screen says three dams could follow: <b>Gibson's Pond</b> (2.1 km) and <b>Lexington Old Mill Pond</b> (3.9 km), both on record as failed in October 2015, then <b>Corley Dam</b> (Low, 14.1 km), with no failure on record. Of the 9 dams the graph places downstream, the first two are the only ones with a 2015 failure.<br><br><span style="color: var(--ink-3); font-size: 16px;">Caveats: every hop is volume-only (tier C) because Barr Lake has no discharge on record; it is placed by nearest river line; 2015 was a rain flood, so this is consistent with the screen, not a validation of it.</span></div>
       <div class="msg u" style="margin-top: 10px;">In Connecticut, which dams are rated lower than a dam their failure could take down? Strongest evidence first.</div>
       <div class="tool"><b>worst_chains</b> {"state": "Connecticut", "limit": 30}</div>
       <div class="msg a">27 dams: <b>10 in tier A</b>, 11 in B, 6 in C, all one-hop. Top of tier A: <b>Cedar Lake Dam</b> (Significant) reaches <b>Scoville Reservoir Dam</b> (High) 7.3 km downstream, with 2,854 buildings beside the river below Scoville.</div>
