@@ -35,7 +35,7 @@ def _batched(db, query, rows):
         db.execute(query, {"rows": rows[i:i + BATCH]})
 
 
-def write(path, reaches, reach_edges, dams, sits_on, flows_to, events=None, failed_in=None):
+def write(path, reaches, reach_edges, dams, sits_on, flows_to, events=None, failed_in=None, run=None):
     db = relate.connect(str(path))
     db.execute("MATCH (n) DETACH DELETE n")
     for stmt in ["CREATE INDEX reach_comid IF NOT EXISTS FOR (r:Reach) ON (r.comid)",
@@ -58,6 +58,8 @@ def write(path, reaches, reach_edges, dams, sits_on, flows_to, events=None, fail
         _batched(db, "UNWIND $rows AS r CREATE (e:Event) SET e = r", _rows(events))
         _batched(db, "UNWIND $rows AS r MATCH (d:Dam {id: r.dam_id}), (e:Event {id: r.event_id}) "
                      "CREATE (d)-[:FAILED_IN {source: r.source, rating_at_event: r.rating_at_event}]->(e)", _rows(failed_in))
+    if run is not None:  # provenance: what produced this graph
+        db.execute("CREATE (r:Run) SET r = $run", {"run": {k: _clean(v) for k, v in run.items()}})
     counts = db.execute("MATCH (n) RETURN labels(n)[0] AS label, count(*) AS n ORDER BY label").fetchall()
     db.close()
     return [dict(r) for r in counts]

@@ -81,8 +81,16 @@ def main(nid_path, store_path=ROOT / "store/domino.rl", seed=7):
     dn = dn.drop(columns=["storage_placeholder"])
     ev, fi = events_and_failures()
     fi = fi[fi.dam_id.isin(dn.id)]
+    import subprocess, hashlib, gzip
+    run = {"id": "build", "nid_snapshot": pathlib.Path(nid_path).name,
+           "nid_sha256": hashlib.sha256(gzip.open(nid_path).read()).hexdigest(),
+           "river_network": "NHDPlus V2.1, VPU " + ", ".join(v for vs in REGIONS.values() for v in vs),
+           "code_commit": subprocess.run(["git", "-C", str(ROOT), "rev-parse", "--short", "HEAD"], capture_output=True, text=True).stdout.strip() or None,
+           "seed": seed, "atten_k_per_km": list(screen.ATTEN_K), "n_draws": screen.N_DRAWS,
+           "max_link_km": network.MAX_KM, "scenario": "sunny-day (FEMA P-333)"}
+    links["run_id"] = "build"
     counts = store.write(store_path, pd.concat(all_reach), pd.concat(all_redge), dn,
-                         s.dropna(subset=["comid"]), links, ev, fi)
+                         s.dropna(subset=["comid"]), links, ev, fi, run)
     links.to_csv(ROOT / "eval/results/links_all.csv", index=False)
     print(counts)
 

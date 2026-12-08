@@ -1,0 +1,19 @@
+name: ci
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Install Relate CLI v1.5.0 (checksum from the relatedb Homebrew formula)
+        run: |
+          curl -sSfL -o relate https://github.com/relatedb/relate/releases/download/v1.5.0/relate-linux-amd64
+          echo "fc4eec69a6bd1d6ece7a08fb058171d932aeee0ab4c53b6b8be194263a59dd1c  relate" | sha256sum -c -
+          chmod +x relate && sudo mv relate /usr/local/bin/ && relate telemetry off || true
+      - run: pip install -r requirements.txt pytest
+      - name: Unit tests
+        run: python -m pytest -q tests
+      - name: Smoke test the committed Relate store (CLI + MCP)
+        run: bash scripts/smoke.sh
