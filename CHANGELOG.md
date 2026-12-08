@@ -43,3 +43,14 @@
 - Tests: 12 pytest unit tests (network walk/ordering/cap, screen determinism and missing-input handling, NID loader height fill, dedupe and flood-room artefacts). CI (GitHub Actions): checksum-verified Relate CLI, unit tests, smoke test of the committed store.
 - Provenance: a `(:Run)` node in the store records NID snapshot + sha256, river network, code commit, seed, attenuation range, draws, link cap and scenario.
 - README rewritten after review: removed the wrong '4% heights' claim and the 'NID rates each dam on its own' overclaim; 18 km labelled as Domino's own figure; graph checks, chain/exposure counts, MCP agent session; physics AUCs moved to a 'What did not work' section.
+
+## 2026-12-08 night (IST): national graph, measured graph lift, exposure, agent tools
+- Compared against recent Neo4j hackathon winners (Aura Agent, Hack the Video Agent Context Graph, HackwithBay 3.0) and the Gemini API competition: winners proved the graph changes the answer, worked at real scale, tied results to people, and gave agents fixed graph tools with provenance.
+- `eval/graph_lift.py` (design fixed before the first run): at equal straight-line distance, dams downstream on the river graph of a failed dam also failed far more often (SC 2015/2016/2018: 10/37 vs 264/4,577; Mantel-Haenszel OR 3.8, permutation p = 0.003; upstream OR 2.6, p = 0.02). It does not beat a map at ranking co-failures overall (reported).
+- National build: NHDPlus V2.1 for all 21 lower-48 regions (2.69 million flowlines; regions joined by hydrosequence), every NID dam snapped (91,456), 74,285 dam links (3,675 cross a state line), all screened. `domino/network.py` walk rewritten with dict lookups (same results, tests unchanged).
+- `pipeline/exposure.py`: Overture Maps buildings (release 2026-11-18.0) within 300 m of the 10 km of river below each of 78,089 linked dams; 130.6 million buildings scanned from public S3 by reading only bbox columns of 6,692 row groups.
+- National Relate store (65 MB after `relate clone` compaction): 91,456 dams, 564,458 reaches. `check_links.cypher`: 64,241 / 64,241 links consistent. `derive_links.cypher` now runs per state with the 150 km cap (Michigan 749 / 762).
+- `queries/consistency.cypher`: FEMA P-333 domino rule applied transitively: 622 dams in 45 states rated below a dam their failure chain reaches; 62 only through chains of 2-4 dams.
+- `scripts/domino_mcp.py` + `queries/tools/`: fixed read-only MCP tools (find_dam, what_if, worst_chains, explain_dam, state_overview, read_cypher), each returning its Cypher, parameters and rules. Registered in `.mcp.json` as `domino-tools`.
+- App: national overview of the 622 flagged dams; per-state graphs (48 files) loaded into Relate-WASM on demand, including out-of-state dams that chains reach; "what if it failed?" card on any dam with buildings below each dam in the chain.
+- Tests: 16 (MCP tool rules, cross-region join).

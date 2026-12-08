@@ -3,6 +3,10 @@
     "domino": {
       "command": "bash",
       "args": ["scripts/mcp.sh"]
+    },
+    "domino-tools": {
+      "command": "python3",
+      "args": ["scripts/domino_mcp.py"]
     }
   }
 }

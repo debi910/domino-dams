@@ -1,5 +1,7 @@
 # Agent session: dam-safety questions over Relate MCP
 
+> Recorded on 2026-12-08 against the earlier two-state store (Michigan + South Carolina), through `relate serve --mcp` only. The national store answers the same queries; numbers differ where links changed. The fixed national tools are in `scripts/domino_mcp.py`.
+
 Recorded 2026-12-08 (UTC): a Claude agent (Claude Code subagent) answering through Relate's MCP server only; every tool call is in agent_transcript.jsonl.
 
 The agent first called `get_schema`, then looked up Sanford Dam's id and the hazard-label-to-`hazard_rank` mapping (Low=1, Significant=2, High=3, Undetermined=null). `FLOWS_TO.placement` is a placement-quality score; a value below 1 means the dam's position on the river is weakly established, so those links are flagged below.
