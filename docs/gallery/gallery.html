@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<!-- Devpost gallery images (3:2). Render: node docs/gallery/render.js -->
+<style>
+@font-face { font-family: Fraunces; src: url(../../app/vendor/fonts/fraunces-latin-400-normal.woff2); font-weight: 400; }
+@font-face { font-family: Fraunces; src: url(../../app/vendor/fonts/fraunces-latin-600-normal.woff2); font-weight: 600; }
+@font-face { font-family: Fraunces; src: url(../../app/vendor/fonts/fraunces-latin-400-italic.woff2); font-weight: 400; font-style: italic; }
+@font-face { font-family: Plex; src: url(../../app/vendor/fonts/ibm-plex-sans-latin-400-normal.woff2); font-weight: 400; }
+@font-face { font-family: Plex; src: url(../../app/vendor/fonts/ibm-plex-sans-latin-500-normal.woff2); font-weight: 500; }
+@font-face { font-family: Plex; src: url(../../app/vendor/fonts/ibm-plex-sans-latin-600-normal.woff2); font-weight: 600; }
+@font-face { font-family: PlexMono; src: url(../../app/vendor/fonts/ibm-plex-mono-latin-400-normal.woff2); font-weight: 400; }
+@font-face { font-family: PlexMono; src: url(../../app/vendor/fonts/ibm-plex-mono-latin-500-normal.woff2); font-weight: 500; }
+:root { --paper: #f4f0e6; --card: #fffdf8; --ink: #16202a; --ink-2: #4a5560; --ink-3: #85898a; --hair: #e3ddcd; --hair-2: #cfc7b3;
+  --river: #2b7fb0; --high: #d9401f; --sig: #d98a14; --low: #5d7f95; --green: #3f7d55; }
+* { box-sizing: border-box; }
+body { margin: 0; background: #888; font: 400 20px/1.45 Plex, sans-serif; color: var(--ink); -webkit-font-smoothing: antialiased; }
+.slide { width: 1500px; height: 1000px; background: var(--paper); position: relative; overflow: hidden; margin: 0 0 20px; padding: 64px 72px; }
+.kick { font: 500 15px PlexMono; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-3); }
+.kick.red { color: var(--high); } .kick.green { color: var(--green); }
+h1 { font: 400 64px/1.06 Fraunces; letter-spacing: -.02em; margin: 14px 0 18px; }
+h1 em, h2 em { color: var(--high); font-style: italic; }
+h2 { font: 400 46px/1.1 Fraunces; letter-spacing: -.015em; margin: 12px 0 14px; }
+p { margin: 0; color: var(--ink-2); }
+.mono { font-family: PlexMono; }
+.brand { display: flex; align-items: center; gap: 14px; font: 600 34px Fraunces; }
+.brand svg { width: 46px; height: 42px; }
+.shot { position: absolute; border-radius: 18px; overflow: hidden; box-shadow: 0 2px 4px rgba(22,32,42,.08), 0 24px 60px rgba(22,32,42,.18); border: 1px solid var(--hair-2); background: var(--card); }
+.shot img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.foot { position: absolute; left: 72px; right: 72px; bottom: 40px; display: flex; justify-content: space-between; font: 14px PlexMono; color: var(--ink-3); }
+.pill { display: inline-flex; align-items: center; gap: 8px; padding: 7px 14px; border-radius: 999px; border: 1px solid var(--hair-2); background: var(--card); font: 500 16px Plex; color: var(--ink-2); }
+.pill i { width: 9px; height: 9px; border-radius: 50%; background: var(--green); }
+.stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.stat { background: var(--card); border: 1px solid var(--hair); border-radius: 16px; padding: 18px 20px; }
+.stat .v { font: 500 42px/1 PlexMono; letter-spacing: -.02em; }
+.stat .v.red { color: var(--high); }
+.stat .l { font-size: 16px; color: var(--ink-3); margin-top: 8px; line-height: 1.3; }
+.chip { display: inline-flex; align-items: center; gap: 6px; font: 500 14px PlexMono; letter-spacing: .04em; text-transform: uppercase; color: var(--ink-2); }
+.chip::before { content: ""; width: 11px; height: 11px; border-radius: 3px; background: var(--c); }
+.H { --c: var(--high); } .S { --c: var(--sig); } .L { --c: var(--low); }
+.box { background: var(--card); border: 1px solid var(--hair); border-radius: 18px; padding: 22px 24px; box-shadow: 0 1px 2px rgba(22,32,42,.05), 0 10px 30px rgba(22,32,42,.06); }
+pre { font: 15px/1.5 PlexMono; margin: 0; white-space: pre-wrap; color: var(--ink); }
+pre .k { color: var(--river); } pre .c { color: var(--ink-3); } pre .r { color: var(--high); }
+.callout { position: absolute; background: var(--ink); color: var(--card); border-radius: 14px; padding: 14px 18px; font: 500 17px/1.35 Plex; box-shadow: 0 16px 40px rgba(22,32,42,.3); }
+.callout b { color: #ffb39c; font-weight: 600; }
+.callout::after { content: ""; position: absolute; width: 14px; height: 14px; background: var(--ink); transform: rotate(45deg); }
+.callout.l::after { left: -6px; top: 24px; } .callout.r::after { right: -6px; top: 24px; } .callout.b::after { bottom: -6px; left: 40px; }
+.arrow { color: var(--ink-3); font: 28px Plex; }
+/* architecture */
+.col { position: absolute; top: 250px; bottom: 120px; display: flex; flex-direction: column; gap: 14px; }
+.src { background: var(--card); border: 1px solid var(--hair); border-radius: 14px; padding: 14px 16px; }
+.src b { display: block; font: 600 18px Plex; } .src span { font-size: 15px; color: var(--ink-3); line-height: 1.35; display: block; margin-top: 3px; }
+.store { position: absolute; left: 545px; top: 280px; width: 410px; height: 520px; border-radius: 22px; background: var(--ink); color: var(--card); padding: 26px 28px; box-shadow: 0 30px 70px rgba(22,32,42,.3); }
+.store .fn { font: 500 30px PlexMono; } .store .sz { font: 15px PlexMono; color: #a9b3bb; margin-top: 4px; }
+.store svg { display: block; margin: 18px 0 10px; }
+.store .row { font: 15px/1.6 PlexMono; color: #d8dde1; } .store .row b { color: #fff; font-weight: 500; }
+.lane { position: absolute; height: 3px; background: repeating-linear-gradient(90deg, var(--hair-2) 0 8px, transparent 8px 14px); }
+.surf { background: var(--card); border: 1px solid var(--hair); border-radius: 16px; padding: 16px 18px; }
+.surf .t { font: 600 20px Plex; } .surf .m { font: 14px PlexMono; color: var(--river); margin: 4px 0 6px; } .surf p { font-size: 15.5px; line-height: 1.4; }
+/* results */
+.bar { display: flex; height: 58px; border-radius: 12px; overflow: hidden; margin: 14px 0 10px; }
+.bar div { display: flex; align-items: center; padding: 0 16px; font: 500 18px PlexMono; color: #fff; white-space: nowrap; }
+.legend3 { display: flex; gap: 26px; font-size: 15.5px; color: var(--ink-2); line-height: 1.35; }
+.legend3 div { flex: 1; } .legend3 b { font-family: PlexMono; }
+table { border-collapse: collapse; width: 100%; font-size: 17px; }
+td, th { padding: 9px 0; border-bottom: 1px dashed var(--hair-2); text-align: left; }
+th { font: 500 13px PlexMono; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); }
+td.n, th.n { text-align: right; font-family: PlexMono; }
+.good { color: var(--green); } .bad { color: var(--high); }
+/* agent */
+.chat { display: flex; flex-direction: column; gap: 14px; }
+.msg { border-radius: 16px; padding: 16px 20px; font-size: 18px; line-height: 1.45; max-width: 820px; }
+.msg.u { background: var(--ink); color: var(--card); align-self: flex-end; }
+.msg.a { background: var(--card); border: 1px solid var(--hair); }
+.tool { font: 15px PlexMono; color: var(--ink-2); background: #ece6d6; border-radius: 10px; padding: 9px 14px; align-self: flex-start; }
+.tool b { color: var(--river); font-weight: 500; }
+</style></head><body>
+
+<!-- 1. cover -->
+<section class="slide" id="g1">
+  <div class="shot" style="left: 690px; top: 70px; width: 900px; height: 600px; border-radius: 22px;"><img src="shots/national.jpg" style="object-position: 70% 40%;"></div>
+  <div style="position: relative; z-index: 2; width: 590px;">
+    <div class="brand"><svg viewBox="0 0 34 32"><rect x="3" y="6" width="6" height="20" rx="1.5" fill="#16202a" transform="rotate(28 9 26)"/><rect x="13" y="6" width="6" height="20" rx="1.5" fill="#16202a" transform="rotate(28 19 26)"/><rect x="23" y="6" width="6" height="20" rx="1.5" fill="#d9401f" transform="rotate(34 29 26)"/></svg>Domino</div>
+    <h1 style="font-size: 76px; margin-top: 54px;">Every US dam is rated <em>as if it stood alone.</em></h1>
+    <p style="font-size: 24px; line-height: 1.45;">Rivers chain them. Domino puts all 91,455 dams in the National Inventory of Dams on one river graph in <b style="color: var(--ink)">Relate</b> and asks, in Cypher, which dams are rated below a dam their failure could take down.</p>
+  </div>
+  <div class="stats" style="position: absolute; left: 72px; right: 72px; bottom: 96px; grid-template-columns: repeat(4, 1fr);">
+    <div class="stat"><div class="v">91,455</div><div class="l">NID dams placed on the NHDPlus river network</div></div>
+    <div class="stat"><div class="v">74,285</div><div class="l">dam-to-dam river links, 3,675 across state lines</div></div>
+    <div class="stat"><div class="v red">608</div><div class="l">dams rated below a dam their failure chain reaches</div></div>
+    <div class="stat"><div class="v">1 file</div><div class="l">store/domino.rl serves the CLI, MCP and the browser (WASM)</div></div>
+  </div>
+  <div class="foot"><span>Relate by Neo4j Hackathon 2026</span><span>FEMA P-333 domino rule · applied transitively in Cypher</span></div>
+</section>
+
+<!-- 2. the cascade -->
+<section class="slide" id="g2">
+  <div class="kick red">A documented cascade, found by the graph</div>
+  <h2 style="width: 640px;">Twelve Mile Creek, South Carolina, <em>October 2015</em></h2>
+  <p style="width: 600px; font-size: 21px;">A 2000 state study warned that if Barr Lake Dam failed, it would likely take down Gibson's Pond and Lexington Old Mill Pond. In the 2015 flood, all three failed.</p>
+  <div class="shot" style="left: 72px; top: 410px; width: 760px; height: 507px; background: var(--card);">
+    <svg width="760" height="507" viewBox="0 0 760 507" style="display:block">
+      <text x="30" y="44" font-family="PlexMono" font-size="13" letter-spacing="2" fill="#85898a">TWELVEMILE CREEK · LEXINGTON COUNTY, SC</text>
+      <path d="M20 400 C 120 380, 160 330, 240 320 S 380 300, 430 250 S 560 200, 600 170 S 700 120, 745 100" stroke="#2b7fb0" stroke-width="5" fill="none" opacity=".35"/>
+      <path d="M120 372 C 160 340, 190 326, 240 320 S 380 300, 430 250 S 560 200, 600 170" stroke="#d9401f" stroke-width="4" fill="none" stroke-dasharray="10 7"/>
+      <g font-family="Plex" paint-order="stroke" stroke="#fffdf8" stroke-width="7" stroke-linejoin="round">
+        <g transform="translate(120 372)"><rect x="-11" y="-74" width="22" height="74" rx="3" fill="#d9401f" transform="rotate(24)"/><circle r="7" fill="#16202a"/>
+          <text x="-20" y="38" font-size="20" font-weight="600" fill="#16202a">Barr Lake Dam</text><text x="-20" y="62" font-size="15" fill="#4a5560">High · 952 buildings below</text></g>
+        <g transform="translate(400 268)"><rect x="-11" y="-74" width="22" height="74" rx="3" fill="#d9401f" transform="rotate(24)"/><circle r="7" fill="#16202a"/>
+          <text x="-20" y="46" font-size="20" font-weight="600" fill="#16202a">Gibson's Pond Dam</text><text x="-20" y="70" font-size="15" fill="#4a5560">2.1 km below · High · 955</text></g>
+        <g transform="translate(600 170)"><rect x="-11" y="-74" width="22" height="74" rx="3" fill="#d9401f"/><circle r="7" fill="#16202a"/>
+          <text x="-250" y="-50" font-size="20" font-weight="600" fill="#16202a">Lexington Old Mill Pond</text><text x="-250" y="-26" font-size="15" fill="#4a5560">3.9 km below · High · 849</text></g>
+      </g>
+      <g font-family="PlexMono" font-size="13" fill="#d9401f"><text x="30" y="478">● all three failed in the October 2015 flood (SC DHEC list)</text></g>
+      <text x="745" y="478" text-anchor="end" font-family="PlexMono" font-size="13" fill="#85898a">schematic, not to scale</text>
+    </svg></div>
+  <div class="shot" style="left: 880px; top: 64px; width: 548px; height: 842px;"><img src="shots/drawer.jpg" style="object-fit: cover; object-position: 50% 0%;"></div>
+  <div class="callout r" style="left: 520px; top: 268px; width: 340px;">Of the 10 dams the graph puts below Barr Lake, the screen passes <b>exactly the two that failed</b>.</div>
+  <div class="foot"><span>Barr Lake → Gibson's Pond → Lexington Old Mill Pond · what_if Cypher, live in Relate-WASM</span><span>source: HDR for SC DHEC, Apr 2016</span></div>
+</section>
+
+<!-- 3. a state view -->
+<section class="slide" id="g3">
+  <div class="shot" style="left: 520px; top: 180px; width: 908px; height: 605px;"><img src="shots/state.jpg"></div>
+  <div style="width: 400px;">
+    <div class="kick green">Live Cypher in your browser</div>
+    <h2>Pick a state. <em>The audit runs right there.</em></h2>
+    <p style="font-size: 20px;">The page loads Michigan's 1,060 dams and their river links into Relate compiled to WebAssembly, draws the Census state outline, and runs the domino rule in 163 ms.</p>
+    <div class="box" style="margin-top: 30px; padding: 18px 20px;">
+      <div class="kick" style="font-size: 13px;">Evidence tier on every flag</div>
+      <div style="margin-top: 10px; font-size: 16px; line-height: 1.45; color: var(--ink-2);"><b class="mono" style="color: var(--ink)">A</b> both checks pass on every hop, dams drainage-matched<br><b class="mono" style="color: var(--ink)">B</b> no hop rests on storage volume alone<br><b class="mono" style="color: var(--ink)">C</b> the weakest cases, shown last</div>
+    </div>
+  </div>
+  <div class="foot" style="left: 72px; width: 400px;"><span>Census 2017 boundaries · NHDPlus V2.1 · USACE NID</span></div>
+</section>
+
+<!-- 4. architecture -->
+<section class="slide" id="g4">
+  <div class="kick">How it works</div>
+  <h2>One Relate file, <em>three ways in</em></h2>
+  <div class="col" style="left: 72px; width: 360px;">
+    <div class="src"><b>National Inventory of Dams</b><span>USACE, CC0 · 91,886 records, snapshot 2026-12-08</span></div>
+    <div class="src"><b>NHDPlus V2.1 rivers</b><span>EPA · 2.69 M flowlines, all 21 regions joined</span></div>
+    <div class="src"><b>Overture Maps buildings</b><span>130.6 M footprints scanned · exposure proxy</span></div>
+    <div class="src"><b>Documented failures</b><span>SC 2015 flood, Matthew 2016, Florence 2018, Michigan 2020</span></div>
+  </div>
+  <div class="lane" style="left: 440px; width: 100px; top: 540px;"></div>
+  <div style="position: absolute; left: 446px; top: 488px; font: 13px PlexMono; color: var(--ink-3); width: 96px; text-align: center; line-height: 1.3;">snap · link<br>screen</div>
+  <div class="store">
+    <div class="kick" style="color: #a9b3bb;">Relate store</div>
+    <div class="fn" style="margin-top: 8px;">domino.rl</div><div class="sz">65 MB · committed · single file</div>
+    <svg width="354" height="150" viewBox="0 0 354 150">
+      <g stroke="#4fb3d9" stroke-width="2" fill="none"><path d="M40 40 L130 70 L220 60 L310 100"/><path d="M60 120 L130 70"/></g>
+      <g font-family="PlexMono" font-size="11" fill="#a9b3bb"><text x="66" y="48">FLOWS_TO</text><text x="236" y="72">FLOWS_TO</text></g>
+      <circle cx="40" cy="40" r="11" fill="#5d7f95"/><circle cx="60" cy="120" r="11" fill="#5d7f95"/><circle cx="130" cy="70" r="13" fill="#d98a14"/><circle cx="220" cy="60" r="13" fill="#d9401f"/><circle cx="310" cy="100" r="15" fill="#d9401f"/>
+    </svg>
+    <div class="row"><b>91,456</b> :Dam &nbsp; <b>564,458</b> :Reach</div>
+    <div class="row"><b>74,285</b> FLOWS_TO &nbsp;· DOWNSTREAM · SITS_ON</div>
+    <div class="row"><b>4</b> :Event · FAILED_IN &nbsp;· <b>1</b> :Run (provenance)</div>
+    <div class="row" style="margin-top: 14px; color: #fff;">MATCH p = (u:Dam)-[:FLOWS_TO*1..10]->(d:Dam)<br>WHERE d.hazard_rank &gt; u.hazard_rank …</div>
+  </div>
+  <div class="lane" style="left: 960px; width: 70px; top: 540px;"></div>
+  <div class="col" style="left: 1040px; width: 388px; gap: 16px;">
+    <div class="surf"><div class="t">CLI</div><div class="m">relate -d store/domino.rl</div><p>Audit, link re-walk (64,241 / 64,241) and smoke test with asserted numbers, in CI.</p></div>
+    <div class="surf"><div class="t">MCP for AI agents</div><div class="m">relate serve --mcp · domino-tools</div><p>what_if, worst_chains, explain_dam: fixed Cypher an agent can't get subtly wrong.</p></div>
+    <div class="surf"><div class="t">Browser (WebAssembly)</div><div class="m">relate-wasm · no server</div><p>Each state's graph loads in the page; the audit and what-if cards run live.</p></div>
+  </div>
+  <div class="foot"><span>AI explains, code computes: every number comes from a query</span><span>github.com/debi910/domino-dams</span></div>
+</section>
+
+<!-- 5. results + honesty -->
+<section class="slide" id="g5">
+  <div class="kick">What it finds, and how sure we are</div>
+  <h2><em>608</em> dams in 45 states, sorted by evidence</h2>
+  <div class="bar"><div style="flex: 103; background: var(--ink);">A 103</div><div style="flex: 180; background: #4a5560;">B 180</div><div style="flex: 325; background: #a39b88;">C 325</div></div>
+  <div class="legend3"><div><b>A</b> · both checks (released volume and Froehlich breach peak) pass on every hop, every dam drainage-matched, no concrete dam below. 23 states.</div><div><b>B</b> · no hop rests on the volume check alone.</div><div><b>C</b> · a hop rests on volume alone, or a concrete or masonry dam is below. 61 of the 608 are found only through chains of 2–4 dams.</div></div>
+  <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 26px; margin-top: 34px;">
+    <div class="box">
+      <div class="kick green" style="font-size: 13px;">Does the river graph matter? (pre-registered)</div>
+      <table style="margin-top: 8px;"><tr><th>Neighbour of a failed SC dam, same distance</th><th class="n">Odds ratio</th><th class="n">p</th></tr>
+        <tr><td>Downstream on the graph</td><td class="n good">3.8</td><td class="n">0.003</td></tr>
+        <tr><td>Upstream on the graph</td><td class="n">2.6</td><td class="n">0.02</td></tr>
+        <tr><td>Not connected</td><td class="n">1</td><td class="n"></td></tr></table>
+      <p style="font-size: 15px; margin-top: 10px;">Documented chains linked correctly: 6 / 6 (nearest-river snapping: 5 / 6).</p>
+    </div>
+    <div class="box">
+      <div class="kick red" style="font-size: 13px;">What did not work (reported, not hidden)</div>
+      <table style="margin-top: 8px;"><tr><th>Predicting co-failure (AUC)</th><th class="n">Breach screen</th><th class="n">Distance</th></tr>
+        <tr><td>SC flood 2015</td><td class="n bad">0.33</td><td class="n">0.71</td></tr>
+        <tr><td>Matthew + Florence, held out</td><td class="n bad">0.52</td><td class="n">0.87</td></tr></table>
+      <p style="font-size: 15px; margin-top: 10px;">So a flag is a reason for an engineer to look, not a finding that a rating is wrong.</p>
+    </div>
+  </div>
+  <div class="stats" style="margin-top: 26px;">
+    <div class="stat"><div class="v">61</div><div class="l">flags found only through chains of 2–4 dams: a pairwise check cannot see them</div></div>
+    <div class="stat"><div class="v">64,241 / 64,241</div><div class="l">pipeline links re-walked along the river reaches in Cypher, consistent</div></div>
+    <div class="stat"><div class="v">608 = 608</div><div class="l">browser audit in Relate-WASM over all 48 state files equals the store audit (in CI)</div></div>
+  </div>
+  <div class="foot"><span>NID snapshot 2026-12-08 · Overture 2026-11-18.0</span><span>eval/graph_lift.py · eval/run_eval.py</span></div>
+</section>
+
+<!-- 6. agent over MCP -->
+<section class="slide" id="g6">
+  <div style="display: grid; grid-template-columns: 430px 1fr; gap: 50px;">
+    <div>
+      <div class="kick">An AI agent over MCP</div>
+      <h2>The agent explains. <em>The graph computes.</em></h2>
+      <p style="font-size: 20px;">A Claude agent with access only to the domino-tools MCP server answered four dam-safety questions on the national store. Every tool result carries the Cypher it ran and the rules it applied, so the agent cannot quietly drop the 150 km cap or the placement rule.</p>
+      <p style="font-size: 16px; margin-top: 22px; color: var(--ink-3);">Full transcript: examples/agent_session.md and agent_transcript.jsonl</p>
+    </div>
+    <div class="chat">
+      <div class="msg u">Barr Lake Dam failed in October 2015. If it failed again on a sunny day, which dams could follow, and how does that compare with the 2015 failures?</div>
+      <div class="tool"><b>find_dam</b> {"name": "Barr Lake", "state": "South Carolina"} → SCD01717</div>
+      <div class="tool"><b>what_if</b> {"dam_id": "SCD01717"} &nbsp;·&nbsp; <b>explain_dam</b> · <b>read_cypher</b></div>
+      <div class="msg a">The screen says two dams could follow: <b>Gibson's Pond</b> (2.1 km) and <b>Lexington Old Mill Pond</b> (3.9 km). Both are on record as failed in October 2015. Of the 10 dams the graph places downstream, they are the only two with a 2015 failure, and exactly the two the screen passes.<br><br><span style="color: var(--ink-3); font-size: 16px;">Caveats: both hops are volume-only (tier C) because Barr Lake has no discharge on record; it is placed by nearest river line; 2015 was a rain flood, so this is consistent with the screen, not a validation of it.</span></div>
+      <div class="msg u" style="margin-top: 10px;">In Connecticut, which dams are rated lower than a dam their failure could take down? Strongest evidence first.</div>
+      <div class="tool"><b>worst_chains</b> {"state": "Connecticut", "limit": 30}</div>
+      <div class="msg a">27 dams: <b>10 in tier A</b>, 11 in B, 6 in C, all one-hop. Top of tier A: <b>Cedar Lake Dam</b> (Significant) reaches <b>Scoville Reservoir Dam</b> (High) 7.3 km downstream, with 2,854 buildings beside the river below Scoville.</div>
+    </div>
+  </div>
+  <div class="foot"><span>relate serve --mcp · scripts/domino_mcp.py</span><span>No API keys in the repo · bring your own LLM</span></div>
+</section>
+
+<!-- 7. cypher console -->
+<section class="slide" id="g7">
+  <div class="kick green">Ask the graph yourself</div>
+  <h2>Read-only Cypher, <em>computed just now</em> in your browser</h2>
+  <div class="shot" style="left: 72px; top: 230px; width: 1356px; height: 676px;"><img src="shots/cypher.jpg" style="object-position: 100% 0%;"></div>
+  <div class="foot"><span>Relate compiled to WebAssembly · no server, no login</span><span>timings shown with every result</span></div>
+</section>
+</body></html>
