@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><style>
+html,body{margin:0;background:#e9e3d6;overflow:hidden;width:1920px;height:1080px;font-family:Inter,sans-serif}
+canvas{display:block}
+.lab{position:absolute;transform:translate(-50%,-100%);text-align:center;pointer-events:none;transition:none}
+.lab .n{font:600 26px Inter;color:#1d1a16;background:rgba(251,248,241,.92);padding:8px 16px;border-radius:10px;box-shadow:0 6px 20px rgba(0,0,0,.18);white-space:nowrap}
+.lab .h{font:700 18px Inter;letter-spacing:.12em;color:#d9401f;margin-top:6px;text-transform:uppercase;text-shadow:0 1px 6px rgba(255,255,255,.9)}
+.lab .s{display:block;width:2px;height:60px;background:rgba(29,26,22,.55);margin:0 auto}
+.lab.failed .n{background:#d9401f;color:#fff}
+.km{position:absolute;transform:translate(-50%,-50%);font:600 20px Inter;color:#fff;background:rgba(29,26,22,.7);padding:4px 12px;border-radius:20px;white-space:nowrap}
+#title{position:absolute;left:0;bottom:0;right:0;padding:80px 96px 90px;color:#1d1a16;background:linear-gradient(to top,rgba(245,241,232,.94) 0%,rgba(245,241,232,.85) 60%,rgba(245,241,232,0) 100%)}
+#title .k{font:600 18px Inter;letter-spacing:.2em;color:#d9401f;text-transform:uppercase}
+#title h1{font:700 76px Inter;margin:10px 0 0;letter-spacing:-.02em;text-shadow:0 2px 24px rgba(255,255,255,.7)}
+#title p{font:400 28px Inter;margin:10px 0 0;color:#3a342c;text-shadow:0 1px 12px rgba(255,255,255,.8)}
+#vign{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,rgba(0,0,0,0) 55%,rgba(30,20,10,.28) 100%)}
+</style></head><body>
+<div id="vign"></div>
+<div id="labs"></div>
+<div id="title"></div>
+<script type="module">
+import * as THREE from "./three.module.js";
+const W = 1920, H = 1080;
+const R = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+R.setSize(W, H); R.setPixelRatio(1); R.shadowMap.enabled = true; R.shadowMap.type = THREE.PCFSoftShadowMap;
+R.toneMapping = THREE.ACESFilmicToneMapping; R.toneMappingExposure = 1.05;
+document.body.prepend(R.domElement);
+const S = new THREE.Scene();
+const SKY = new THREE.Color("#c9cdd0");
+S.background = SKY; S.fog = new THREE.Fog(SKY, 140, 330);
+const cam = new THREE.PerspectiveCamera(38, W / H, 0.5, 900);
+
+// ---------- terrain ----------
+const cx = (z) => 14 * Math.sin(z * 0.028) + 5 * Math.sin(z * 0.071 + 1);
+const bed = (z) => -0.11 * z;
+const DAMS = [
+  { z: -70, name: "Barr Lake Dam", hz: "High hazard", tb: 0 },
+  { z: -12, name: "Gibson's Pond Dam", hz: "High hazard", tb: 0 },
+  { z: 46, name: "Lexington Old Mill Pond Dam", hz: "High hazard", tb: 0 },
+];
+const DEPTH = 7.5;
+function noise(x, z) {
+  return 2.2 * Math.sin(x * 0.07 + z * 0.03) * Math.cos(z * 0.05 - x * 0.02) + 1.1 * Math.sin(x * 0.19 + 2) * Math.sin(z * 0.17 + 1) + 0.45 * Math.sin(x * 0.5 + z * 0.43);
+}
+function height(x, z) {
+  const dx = Math.abs(x - cx(z));
+  let v = dx < 3.5 ? -1.2 + dx * 0.05 : -1.2 + 0.18 + 0.055 * (dx - 3.5) ** 2;
+  v = Math.min(v, 13 + dx * 0.1);
+  return bed(z) + v + noise(x, z) * Math.min(1, dx / 14);
+}
+const TG = new THREE.PlaneGeometry(320, 420, 260, 340); TG.rotateX(-Math.PI / 2); TG.translate(0, 0, -20);
+const tp = TG.attributes.position, tcol = [];
+const cLow = new THREE.Color("#7f8f5a"), cMid = new THREE.Color("#a4a36b"), cHi = new THREE.Color("#c9b98f"), cBank = new THREE.Color("#8a7458"), tmp = new THREE.Color();
+for (let i = 0; i < tp.count; i++) {
+  const x = tp.getX(i), z = tp.getZ(i), y = height(x, z); tp.setY(i, y);
+  const rel = y - bed(z), dx = Math.abs(x - cx(z));
+  if (dx < 5) tmp.copy(cBank); else if (rel < 8) tmp.copy(cLow).lerp(cMid, rel / 8); else tmp.copy(cMid).lerp(cHi, Math.min(1, (rel - 8) / 14));
+  tmp.offsetHSL(0, 0, (Math.sin(x * 1.3) * Math.cos(z * 1.7)) * 0.02);
+  tcol.push(tmp.r, tmp.g, tmp.b);
+}
+TG.setAttribute("color", new THREE.Float32BufferAttribute(tcol, 3)); TG.computeVertexNormals();
+const terrain = new THREE.Mesh(TG, new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.95, flatShading: true }));
+terrain.receiveShadow = true; terrain.castShadow = true; S.add(terrain);
+
+// trees: instanced cones on the slopes
+const treeG = new THREE.ConeGeometry(0.9, 2.8, 6); treeG.translate(0, 1.4, 0);
+const trees = new THREE.InstancedMesh(treeG, new THREE.MeshStandardMaterial({ color: "#4c6b3c", roughness: 1, flatShading: true }), 2600);
+let ti = 0; const M4 = new THREE.Matrix4(); let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+while (ti < 2600) {
+  const x = (rnd() - 0.5) * 300, z = -220 + rnd() * 400, dx = Math.abs(x - cx(z)), y = height(x, z);
+  if (dx < 16 || y - bed(z) < DEPTH + 1.5) continue;
+  const s = 0.7 + rnd() * 0.9; M4.compose(new THREE.Vector3(x, y - 0.2, z), new THREE.Quaternion(), new THREE.Vector3(s, s * (0.8 + rnd() * 0.6), s));
+  trees.setMatrixAt(ti++, M4);
+}
+trees.castShadow = true; S.add(trees);
+
+// houses below the last dam and between dams
+const houseG = new THREE.BoxGeometry(2.4, 1.6, 2.0); houseG.translate(0, 0.8, 0);
+const roofG = new THREE.ConeGeometry(1.9, 1.1, 4); roofG.rotateY(Math.PI / 4); roofG.translate(0, 2.15, 0);
+const houses = new THREE.InstancedMesh(houseG, new THREE.MeshStandardMaterial({ color: "#efe7d6", roughness: 0.8 }), 160);
+const roofs = new THREE.InstancedMesh(roofG, new THREE.MeshStandardMaterial({ color: "#9b4a35", roughness: 0.8 }), 160);
+let hi = 0;
+while (hi < 160) {
+  const z = -60 + rnd() * 170, side = rnd() < 0.5 ? -1 : 1, x = cx(z) + side * (8 + rnd() * 12), y = height(x, z);
+  if (y - bed(z) > 6 || DAMS.some((d) => Math.abs(z - d.z) < 6) || DAMS.some((d) => z < d.z + 2 && z > d.z - 70 && y < bed(d.z) + DEPTH + 2.6)) continue;
+  M4.compose(new THREE.Vector3(x, y - 0.1, z), new THREE.Quaternion().setFromEuler(new THREE.Euler(0, rnd() * 3, 0)), new THREE.Vector3(1, 1, 1));
+  houses.setMatrixAt(hi, M4); roofs.setMatrixAt(hi, M4); hi++;
+}
+houses.castShadow = roofs.castShadow = true; S.add(houses, roofs);
+
+// ---------- water ----------
+const waterMat = () => new THREE.MeshStandardMaterial({ color: "#3f6f86", roughness: 0.18, metalness: 0.15, transparent: true, opacity: 0.92 });
+for (const [i, d] of DAMS.entries()) {
+  d.L0 = bed(d.z) + DEPTH; d.level = d.L0; const len = i ? d.z - DAMS[i - 1].z - 2 : 64;
+  const g = new THREE.PlaneGeometry(120, len); g.rotateX(-Math.PI / 2);
+  d.res = new THREE.Mesh(g, waterMat()); d.res.position.set(cx(d.z), d.L0, d.z - len / 2); d.res.receiveShadow = true; S.add(d.res);
+}
+// river strips (downstream of each dam): calm flow plus the flood surge
+function strip(z0, z1) {
+  const n = Math.max(2, Math.round((z1 - z0) * 2)); const g = new THREE.BufferGeometry(); const pos = new Float32Array((n + 1) * 2 * 3); const idx = [];
+  for (let i = 0; i < n; i++) { const a = i * 2; idx.push(a, a + 2, a + 1, a + 1, a + 2, a + 3); }
+  g.setAttribute("position", new THREE.BufferAttribute(pos, 3)); g.setIndex(idx);
+  const col = new Float32Array((n + 1) * 2 * 3); g.setAttribute("color", new THREE.BufferAttribute(col, 3));
+  const m = new THREE.Mesh(g, new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.25, metalness: 0.1, side: THREE.DoubleSide }));
+  m.receiveShadow = true; S.add(m); return { m, g, n, z0, z1 };
+}
+const strips = DAMS.map((d, i) => strip(d.z + 1.5, i < DAMS.length - 1 ? DAMS[i + 1].z - 0.5 : 150));
+const calm = new THREE.Color("#4a7c93"), mud = new THREE.Color("#8b6a45"), foam = new THREE.Color("#efe6d2");
+function setStrip(s, front, depth, t) {
+  const p = s.g.attributes.position, c = s.g.attributes.color;
+  for (let i = 0; i <= s.n; i++) {
+    const z = s.z0 + (s.z1 - s.z0) * i / s.n; const behind = front - z;
+    let w = 3.2, h = 0.25, col = calm;
+    if (behind > 0) { const k = Math.min(1, behind / 6); w = 3.2 + (depth * 2.2 + 6) * k; h = 0.25 + depth * k * (1 + 0.25 * Math.exp(-behind / 4)); col = behind < 3 ? foam : mud; }
+    const wob = behind > 0 ? 0.08 * Math.sin(z * 0.35 - t * 6) : 0.03 * Math.sin(z * 0.3 - t * 3);
+    const x = cx(z), y = bed(z) - 1.1 + h + wob;
+    p.setXYZ(i * 2, x - w, y, z); p.setXYZ(i * 2 + 1, x + w, y, z);
+    c.setXYZ(i * 2, col.r, col.g, col.b); c.setXYZ(i * 2 + 1, col.r, col.g, col.b);
+  }
+  p.needsUpdate = c.needsUpdate = true; s.g.computeVertexNormals();
+}
+
+// ---------- dams as blocks (earth embankment, grassy crest) ----------
+const blockG = new THREE.BoxGeometry(1.6, 1.25, 3.2);
+const blockM = new THREE.MeshStandardMaterial({ color: "#b49a74", roughness: 0.9, flatShading: true });
+const crestM = new THREE.MeshStandardMaterial({ color: "#7d8f4f", roughness: 0.9, flatShading: true });
+for (const d of DAMS) {
+  d.blocks = []; const top = d.L0 + 1.4, c = cx(d.z);
+  for (let x = -20; x <= 20; x += 1.6) for (let y = bed(d.z) - 2; y < top; y += 1.25) {
+    const ground = height(c + x, d.z); if (y + 1.25 < ground) continue;
+    const crest = y + 1.25 >= top;
+    const b = new THREE.Mesh(blockG, crest ? crestM : blockM); b.position.set(c + x, y + 0.62, d.z); b.castShadow = b.receiveShadow = true; S.add(b);
+    const breach = Math.abs(x) < 7 - (top - y) * 0.15;
+    const h = Math.sin((x + 3.1) * 12.9898 + y * 78.233) * 43758.5453; const r = h - Math.floor(h);
+    d.blocks.push({ b, p0: b.position.clone(), breach, v: new THREE.Vector3((x) * 0.25 + (r - 0.5) * 2, 3 + r * 5, 9 + r * 9), w: new THREE.Vector3(r * 4 - 2, r * 3, r * 5 - 2.5), delay: (Math.abs(x) / 7) * 0.5 + (top - y) * 0.03 });
+  }
+}
+
+// ---------- rain ----------
+const RN = 5000, rp = new Float32Array(RN * 6), rs = [];
+for (let i = 0; i < RN; i++) rs.push([(rnd() - 0.5) * 220, rnd() * 60, -140 + rnd() * 260, 0.6 + rnd() * 0.6]);
+const rainG = new THREE.BufferGeometry(); rainG.setAttribute("position", new THREE.BufferAttribute(rp, 3));
+const rain = new THREE.LineSegments(rainG, new THREE.LineBasicMaterial({ color: "#e8edf0", transparent: true, opacity: 0.55 })); S.add(rain);
+
+// ---------- light ----------
+S.add(new THREE.HemisphereLight("#eef2f4", "#6b5a40", 0.9));
+const sun = new THREE.DirectionalLight("#fff1d9", 2.1); sun.position.set(-80, 120, -40); sun.castShadow = true;
+sun.shadow.mapSize.set(2048, 2048); Object.assign(sun.shadow.camera, { left: -140, right: 140, top: 140, bottom: -140, near: 10, far: 400 }); sun.shadow.bias = -0.0008;
+S.add(sun);
+
+// ---------- labels ----------
+const labs = document.getElementById("labs");
+for (const d of DAMS) { d.el = document.createElement("div"); d.el.className = "lab"; d.el.innerHTML = `<div class="n">${d.name}</div><div class="h">${d.hz}</div><span class="s"></span>`; labs.appendChild(d.el); }
+const KM = [{ a: 0, b: 1, t: "2.1 km downstream" }, { a: 1, b: 2, t: "1.8 km downstream" }];
+for (const k of KM) { k.el = document.createElement("div"); k.el.className = "km"; k.el.textContent = k.t; labs.appendChild(k.el); }
+const v3 = new THREE.Vector3();
+function place(el, x, y, z, op) { v3.set(x, y, z).project(cam); el.style.left = ((v3.x + 1) / 2 * W) + "px"; el.style.top = ((1 - v3.y) / 2 * H) + "px"; el.style.opacity = v3.z < 1 ? op : 0; }
+
+// ---------- timeline ----------
+const P = new URLSearchParams(location.search);
+const T = { break0: +(P.get("b0") || 6.5), travel: +(P.get("tr") || 3.6), hold: +(P.get("hold") || 1.4), dur: +(P.get("dur") || 22) };
+DAMS[0].tb = T.break0; DAMS[1].tb = T.break0 + T.travel + T.hold; DAMS[2].tb = DAMS[1].tb + T.travel + T.hold;
+const ease = (x) => x <= 0 ? 0 : x >= 1 ? 1 : x * x * (3 - 2 * x);
+const lerp = (a, b, k) => a + (b - a) * k;
+const KEYS = [ // camera: [t, pos, target]
+  [0, [95, 100, -210], [0, 0, -40]],
+  [T.break0 - 1.5, [60, 48, -125], [cx(-70), bed(-70) + 3, -66]],
+  [DAMS[1].tb, [-62, 44, -62], [cx(-12), bed(-12) + 2, -10]],
+  [DAMS[2].tb, [58, 42, -2], [cx(46), bed(46) + 2, 48]],
+  [DAMS[2].tb + 4, [85, 95, 125], [0, 0, -10]],
+  [T.dur, [95, 115, 165], [0, -2, -20]],
+];
+function camAt(t) {
+  let i = 0; while (i < KEYS.length - 2 && t > KEYS[i + 1][0]) i++;
+  const [t0, p0, q0] = KEYS[i], [t1, p1, q1] = KEYS[i + 1]; const k = ease((t - t0) / (t1 - t0));
+  cam.position.set(lerp(p0[0], p1[0], k), lerp(p0[1], p1[1], k), lerp(p0[2], p1[2], k));
+  cam.lookAt(lerp(q0[0], q1[0], k), lerp(q0[1], q1[1], k), lerp(q0[2], q1[2], k));
+}
+const titleEl = document.getElementById("title");
+window.renderAt = (t) => {
+  camAt(t);
+  DAMS.forEach((d, i) => {
+    const since = t - d.tb; const failed = since > 0;
+    for (const bl of d.blocks) {
+      if (!bl.breach || since < bl.delay) { bl.b.position.copy(bl.p0); bl.b.rotation.set(0, 0, 0); bl.b.visible = true; continue; }
+      const s = since - bl.delay; bl.b.position.set(bl.p0.x + bl.v.x * s, bl.p0.y + bl.v.y * s - 9.8 * s * s / 2, bl.p0.z + bl.v.z * s);
+      bl.b.rotation.set(bl.w.x * s, bl.w.y * s, bl.w.z * s); bl.b.visible = bl.b.position.y > bed(bl.b.position.z) - 6;
+    }
+    // inflow from the dam above raises this pond until it overtops
+    let lvl = d.L0;
+    if (i > 0) { const arr = DAMS[i - 1].tb + T.travel; lvl += 1.9 * ease((t - arr) / (T.hold + 0.4)); }
+    if (failed) lvl = lerp(lvl, bed(d.z) + 0.2, ease(since / 5));
+    d.res.position.y = lvl; d.res.visible = lvl > bed(d.z) + 0.6;
+    const front = failed ? d.z + 1.5 + (strips[i].z1 - d.z) * Math.min(1.25, since / T.travel) : -1e9;
+    const depth = failed ? 2.8 * Math.exp(-Math.max(0, since - T.travel - 3) / 3) + 0.5 : 0;
+    setStrip(strips[i], front, depth, t);
+    d.el.classList.toggle("failed", failed);
+    d.el.querySelector(".h").textContent = failed ? "Failed · Oct 2015" : d.hz;
+    place(d.el, cx(d.z), d.L0 + 3, d.z, ease((t - 1 - i * 0.6) / 1));
+  });
+  KM.forEach((k) => { const z = (DAMS[k.a].z + DAMS[k.b].z) / 2; place(k.el, cx(z), bed(z) + 2, z, ease((t - 3) / 1) * (1 - ease((t - DAMS[2].tb - 3) / 1))); });
+  // rain
+  for (let i = 0; i < RN; i++) { const r = rs[i]; const y = ((r[1] - t * 38 * r[3]) % 60 + 60) % 60 + bed(r[2]) - 5; rp.set([r[0], y, r[2], r[0] - 0.25, y + 1.6, r[2] + 0.2], i * 6); }
+  rainG.attributes.position.needsUpdate = true; rain.material.opacity = 0.55 * (1 - ease((t - DAMS[2].tb - 2) / 3));
+  const tt = DAMS[2].tb + +(P.get("tt") || 1.6);
+  titleEl.style.opacity = ease((t - tt) / 1.2);
+  titleEl.innerHTML = `<div class="k">Twelve Mile Creek · South Carolina · October 2015</div><h1>Three dams. One chain.</h1><p>A 2000 state study predicted this exact chain.</p>`;
+  R.render(S, cam);
+  return true;
+};
+window.ready = true;
+</script></body></html>

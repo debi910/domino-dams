@@ -89,3 +89,6 @@
 - README: claims softened where the screen has no demonstrated skill; tier counts; building total 199,823 over 442 reached dams counted once; "How we check the graph" says what the link re-walk does and does not prove; the v2 volume attenuation is labelled as having no physical basis. New example: Cedar Lake Dam → Scoville Reservoir Dam (CT, tier A).
 - App first screen: a "Start here" card for the 2015 Twelve Mile Creek cascade; the intro ends on it. Tier filter chips; state lists show the audit Cypher they just ran with its time; console results as a table, read-only, with "This state's audit" as an example.
 - `examples/agent_session.md` re-recorded on the national store by a Claude agent limited to the `domino-tools` MCP server (`scripts/mcp_call.py`, every call in `examples/agent_transcript.jsonl`).
+
+## 2026-12-08 (night IST) - demo video
+- 1:52 demo video: 3D Twelve Mile Creek cascade, 3D national graph (91,455 dams, 74,285 links, 608 flags), real app recording (cascade + Cypher console), recorded MCP agent answer, what did not work, end card. Natural voice from Kokoro (am_michael) run locally. Sources in `video/`; captions `video/domino-demo.en.srt`.

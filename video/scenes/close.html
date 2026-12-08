@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><style>
+html,body{margin:0;width:1920px;height:1080px;overflow:hidden;background:#f4efe4;font-family:Inter,sans-serif;color:#1d1a16}
+.k{font:700 18px Inter;letter-spacing:.2em;color:#d9401f;text-transform:uppercase}
+#a,#b{position:absolute;inset:0;padding:120px 140px}
+#a h1{font:700 64px Inter;letter-spacing:-.02em;margin:14px 0 40px}
+.bars{display:flex;flex-direction:column;gap:30px;width:1300px}
+.row{display:grid;grid-template-columns:380px 1fr 90px;align-items:center;gap:24px;font:500 28px Inter}
+.bar{height:46px;border-radius:8px;background:#d8cfbd;transform-origin:left}
+.row .v{font:700 32px Inter}
+.note{margin-top:46px;font:400 26px Inter;color:#3a342c;max-width:1400px;line-height:1.4}
+#b{display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}
+#b svg{width:520px;height:200px}
+#b h1{font:700 120px Inter;letter-spacing:-.03em;margin:10px 0 0}
+#b h2{font:400 44px Inter;color:#d9401f;margin:10px 0 50px}
+#b .l{font:500 28px Inter;color:#3a342c;line-height:1.7}
+#b .l b{color:#1d1a16}
+</style></head><body>
+<div id="a"><div class="k">What didn't work · held-out storms, scored once</div><h1>Our breach physics did not beat distance.</h1>
+  <div class="bars">
+    <div class="row"><span>Breach screen (v1)</span><div class="bar" id="b1"></div><span class="v">0.52</span></div>
+    <div class="row"><span>Distance alone</span><div class="bar" id="b2" style="background:#1d1a16"></div><span class="v">0.87</span></div>
+  </div>
+  <div class="note">AUC for which downstream dams failed in Hurricanes Matthew (2016) and Florence (2018), 3 failed vs 21 not. So Domino ranks flags by <b>evidence tier</b> and buildings below, not by a model we can't defend.</div></div>
+<div id="b"><svg viewBox="0 0 520 200" id="dom"></svg><h1>Domino</h1><h2>Because dams don't fail alone.</h2>
+  <div class="l"><b>github.com/debi910/domino-dams</b><br>Live demo: <b>silver-mooncake-4ade16.netlify.app</b><br>Built on Relate: embedded graph · Cypher · WebAssembly · MCP</div></div>
+<script>
+const ease = (x) => x <= 0 ? 0 : x >= 1 ? 1 : x * x * (3 - 2 * x);
+const C = ["#5d7f95", "#d98a14", "#d9401f", "#d9401f", "#d9401f"];
+const svg = document.getElementById("dom");
+C.forEach((c, i) => { const r = document.createElementNS("http://www.w3.org/2000/svg", "rect"); r.setAttribute("x", 60 + i * 90); r.setAttribute("y", 40); r.setAttribute("width", 34); r.setAttribute("height", 140); r.setAttribute("rx", 4); r.setAttribute("fill", c); svg.append(r); });
+const P = new URLSearchParams(location.search); const TB = +(P.get("tb") || 6.9);
+window.renderAt = (t) => {
+  const A = document.getElementById("a"), B = document.getElementById("b");
+  A.style.opacity = ease(t / 0.5) * (1 - ease((t - TB) / 0.5));
+  document.getElementById("b1").style.width = 870 * 0.52 * ease((t - 0.8) / 1.2) + "px";
+  document.getElementById("b2").style.width = 870 * 0.87 * ease((t - 1.4) / 1.2) + "px";
+  B.style.opacity = ease((t - TB - 0.2) / 0.6);
+  [...svg.children].forEach((r, i) => { const k = ease((t - TB - 0.8 - i * 0.22) / 0.4); const x = 60 + i * 90 + 17; r.setAttribute("transform", `rotate(${k * 62} ${x + 17} 180)`); });
+  return true;
+};
+window.ready = true;
+</script></body></html>
