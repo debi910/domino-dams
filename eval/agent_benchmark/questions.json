@@ -1,0 +1,122 @@
+[
+ {
+  "id": "Q01",
+  "scope": "external",
+  "kind": "next_id",
+  "question": "Which NID dam is the next dam downstream of Edenville Dam (MI00549) on the Tittabawassee River? Give its NID ID."
+ },
+ {
+  "id": "Q02",
+  "scope": "external",
+  "kind": "ordered_ids",
+  "question": "List, in downstream order, the NID dams on the Tittabawassee River from Secord Dam (MI00547) to Sanford Dam (MI00550) inclusive. Give NID IDs."
+ },
+ {
+  "id": "Q03",
+  "scope": "external",
+  "kind": "next_id",
+  "question": "Which NID dam is the next dam downstream of Barr Lake Dam (SCD01717) on Twelvemile Creek, SC? Give its NID ID."
+ },
+ {
+  "id": "Q04",
+  "scope": "external",
+  "kind": "next_id",
+  "question": "Which NID dam is the next dam downstream of Gibson's Pond Dam (SCD00959)? Give its NID ID."
+ },
+ {
+  "id": "Q05",
+  "scope": "external",
+  "kind": "next_id_or_name",
+  "question": "Which NID dam is the next dam downstream of Rocky Ford Lake Dam (SCD00028) in the Gills Creek watershed, SC? Give its NID ID."
+ },
+ {
+  "id": "Q06",
+  "scope": "store",
+  "kind": "next_id_km",
+  "question": "Which NID dam is the next dam downstream of Middle Comstock Dam (MI00137), and how many river kilometres apart are they? Give its NID ID and the distance."
+ },
+ {
+  "id": "Q07",
+  "scope": "store",
+  "kind": "next_id_km",
+  "question": "Which NID dam is the next dam downstream of Iron Lake Dam (MI00392), and how many river kilometres apart are they? Give its NID ID and the distance."
+ },
+ {
+  "id": "Q08",
+  "scope": "store",
+  "kind": "next_id_km",
+  "question": "Which NID dam is the next dam downstream of Tau Beta Dam (MI00581), and how many river kilometres apart are they? Give its NID ID and the distance."
+ },
+ {
+  "id": "Q09",
+  "scope": "store",
+  "kind": "next_id_km",
+  "question": "Which NID dam is the next dam downstream of Standish Dam (MI00592), and how many river kilometres apart are they? Give its NID ID and the distance."
+ },
+ {
+  "id": "Q10",
+  "scope": "store",
+  "kind": "id_set",
+  "question": "Which NID dams lie downstream of Eagle Lake Dam (MI00799) within 30 river kilometres along the river? Give NID IDs."
+ },
+ {
+  "id": "Q11",
+  "scope": "store",
+  "kind": "id_set",
+  "question": "Which NID dams lie downstream of Leoni Dam (MI00125) within 30 river kilometres along the river? Give NID IDs."
+ },
+ {
+  "id": "Q12",
+  "scope": "store",
+  "kind": "id_set",
+  "question": "Which NID dams lie downstream of Foch Lakes Dam (MI00238) within 30 river kilometres along the river? Give NID IDs."
+ },
+ {
+  "id": "Q13",
+  "scope": "store",
+  "kind": "id_set",
+  "question": "Jocassee Main Dam (SC00529) is rated High hazard. Which NID dams rated Low or Significant hazard lie upstream of it within 20 river kilometres? Give NID IDs."
+ },
+ {
+  "id": "Q14",
+  "scope": "store",
+  "kind": "id_set",
+  "question": "Chappel Dam (MI00525) is rated High hazard. Which NID dams rated Low or Significant hazard lie upstream of it within 20 river kilometres? Give NID IDs."
+ },
+ {
+  "id": "Q15",
+  "scope": "store",
+  "kind": "id_set",
+  "question": "Lower Menominee River Dam (MI00532) is rated High hazard. Which NID dams rated Low or Significant hazard lie upstream of it within 20 river kilometres? Give NID IDs."
+ },
+ {
+  "id": "Q16",
+  "scope": "store",
+  "kind": "count",
+  "question": "data/truth/sc2015_failed_regulated.csv lists regulated dams that failed in the October 2015 South Carolina flood (state IDs like D1717 = NID SCD01717). How many ordered pairs (A, B) are there where both failed and B is the next NID dam downstream of A?"
+ },
+ {
+  "id": "Q17",
+  "scope": "store",
+  "kind": "pair_set",
+  "question": "Using the same list, give those pairs as 'upstream NID ID -> downstream NID ID'."
+ },
+ {
+  "id": "Q18",
+  "scope": "store",
+  "kind": "argmax_count",
+  "question": "Among High-hazard NID dams in Lexington County, South Carolina, which one has the most NID dams upstream of it on the river network (any distance), and how many? Give its NID ID and the count."
+ },
+ {
+  "id": "Q19",
+  "scope": "store",
+  "kind": "argmax_count",
+  "question": "Among High-hazard NID dams in Midland County, Michigan, which one has the most NID dams upstream of it on the river network (any distance), and how many? Give its NID ID and the count."
+ },
+ {
+  "id": "Q20",
+  "scope": "store",
+  "kind": "count_tol",
+  "question": "How many Low-hazard NID dams in Michigan have a High-hazard NID dam as the next dam downstream of them on the river?"
+ }
+]
