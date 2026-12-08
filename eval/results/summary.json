@@ -11,7 +11,12 @@
   "links_with_failed_upstream": 30,
   "downstream_also_failed": 7,
   "domino_p_overwhelm": {
-   "auc": 0.311,
+   "auc": 0.326,
+   "n_pos": 7,
+   "n_neg": 23
+  },
+  "domino_v2_volume_attenuated": {
+   "auc": 0.457,
    "n_pos": 7,
    "n_neg": 23
   },
@@ -34,6 +39,11 @@
    "n_pos": 1,
    "n_neg": 13
   },
+  "domino_v2_volume_attenuated": {
+   "auc": 0.154,
+   "n_pos": 1,
+   "n_neg": 13
+  },
   "Y2_storage_ratio": {
    "auc": 0.0,
    "n_pos": 1,
@@ -43,6 +53,54 @@
    "auc": 1.0,
    "n_pos": 1,
    "n_neg": 13
+  }
+ },
+ "florence2018": {
+  "links_with_failed_upstream": 10,
+  "downstream_also_failed": 2,
+  "domino_p_overwhelm": {
+   "auc": 0.625,
+   "n_pos": 2,
+   "n_neg": 8
+  },
+  "domino_v2_volume_attenuated": {
+   "auc": 0.75,
+   "n_pos": 2,
+   "n_neg": 8
+  },
+  "Y2_storage_ratio": {
+   "auc": 0.625,
+   "n_pos": 2,
+   "n_neg": 8
+  },
+  "Y0_shorter_distance": {
+   "auc": 0.938,
+   "n_pos": 2,
+   "n_neg": 8
+  }
+ },
+ "heldout_combined": {
+  "links_with_failed_upstream": 24,
+  "downstream_also_failed": 3,
+  "domino_p_overwhelm": {
+   "auc": 0.5,
+   "n_pos": 3,
+   "n_neg": 21
+  },
+  "domino_v2_volume_attenuated": {
+   "auc": 0.603,
+   "n_pos": 3,
+   "n_neg": 21
+  },
+  "Y2_storage_ratio": {
+   "auc": 0.413,
+   "n_pos": 3,
+   "n_neg": 21
+  },
+  "Y0_shorter_distance": {
+   "auc": 0.921,
+   "n_pos": 3,
+   "n_neg": 21
   }
  },
  "audit": {
@@ -56,9 +114,9 @@
   "South Carolina": {
    "links": 2122,
    "rating_gaps": 463,
-   "gaps_p>=0.5": 209,
+   "gaps_p>=0.5": 210,
    "gaps_p>=0.5_both_checks": 0,
-   "gaps_p>=0.5_volume_only": 209
+   "gaps_p>=0.5_volume_only": 210
   }
  }
 }

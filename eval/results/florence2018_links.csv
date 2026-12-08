@@ -1,0 +1,11 @@
+up_id,dn_id,river_km,travel_h,how,vol_check,peak_check,p_overwhelm,qp_up_cms,q_arrive_cms,q_spill_dn_cms,release_m3,surcharge_dn_m3,p_volume_v2,storage_ratio,neg_km,event,dn_failed
+SCD00513,SCD00510,8.385,9.35,walk,exceeds,unknown,1.0,,,,319471.32,37004.4,1.0,3.2375,-8.385,florence2018,False
+SCD03450,SCD03538,19.391,13.86,walk,exceeds,unknown,1.0,,,,485991.12,49339.2,1.0,5.794117647058823,-19.391,florence2018,False
+SCD03441,SCD03450,4.833,3.33,walk,exceeds,unknown,0.995,,,,582202.56,244229.04,0.9875,1.1979695431472082,-4.833,florence2018,True
+SCD03453,SCD03457,17.556,14.88,walk,within,unknown,0.0275,,,,493392.0,740088.0,0.0,0.3787878787878788,-17.556,florence2018,False
+SCD03188,SCD03538,76.964,60.29,walk,exceeds,unknown,1.0,,,,213392.04,49339.2,0.31,2.5441176470588234,-76.964,florence2018,False
+SCD01824,SCD00010,48.116,30.75,walk,within,unknown,0.0,,,,87577.08,32266603.32,0.0,0.0011900970515764595,-48.116,florence2018,False
+SCD03532,SCD03564,141.946,92.21,walk,within,unknown,0.0,,,,108546.24,217092.48,0.0,0.38427947598253276,-141.946,florence2018,False
+SCD03539,SCD03564,131.914,74.68,walk,within,unknown,0.1475,,,,178854.6,217092.48,0.0,0.6331877729257642,-131.914,florence2018,False
+SCD03530,SCD03539,1.971,1.39,walk,exceeds,unknown,0.9875,,,,180088.08000000002,78942.72,0.985,1.006896551724138,-1.971,florence2018,True
+SCD03430,SCD03429,3.433,1.93,walk,within,unknown,0.17,,,,117180.6,144317.16,0.0825,0.39915966386554624,-3.433,florence2018,False

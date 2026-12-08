@@ -19,3 +19,5 @@
 - Screen: volume check now runs without dam height (South Carolina's NID rows have height for ~4% and spillway capacity for ~3%); peak check only where height and spillway exist.
 - Full build: store/domino.rl (3,420 dams, 21,792 reaches, 2,919 dam-to-dam links). App data exported.
 - Eval (eval/results/summary.json): path accuracy on documented chains 6/6 (nearest-line snapping 5/6, misses Smallwood -> Edenville). Cascade discrimination on SC 2015: Domino AUC 0.31 (n = 7 vs 23), storage ratio 0.29, shorter distance 0.67: the screen does NOT discriminate there; the volume-only check saturates. Matthew 2016 held-out has 1 positive link, too few to score.
+- Screen v2 pre-registered (commit before scoring): released volume attenuated with river distance. Hurricane Florence 2018 (SC DHEC, 11 breached regulated dams) added as a second held-out event.
+- Eval after v2 (summary.json). SC 2015 dev: v1 0.33, v2 0.46, storage ratio 0.29, distance 0.67 (n = 7 vs 23). Held-out Matthew + Florence: v1 0.50, v2 0.60, storage ratio 0.41, distance 0.92 (n = 3 vs 21). With South Carolina's sparse inventory, river distance alone beats the physics screen; the samples are small.
