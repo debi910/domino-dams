@@ -62,6 +62,12 @@ def main(nid_path, store_path=ROOT / "store/domino.rl", seed=7):
         links["vol_ratio"] = links.release_m3 / links.surcharge_dn_m3.where(links.surcharge_dn_m3 > 0)
         links["checks"] = np.where(links.peak_check.ne("unknown") & links.vol_check.ne("unknown"), "physics",
                                    np.where(links.vol_check.ne("unknown"), "volume_only", "none"))
+        # placement confidence of a link: how both dams were snapped (drainage-checked > nearest; close > far)
+        sq = s.set_index("dam_id")
+        def conf(i):
+            q, m = sq.at[i, "snap_quality"], sq.at[i, "snap_m"]
+            return 2 if q == "da_match" else (1 if q == "nearest_only" and m <= 150 else 0)
+        links["placement"] = [min(conf(u), conf(d)) for u, d in zip(links.up_id, links.dn_id)]
         keep = sorted({c for p in paths.values() for c in p})
         reach = net[net.comid.isin(keep)]
         all_s.append(s); all_links.append(links); all_reach.append(reach)

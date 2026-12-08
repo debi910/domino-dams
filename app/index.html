@@ -112,9 +112,11 @@ OPTIONAL MATCH (d)-[:FAILED_IN]->(ed:Event)
 WITH u, f, d, collect(DISTINCT eu.name) AS ufail, collect(DISTINCT ed.name) AS dfail
 RETURN u.id AS uid, u.name AS uname, u.hazard AS uh, u.hazard_rank AS ur,
        d.id AS did, d.name AS dname, d.hazard AS dh, d.hazard_rank AS dr,
-       f.river_km AS km, f.travel_h AS hrs, f.p_overwhelm AS p, f.checks AS checks, f.vol_ratio AS vr,
+       f.river_km AS km, f.travel_h AS hrs, f.p_overwhelm AS p, f.checks AS checks, f.vol_ratio AS vr, f.placement AS pl,
        (u.hazard_rank IS NOT NULL AND d.hazard_rank IS NOT NULL AND u.hazard_rank < d.hazard_rank) AS gap, ufail, dfail
-ORDER BY gap DESC, km ASC, coalesce(vr, 0) DESC`;
+ORDER BY gap DESC,
+  CASE WHEN (f.checks = 'physics' AND f.p_overwhelm >= 0.5) OR (f.checks = 'volume_only' AND f.vol_ratio > 1) THEN 1 ELSE 0 END DESC,
+  pl DESC, km ASC, coalesce(vr, 0) DESC`;
 
 const map = L.map("map", { zoomControl: true }).setView([39, -86], 5);
 L.tileLayer("https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png", { attribution: "© OpenStreetMap, © CARTO", maxZoom: 18 }).addTo(map);
@@ -145,7 +147,7 @@ function render() {
       <div class="pair"><span class="hz ${r.uh}">${esc(r.uh || "?")}</span> ${esc(r.uname)}</div>
       <div class="pair"><span class="arrow">↓ ${fmt(r.km, 1)} km</span></div>
       <div class="pair"><span class="hz ${r.dh}">${esc(r.dh || "?")}</span> ${esc(r.dname)}</div>
-      <div class="meta">${r.checks === "physics" ? `breach physics: overwhelms in ${Math.round(r.p * 100)}% of draws` : r.vr ? `releases ${fmt(r.vr, 1)}× the flood room below` : "volume: inputs missing"}${r.ufail.length || r.dfail.length ? " · documented failure" : ""}</div>
+      <div class="meta">${r.checks === "physics" ? `breach physics: overwhelms in ${Math.round(r.p * 100)}% of draws` : r.vr ? `releases ${fmt(r.vr, 1)}× the flood room below` : "volume: inputs missing"}${r.ufail.length || r.dfail.length ? " · documented failure" : ""} · placement ${["weak", "fair", "drainage-checked"][r.pl] ?? "?"}</div>
       ${r.checks === "physics" ? `<div class="bar"><i style="width:${r.p * 100}%"></i></div>` : ""}
     </div>`).join("") || '<p class="missing">No pairs match.</p>';
   document.querySelectorAll(".row").forEach((el) => el.onclick = () => { document.querySelectorAll(".row").forEach((x) => x.classList.remove("sel")); el.classList.add("sel"); card(rows[+el.dataset.i]); });
