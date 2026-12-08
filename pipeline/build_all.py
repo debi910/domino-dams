@@ -12,6 +12,7 @@ REGIONS = {"Michigan": ["04"], "South Carolina": ["03N"]}
 HAZ_RANK = {"Low": 1, "Significant": 2, "High": 3}
 SC_TRUTH = "https://scstatehouse.gov/CommitteeInfo/SenateSpecialCommitteeRegardingFloodReliefEffortsInSC/October282015Meeting/DHEC%20-%20List%20of%2036%20Failed%20Dams.pdf"
 MATTHEW = "https://des.sc.gov/community/disaster-preparedness-relief/hurricanes-floods/sc-flood-information/hurricane-matthew-related-updates-breached-dams"
+FLORENCE = "https://scdhec.gov/hurricane-florence-breached-dams"
 MIDLAND = "https://asce.org/publications-and-news/civil-engineering-source/civil-engineering-magazine/article/2022/05/michigan-dam-failures-were-foreseeable-and-preventable-report-finds"
 
 
@@ -24,6 +25,7 @@ def events_and_failures():
     ev = pd.DataFrame([
         {"id": "sc2015", "name": "South Carolina flood, Oct 2015", "date": "2015-10-04", "split": "tuning"},
         {"id": "matthew2016", "name": "Hurricane Matthew, SC, Oct 2016", "date": "2016-10-08", "split": "held-out"},
+        {"id": "florence2018", "name": "Hurricane Florence, SC, Sep 2018", "date": "2018-09-16", "split": "held-out"},
         {"id": "midland2020", "name": "Midland dam failures, May 2020", "date": "2020-05-19", "split": "tuning"},
     ])
     t15 = pd.read_csv(ROOT / "data/truth/sc2015_failed_regulated.csv")
@@ -32,6 +34,9 @@ def events_and_failures():
             for s, h in zip(t15.state_id, t15.sc_hazard)]
     rows += [{"dam_id": sc_nid_id(s), "event_id": "matthew2016", "source": MATTHEW, "rating_at_event": h}
              for s, h in zip(t16.state_id, t16.sc_hazard)]
+    t18 = pd.read_csv(ROOT / "data/truth/sc2018_florence_breached_regulated.csv")
+    rows += [{"dam_id": sc_nid_id(s), "event_id": "florence2018", "source": FLORENCE, "rating_at_event": h}
+             for s, h in zip(t18.state_id, t18.sc_hazard)]
     rows += [{"dam_id": i, "event_id": "midland2020", "source": MIDLAND, "rating_at_event": None}
              for i in ["MI00549", "MI00550"]]
     fi = pd.DataFrame(rows).dropna(subset=["dam_id"])

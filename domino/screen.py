@@ -33,7 +33,7 @@ def screen_link(up: dict, dn: dict, river_km: float, rng, k_range=ATTEN_K, n=N_D
     vol_af, h_ft = up.get("storage_af"), up.get("height_ft")
     out = {"vol_check": "unknown", "peak_check": "unknown", "p_overwhelm": np.nan,
            "qp_up_cms": np.nan, "q_arrive_cms": np.nan, "q_spill_dn_cms": np.nan,
-           "release_m3": np.nan, "surcharge_dn_m3": np.nan}
+           "release_m3": np.nan, "surcharge_dn_m3": np.nan, "p_volume_v2": np.nan}
     if not _ok(vol_af):
         return out
     v = vol_af * AF_TO_M3
@@ -58,6 +58,11 @@ def screen_link(up: dict, dn: dict, river_km: float, rng, k_range=ATTEN_K, n=N_D
         out["surcharge_dn_m3"] = sur
         vol_hit = vs > sur
         out["vol_check"] = "exceeds" if np.median(vs) > sur else "within"
+        # v2 (set 2026-12-08 after the SC 2015 dev result, before scoring held-out events):
+        # part of the released volume spreads into the valley before it reaches the next dam, so
+        # the volume arriving is attenuated with river distance at the same uncertain rate k.
+        kv = rng.uniform(*k_range, n)
+        out["p_volume_v2"] = float(np.mean(vs * np.exp(-kv * river_km) > sur))
     if peak_hit is not None and vol_hit is not None:
         out["p_overwhelm"] = float(np.mean(peak_hit & vol_hit))
     elif peak_hit is not None:

@@ -58,14 +58,16 @@ def main(nid_path):
                              "nearest_snapping": f"{sum(p in near_pairs for p in CHAINS)}/{len(CHAINS)}",
                              "missed_by_nearest": [f"{a}->{b}" for a, b in CHAINS if (a, b) not in near_pairs]}}
     _, fi = events_and_failures()
-    for ev in ["sc2015", "matthew2016"]:
-        failed = set(fi[fi.event_id == ev].dam_id)
-        sub = links[links.up_id.isin(failed)].copy()
-        y = sub.dn_id.isin(failed)
+    for ev in ["sc2015", "matthew2016", "florence2018", "heldout_combined"]:
+        ids = ["matthew2016", "florence2018"] if ev == "heldout_combined" else [ev]
+        failed_by = {e: set(fi[fi.event_id == e].dam_id) for e in ids}
+        failed = set().union(*failed_by.values())
+        sub = pd.concat([links[links.up_id.isin(f)].assign(event=e, dn_failed=links.dn_id.isin(f)) for e, f in failed_by.items()])
+        y = sub.dn_failed
         res[ev] = {"links_with_failed_upstream": int(len(sub)), "downstream_also_failed": int(y.sum()),
-                   "domino_p_overwhelm": auc(sub.p_overwhelm, y), "Y2_storage_ratio": auc(sub.storage_ratio, y),
+                   "domino_p_overwhelm": auc(sub.p_overwhelm, y), "domino_v2_volume_attenuated": auc(sub.p_volume_v2, y), "Y2_storage_ratio": auc(sub.storage_ratio, y),
                    "Y0_shorter_distance": auc(sub.neg_km, y)}
-        sub.assign(dn_failed=y).to_csv(ROOT / f"eval/results/{ev}_links.csv", index=False)
+        sub.to_csv(ROOT / f"eval/results/{ev}_links.csv", index=False)
     haz = nid.set_index("dam_id")["hazard"].map({"Low": 1, "Significant": 2, "High": 3})
     links["gap"] = links.up_id.map(haz) < links.dn_id.map(haz)
     links["state"] = links.up_id.map(nid.set_index("dam_id")["state"])

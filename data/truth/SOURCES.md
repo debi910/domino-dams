@@ -9,3 +9,4 @@ Every row in this folder was transcribed from a public document on 2026-12-08 (I
 | `known_chains.csv` | Documented dams-in-series and cascades, one source per row (see `source` column). |
 
 Known limits: the 2015 list mixes failure causes (overtopping, piping, sinkholes); only two links are documented as failure-to-failure cascades (Edenville -> Sanford; Upper -> Lower Rockyford). Twelve Mile Creek is a documented *predicted* cascade (2000 DHEC study) where all three dams then failed, with the failure mode not ascertained.
+| `sc2018_florence_breached_regulated.csv` | SC DHEC/DES, "Hurricane Florence breached dams": https://scdhec.gov/hurricane-florence-breached-dams . **Held-out set.** |
