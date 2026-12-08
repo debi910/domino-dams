@@ -57,7 +57,7 @@ def write(path, reaches, reach_edges, dams, sits_on, flows_to, events=None, fail
     if events is not None:
         _batched(db, "UNWIND $rows AS r CREATE (e:Event) SET e = r", _rows(events))
         _batched(db, "UNWIND $rows AS r MATCH (d:Dam {id: r.dam_id}), (e:Event {id: r.event_id}) "
-                     "CREATE (d)-[:FAILED_IN {source: r.source}]->(e)", _rows(failed_in))
+                     "CREATE (d)-[:FAILED_IN {source: r.source, rating_at_event: r.rating_at_event}]->(e)", _rows(failed_in))
     counts = db.execute("MATCH (n) RETURN labels(n)[0] AS label, count(*) AS n ORDER BY label").fetchall()
     db.close()
     return [dict(r) for r in counts]

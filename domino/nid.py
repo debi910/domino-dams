@@ -31,6 +31,7 @@ WANT = {
     "federal_agency": ["Federal Agency Involvement Regulatory"],
     "eap": ["EAP Prepared"],
     "year_completed": ["Year Completed"],
+    "associated": ["Is Associated Structure?"],
 }
 NUMERIC = ["lat", "lon", "storage_af", "max_storage_af", "normal_storage_af", "surface_acres", "da_sqmi",
            "max_discharge_cfs", "height_ft", "year_completed"]
@@ -61,6 +62,11 @@ def load(path, states=None):
         out.loc[out[c] <= 0, c] = pd.NA
     out["storage_placeholder"] = out["storage_af"] < PLACEHOLDER_AF
     out["hazard"] = out["hazard"].str.strip().str.title()
+    out["name"] = out["name"].str.strip()
+    # one node per NID ID: associated structures (dikes, spillways, powerhouses) share the main dam's
+    # reservoir and NID ID; keep the main structure so storage is not counted twice
+    out["_assoc"] = out["associated"].fillna("No").str.strip().eq("Yes")
+    out = out.sort_values(["dam_id", "_assoc"]).drop_duplicates("dam_id", keep="first").drop(columns="_assoc")
     if states:
         out = out[out["state"].str.strip().str.title().isin([s.title() for s in states])]
     if missing:

@@ -34,18 +34,20 @@ def screen_link(up: dict, dn: dict, river_km: float, rng, k_range=ATTEN_K, n=N_D
     out = {"vol_check": "unknown", "peak_check": "unknown", "p_overwhelm": np.nan,
            "qp_up_cms": np.nan, "q_arrive_cms": np.nan, "q_spill_dn_cms": np.nan,
            "release_m3": np.nan, "surcharge_dn_m3": np.nan}
-    if not (_ok(vol_af) and _ok(h_ft)):
+    if not _ok(vol_af):
         return out
     v = vol_af * AF_TO_M3
     out["release_m3"] = v
-    out["qp_up_cms"] = float(froehlich_qp_cms(v, h_ft * FT_TO_M))
     vs = v * np.clip(rng.normal(1, STORAGE_REL_SD, n), 0.2, None)
-    hs = h_ft * FT_TO_M * np.clip(rng.normal(1, HEIGHT_REL_SD, n), 0.3, None)
-    ks = rng.uniform(*k_range, n)
-    qx = froehlich_qp_cms(vs, hs) * np.exp(-ks * river_km)
-    out["q_arrive_cms"] = float(np.median(qx))
+    qx = None
+    if _ok(h_ft):  # the peak check needs the upstream dam's height; without it only the volume check runs
+        out["qp_up_cms"] = float(froehlich_qp_cms(v, h_ft * FT_TO_M))
+        hs = h_ft * FT_TO_M * np.clip(rng.normal(1, HEIGHT_REL_SD, n), 0.3, None)
+        ks = rng.uniform(*k_range, n)
+        qx = froehlich_qp_cms(vs, hs) * np.exp(-ks * river_km)
+        out["q_arrive_cms"] = float(np.median(qx))
     peak_hit = None
-    if _ok(dn.get("max_discharge_cfs")):
+    if qx is not None and _ok(dn.get("max_discharge_cfs")):
         qs = dn["max_discharge_cfs"] * CFS_TO_CMS
         out["q_spill_dn_cms"] = qs
         peak_hit = qx > qs

@@ -12,3 +12,10 @@
 - Relate CLI v1.5.0 (official release binary, sha256 fc4eec69…dd1c matches the relatedb Homebrew formula): `relate serve --read-only --mcp stdio` serves the store to MCP hosts; tools exposed are `read_cypher` (param `statement`) and `get_schema`. `.mcp.json` added.
 - `app/`: browser app that loads the graph into Relate-WASM (in-memory) and runs the audit in Cypher in the page: audit list, map, per-pair card showing every input (missing shows as missing), documented failures with sources, and a Cypher console. Leaflet and Relate-WASM vendored (Apache-2.0 / BSD-2). Tested headless on the SC 2015 failed-dam graph; real NID data still pending.
 - `pipeline/export_app.py`: exports the Relate store to `app/data/graph.json`.
+
+## 2026-12-08 afternoon (IST)
+- NID snapshot 2026-12-08 (92,670 dams; sha256 39e62c11…1e1b) added from Debi's laptop; NID loader keeps one row per NID ID (associated dikes/spillways dropped, 82 duplicate rows in MI+SC), placeholder storages (<10 af) set missing.
+- SC DHEC ids map to NID as D1717 -> SCD01717 (30/31 of 2015 failures, 18/20 of Matthew matched).
+- Screen: volume check now runs without dam height (South Carolina's NID rows have height for ~4% and spillway capacity for ~3%); peak check only where height and spillway exist.
+- Full build: store/domino.rl (3,420 dams, 21,792 reaches, 2,919 dam-to-dam links). App data exported.
+- Eval (eval/results/summary.json): path accuracy on documented chains 6/6 (nearest-line snapping 5/6, misses Smallwood -> Edenville). Cascade discrimination on SC 2015: Domino AUC 0.31 (n = 7 vs 23), storage ratio 0.29, shorter distance 0.67: the screen does NOT discriminate there; the volume-only check saturates. Matthew 2016 held-out has 1 positive link, too few to score.
