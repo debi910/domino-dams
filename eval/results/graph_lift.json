@@ -1,0 +1,182 @@
+{
+ "design": "Does the river graph tell us anything that a map does not?\n\n    python eval/graph_lift.py data/nid/nid_2026-12-08.csv.gz\n\nDesign (fixed before the first run; results in eval/results/graph_lift.json):\n- Events: SC Oct 2015, Hurricane Matthew 2016, Hurricane Florence 2018 (documented failures, data/truth).\n- Pairs: every failed dam u and every other South Carolina NID dam v within R km in a straight line\n  (R = 25 km primary; 10 and 50 km as sensitivity). Label: v also failed in the same event.\n- Relationship of v to u from the FLOWS_TO graph (any number of hops, up to 150 river km):\n  downstream (water from u reaches v), upstream (water from v reaches u), or not connected.\n- No-graph baseline: straight-line distance only. This already captures shared rainfall.\n- Test 1 (rates): failure rate of v by relationship inside straight-line distance bands, a\n  Mantel-Haenszel odds ratio (downstream vs not connected, upstream vs not connected) and a\n  permutation p-value that shuffles the relationship label within distance bands (10,000 draws).\n  If cascades matter, downstream should be enriched more than upstream: both share a catchment,\n  only downstream receives the upstream dam's water.\n- Test 2 (ranking): logistic regression, leave-one-event-out. Model A = log straight-line km.\n  Model B = A + downstream + upstream. AUC on the held-out event. No tuning, no other features.",
+ "failed_dams_in_nid": {
+  "sc2015": 30,
+  "matthew2016": 18,
+  "florence2018": 11
+ },
+ "radius_25km": {
+  "pairs": 4658,
+  "rates": {
+   "downstream": {
+    "pairs": 37,
+    "v_failed": 10,
+    "rate": 0.2703
+   },
+   "none": {
+    "pairs": 4577,
+    "v_failed": 264,
+    "rate": 0.0577
+   },
+   "upstream": {
+    "pairs": 44,
+    "v_failed": 10,
+    "rate": 0.2273
+   }
+  },
+  "rates_by_band": {
+   "(-0.001, 2.0] | downstream": "5/12",
+   "(-0.001, 2.0] | none": "6/28",
+   "(-0.001, 2.0] | upstream": "5/12",
+   "(10.0, 25.0] | downstream": "0/6",
+   "(10.0, 25.0] | none": "204/3790",
+   "(10.0, 25.0] | upstream": "0/2",
+   "(2.0, 5.0] | downstream": "5/17",
+   "(2.0, 5.0] | none": "8/178",
+   "(2.0, 5.0] | upstream": "5/22",
+   "(5.0, 10.0] | downstream": "0/2",
+   "(5.0, 10.0] | none": "46/581",
+   "(5.0, 10.0] | upstream": "0/8"
+  },
+  "MH_odds_ratio_downstream_vs_none": 3.81,
+  "perm_p_downstream": 0.003,
+  "MH_odds_ratio_upstream_vs_none": 2.63,
+  "perm_p_upstream": 0.0195,
+  "leave_one_event_out": {
+   "sc2015": {
+    "pairs": 3390,
+    "positives": 214,
+    "auc_no_graph": 0.601,
+    "auc_graph": 0.601
+   },
+   "matthew2016": {
+    "pairs": 616,
+    "positives": 44,
+    "auc_no_graph": 0.52,
+    "auc_graph": 0.517
+   },
+   "florence2018": {
+    "pairs": 652,
+    "positives": 26,
+    "auc_no_graph": 0.594,
+    "auc_graph": 0.594
+   }
+  }
+ },
+ "radius_10km": {
+  "pairs": 860,
+  "rates": {
+   "downstream": {
+    "pairs": 31,
+    "v_failed": 10,
+    "rate": 0.3226
+   },
+   "none": {
+    "pairs": 787,
+    "v_failed": 60,
+    "rate": 0.0762
+   },
+   "upstream": {
+    "pairs": 42,
+    "v_failed": 10,
+    "rate": 0.2381
+   }
+  },
+  "rates_by_band": {
+   "(-0.001, 2.0] | downstream": "5/12",
+   "(-0.001, 2.0] | none": "6/28",
+   "(-0.001, 2.0] | upstream": "5/12",
+   "(2.0, 5.0] | downstream": "5/17",
+   "(2.0, 5.0] | none": "8/178",
+   "(2.0, 5.0] | upstream": "5/22",
+   "(5.0, 10.0] | downstream": "0/2",
+   "(5.0, 10.0] | none": "46/581",
+   "(5.0, 10.0] | upstream": "0/8"
+  },
+  "MH_odds_ratio_downstream_vs_none": 4.59,
+  "perm_p_downstream": 0.0005,
+  "MH_odds_ratio_upstream_vs_none": 2.76,
+  "perm_p_upstream": 0.0145,
+  "leave_one_event_out": {
+   "sc2015": {
+    "pairs": 632,
+    "positives": 64,
+    "auc_no_graph": 0.54,
+    "auc_graph": 0.543
+   },
+   "matthew2016": {
+    "pairs": 114,
+    "positives": 10,
+    "auc_no_graph": 0.56,
+    "auc_graph": 0.548
+   },
+   "florence2018": {
+    "pairs": 114,
+    "positives": 6,
+    "auc_no_graph": 0.701,
+    "auc_graph": 0.741
+   }
+  }
+ },
+ "radius_50km": {
+  "pairs": 16567,
+  "rates": {
+   "downstream": {
+    "pairs": 48,
+    "v_failed": 10,
+    "rate": 0.2083
+   },
+   "none": {
+    "pairs": 16464,
+    "v_failed": 692,
+    "rate": 0.042
+   },
+   "upstream": {
+    "pairs": 55,
+    "v_failed": 10,
+    "rate": 0.1818
+   }
+  },
+  "rates_by_band": {
+   "(-0.001, 2.0] | downstream": "5/12",
+   "(-0.001, 2.0] | none": "6/28",
+   "(-0.001, 2.0] | upstream": "5/12",
+   "(10.0, 25.0] | downstream": "0/6",
+   "(10.0, 25.0] | none": "204/3790",
+   "(10.0, 25.0] | upstream": "0/2",
+   "(2.0, 5.0] | downstream": "5/17",
+   "(2.0, 5.0] | none": "8/178",
+   "(2.0, 5.0] | upstream": "5/22",
+   "(25.0, 50.0] | downstream": "0/11",
+   "(25.0, 50.0] | none": "428/11887",
+   "(25.0, 50.0] | upstream": "0/11",
+   "(5.0, 10.0] | downstream": "0/2",
+   "(5.0, 10.0] | none": "46/581",
+   "(5.0, 10.0] | upstream": "0/8"
+  },
+  "MH_odds_ratio_downstream_vs_none": 3.02,
+  "perm_p_downstream": 0.008,
+  "MH_odds_ratio_upstream_vs_none": 2.1,
+  "perm_p_upstream": 0.0365,
+  "leave_one_event_out": {
+   "sc2015": {
+    "pairs": 12279,
+    "positives": 474,
+    "auc_no_graph": 0.601,
+    "auc_graph": 0.601
+   },
+   "matthew2016": {
+    "pairs": 2381,
+    "positives": 156,
+    "auc_no_graph": 0.525,
+    "auc_graph": 0.521
+   },
+   "florence2018": {
+    "pairs": 1907,
+    "positives": 82,
+    "auc_no_graph": 0.493,
+    "auc_graph": 0.493
+   }
+  }
+ }
+}
