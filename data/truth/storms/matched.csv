@@ -1,0 +1,59 @@
+event,list_name,state,status,dam_id,nid_name,candidates,how
+matthew2016_nc,RHODES LAKE DAM,NC,matched,NC01145,Rhodes Pond Dam,1,name
+matthew2016_nc,LOCH LOMMOND,NC,matched,NC02137,Loch Lomond Dam,1,name
+matthew2016_nc,LONG VALLEY FARM LAKE DAM,NC,matched,NC01126,Long Valley Farm Lake Dam,1,name
+matthew2016_nc,SMITH LAKE DAM,NC,matched,NC01142,Smith Lake Dam,1,id given (ASDSO incident NC01142-2967)
+matthew2016_nc,ARRAN LAKES DAM,NC,matched,NC01144,Arran Lakes Dam,1,name
+matthew2016_nc,SMITH LAKE DAM,NC,ambiguous,,Smith Lake Dam; Smith Lake Dam; Smith Lake Dam,15,
+matthew2016_nc,MIRROR LAKE DAM,NC,ambiguous,,Mirror Lake Dam; Mirror Lake Dam; Mirror Lake Dam,3,
+matthew2016_nc,MT.VERNON ESTATES,NC,matched,NC02160,Mt. Vernon Estates Dam,1,name
+matthew2016_nc,DEVONWOOD LOWER DAM,NC,matched,NC04797,Devonwood Lower Dam,1,name
+matthew2016_nc,RAYCONDA UPPER DAM,NC,not_in_nid,,,0,
+matthew2016_nc,MAXWELL MILL POND,NC,matched,NC01156,Maxwell Millpond Dam,1,name
+matthew2016_nc,BENNETTS BRIDGE RD. DAM,NC,matched,NC05977,Bennetts Bridge Road Dam,1,name
+matthew2016_nc,GUY LAKE DAM,NC,matched,NC01098,Guy Lake Dam,1,name
+matthew2016_nc,TULL MILLPOND DAM,NC,matched,NC00948,Tull Millpond Dam,1,name
+matthew2016_nc,LAUREL LAKE DAM,NC,matched,NC01083,Laurel Lake Dam,1,name+hazard
+matthew2016_nc,HOUSE-AUTRY DAM,NC,matched,NC05468,House-Autry Dam,1,name
+matthew2016_nc,DURHAMS LAKE DAM,NC,matched,NC00943,Durhams Lake Dam,1,name
+matthew2016_nc,H.F. LEE POWER STATION COOLING LAKE DAM,NC,not_in_nid,,,0,
+matthew2016_nc,SILVER LAKE,NC,ambiguous,,Silver Lake Dam; Silver Lake Dam; Lake Silver Dam,4,
+nj2004_burlington,Camp Inawendiwin Middle Dam,NJ,matched,NJ01020,Camp Inawendiwin Middle Dam,1,name
+nj2004_burlington,Camp Inawendiwin Lower Dam,NJ,not_in_nid,,,0,
+nj2004_burlington,Third Street Dam,NJ,not_in_nid,,,0,
+nj2004_burlington,Crane Lake Dam,NJ,not_in_nid,,,0,
+nj2004_burlington,Lost Lake Dam #1,NJ,not_in_nid,,,0,
+nj2004_burlington,Blue Lake Dam,NJ,not_in_nid,,,0,
+nj2004_burlington,Hinchman Dam,NJ,not_in_nid,,,0,
+nj2004_burlington,Squaw Lake Dam,NJ,not_in_nid,,,0,
+nj2004_burlington,Stokes-Lower Dam,NJ,matched,NJ00911,Stokes-Lower Dam,1,name
+nj2004_burlington,Lake Stockwell Dam,NJ,matched,NJ00422,Lake Stockwell Dam,1,name
+nj2004_burlington,Papoose Lake Dam,NJ,not_in_nid,,,0,
+nj2004_burlington,Upper Aetna Lake Dam,NJ,matched,NJ00420,Upper Aetna Lake Dam,1,name
+nj2004_burlington,Lower Aetna Lake Dam,NJ,matched,NJ00418,Lower Aetna Lake Dam,1,name
+nj2004_burlington,Birchwood Lake Dam,NJ,matched,NJ00417,Birchwood Lake Dam,1,name
+nj2004_burlington,Kenilworth #2 Dam,NJ,matched,NJ00408,Kenilworth Lake Dam,1,name
+nj2004_burlington,Reeves Dam B,NJ,not_in_nid,,,0,
+nj2004_burlington,Lower Reeves Bog Dam,NJ,not_in_nid,,,0,
+pa_md2006,GALESTOWN MILLPOND,MD,not_in_nid,,,0,
+pa_md2006,MILL CREEK DAM,MD,matched,MD00159,Mill Creek Dam,1,name
+pa_md2006,PURDY (STUMP POND),PA,matched,PA00063,Purdy (Stump Pond),1,name
+pa_md2006,BRUSHVILLE LAKE,PA,not_in_nid,,,0,
+pa_md2006,ELBOW LAKE,PA,not_in_nid,,,0,
+pa_md2006,GILLESPIES POND,PA,matched,PA01858,Gillespies Pond,1,name
+pa_md2006,HUNTSVILLE FILTER,PA,not_in_nid,,,0,
+pa_md2006,HUNTSVILLE INTAKE,PA,not_in_nid,,,0,
+nj2011_irene,CASSVILLE DAM,NJ,matched,NJ00606,Cassville Dam,1,name
+nj2011_irene,CEDAR BRIDGE DAM,NJ,not_in_nid,,,0,
+nj2011_irene,PENNY POT LAKE DAM,NJ,not_in_nid,,,0,
+nj2011_irene,LENARTOWICZ DAM,NJ,not_in_nid,,,0,
+nj2011_irene,STONE'S DAM,NJ,not_in_nid,,,0,
+nj2011_irene,SAFFIN POND DAM,NJ,matched,NJ00339,Saffin Pond Dam,1,name
+nj2011_irene,NEW JERSEY NO NAME # 89 DAM,NJ,ambiguous,,New Jersey No Name # 3 Dam; New Jersey No Name # 40 Dam; New Jersey No Name # 11 Dam,29,
+wi2018_june,PATTISON STATE PARK,WI,matched,WI00127,Pattison State Park,1,name
+wi2018_june,CRANBERRY CREEK FLOWAGE,WI,not_in_nid,,,0,
+wi2018_june,RADIGAN,WI,matched,WI00257,Radigan,1,name
+wi2018_august,MLSNA,WI,matched,WI00403,Mlsna,1,name
+wi2018_august,COON CREEK 29,WI,matched,WI00368,Coon Creek 29,1,name
+wi2018_august,COON CREEK 23,WI,matched,WI00371,Coon Creek 23,1,name
+wi2018_august,COON CREEK 21,WI,matched,WI00373,Coon Creek 21,1,name

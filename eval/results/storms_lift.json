@@ -1,0 +1,153 @@
+{
+ "prereg": "eval/PREREG_storms.md (commit 7f88632)",
+ "events": {
+  "matthew2016_nc": {
+   "listed": 19,
+   "matched": 14
+  },
+  "nj2004_burlington": {
+   "listed": 17,
+   "matched": 7
+  },
+  "nj2011_irene": {
+   "listed": 7,
+   "matched": 2
+  },
+  "pa_md2006": {
+   "listed": 8,
+   "matched": 3
+  },
+  "wi2018_august": {
+   "listed": 4,
+   "matched": 4
+  },
+  "wi2018_june": {
+   "listed": 3,
+   "matched": 2
+  }
+ },
+ "included": [
+  "matthew2016_nc",
+  "nj2004_burlington"
+ ],
+ "radius_25km": {
+  "pooled": {
+   "pairs": 1500,
+   "rates": {
+    "downstream": "3/16",
+    "none": "60/1468",
+    "upstream": "3/16"
+   },
+   "MH_OR_downstream_vs_none": 1.8,
+   "perm_p_downstream": 0.1898,
+   "MH_OR_upstream_vs_none": 1.35,
+   "perm_p_upstream": 0.3328,
+   "MH_OR_downstream_vs_upstream": 2.0,
+   "perm_p_dn_vs_up": 0.4574
+  },
+  "per_event": {
+   "matthew2016_nc": {
+    "MH_OR_downstream_vs_none": 0.0,
+    "rates": {
+     "downstream": "0/9",
+     "none": "24/869",
+     "upstream": "0/7"
+    }
+   },
+   "nj2004_burlington": {
+    "MH_OR_downstream_vs_none": 3.31,
+    "rates": {
+     "downstream": "3/7",
+     "none": "36/599",
+     "upstream": "3/9"
+    }
+   }
+  }
+ },
+ "radius_10km": {
+  "pooled": {
+   "pairs": 450,
+   "rates": {
+    "downstream": "3/13",
+    "none": "34/421",
+    "upstream": "3/16"
+   },
+   "MH_OR_downstream_vs_none": 1.94,
+   "perm_p_downstream": 0.1809,
+   "MH_OR_upstream_vs_none": 1.35,
+   "perm_p_upstream": 0.3338,
+   "MH_OR_downstream_vs_upstream": 2.0,
+   "perm_p_dn_vs_up": 0.4618
+  },
+  "per_event": {
+   "matthew2016_nc": {
+    "MH_OR_downstream_vs_none": 0.0,
+    "rates": {
+     "downstream": "0/6",
+     "none": "6/216",
+     "upstream": "0/7"
+    }
+   },
+   "nj2004_burlington": {
+    "MH_OR_downstream_vs_none": 3.31,
+    "rates": {
+     "downstream": "3/7",
+     "none": "28/205",
+     "upstream": "3/9"
+    }
+   }
+  }
+ },
+ "radius_50km": {
+  "pooled": {
+   "pairs": 4715,
+   "rates": {
+    "downstream": "3/18",
+    "none": "122/4679",
+    "upstream": "3/18"
+   },
+   "MH_OR_downstream_vs_none": 1.72,
+   "perm_p_downstream": 0.2104,
+   "MH_OR_upstream_vs_none": 1.3,
+   "perm_p_upstream": 0.3408,
+   "MH_OR_downstream_vs_upstream": 2.0,
+   "perm_p_dn_vs_up": 0.4548
+  },
+  "per_event": {
+   "matthew2016_nc": {
+    "MH_OR_downstream_vs_none": 0.0,
+    "rates": {
+     "downstream": "0/11",
+     "none": "86/3159",
+     "upstream": "0/9"
+    }
+   },
+   "nj2004_burlington": {
+    "MH_OR_downstream_vs_none": 3.31,
+    "rates": {
+     "downstream": "3/7",
+     "none": "36/1520",
+     "upstream": "3/9"
+    }
+   }
+  }
+ },
+ "verdict": {
+  "H1_downstream_OR_ge_2_and_p_lt_0.05": false,
+  "H2_downstream_vs_upstream_OR_gt_1_and_p_lt_0.05": false,
+  "H3_replicates_in_two_thirds": "1/2",
+  "H3_pass": false
+ },
+ "secondary_with_sc_events_25km": {
+  "pairs": 6158,
+  "rates": {
+   "downstream": "13/52",
+   "none": "324/6048",
+   "upstream": "13/58"
+  },
+  "OR_downstream": 2.93,
+  "p_downstream": 0.0041,
+  "OR_upstream": 2.26,
+  "p_upstream": 0.0202
+ }
+}
