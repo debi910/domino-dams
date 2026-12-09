@@ -10,6 +10,13 @@ The U.S. National Inventory of Dams (NID), however, records each dam's hazard cl
 
 A flag is a reason for an engineer to look. It is not a finding that a rating is wrong.
 
+**In one minute**
+- **192 dams in 37 states could topple a High-hazard dam and have no Emergency Action Plan on file.** Their own rating says they need none, so if one fails, no plan starts the warning for the 60,153 buildings below the High-hazard dams they reach.
+- **The red list: 27 of them are also rated Poor or Unsatisfactory** by their own inspectors; 7 are not regulated by their state.
+- **A map cannot find them** (pre-registered): "High-hazard dam within 10 km" flags 28,909 dams, only 5.4% truly upstream, and still misses a quarter.
+- **The links hold up against outside work** (pre-registered): 91.6% agree with ResNet, an independent peer-reviewed US dam network (*Scientific Data* 2025).
+- **One Relate file does it all**: the audit is Cypher on `store/domino.rl`, the same file answers AI agents over MCP and runs in your browser as WebAssembly, and an agent's warning list is checked by code against the graph.
+
 ## The blind spot: no one is set to warn the people below
 
 An Emergency Action Plan (EAP) is the document that says who the dam owner calls, and who gets evacuated, when a dam starts to fail. FEMA's guidance says "Each high hazard potential or significant hazard potential dam should have an EAP" ([FEMA P-2181, fact sheet 2.3 "Dams and Reservoirs", March 2022](https://www.fema.gov/sites/default/files/documents/fema_p-2181-fact-sheet-2-3-dams-and-reservoirs.pdf), citing FEMA P-64). A Low-hazard dam needs none, because its own failure is rated harmless. NID records each dam's plan as Yes, No, or NR, "Not Required by submitting agency" (NID data dictionary).
@@ -121,7 +128,7 @@ The graph makes agents give the same, checkable answer every time, from a graph 
 
 | Check | Result |
 |---|---|
-| **Against an independent peer-reviewed network** ([ResNet, Hurst et al., *Scientific Data* 2025](https://www.nature.com/articles/s41597-025-06315-8), [data CC BY 4.0](https://doi.org/10.5281/zenodo.15644268)); pre-registered in [`eval/PREREG_resnet.md`](eval/PREREG_resnet.md) | **91.6%** of 25,989 comparable links agree; 87.5% of blind-spot chains; 92.6% of the 579 flag chains. All three bars (85%) pass ([`eval/results/RESNET.md`](eval/results/RESNET.md)) |
+| **Against an independent peer-reviewed network** ([ResNet, Hurst et al., *Scientific Data* 2025](https://www.nature.com/articles/s41597-025-06315-8), [data CC BY 4.0](https://doi.org/10.5281/zenodo.15644268)); pre-registered in [`eval/PREREG_resnet.md`](eval/PREREG_resnet.md) | **91.6%** of 25,989 comparable links agree; 87.5% of blind-spot chains; 92.6% of the 418 flag chains it can check. All three bars (85%) pass ([`eval/results/RESNET.md`](eval/results/RESNET.md)) |
 | Documented dam chains linked correctly (Tittabawassee 2020, Twelve Mile Creek 2015, Rockyford 2015) | **6 / 6**. Nearest-river snapping on the same network gets 5 / 6 and misses Smallwood → Edenville. |
 | Every national river-walk link that has a reach path in the store re-walked in Cypher along the reach graph (`queries/check_links.cypher`, shortestPath over up to 500 `DOWNSTREAM` hops). This checks the pipeline against the graph, not against real rivers; the ResNet comparison and the documented chains above are the checks against an outside source. | **59,897 / 59,897 consistent** (of 59,899 links found by walking between reaches, 2 have no stored path; the other 9,350 links join two dams on the same reach) |
 | Links derived in Cypher alone vs the Python pipeline, Michigan (`queries/derive_links.cypher`) | **713 / 727 agree**. The other 14 sit at the 150 km cap (Cypher counts whole reaches) or are two dams at the same point of a reach. |
@@ -156,9 +163,9 @@ The graph makes agents give the same, checkable answer every time, from a graph 
 
 [`examples/agent_session.md`](examples/agent_session.md) shows a Claude agent answering four dam-safety questions against the national store with only the `domino-tools` MCP server; every call and its full result is in [`examples/agent_transcript.jsonl`](examples/agent_transcript.jsonl). It recovered the 2015 Twelve Mile Creek cascade from `what_if` and flagged its own evidence as weak (tier C, volume-only). Bring your own LLM key; none is in this repo.
 
-**Browser (WASM).** `app/` opens on the 192-dam blind spot, then the national list of 579 flags (precomputed on the store by `queries/consistency.cypher`, sorted by evidence tier) in under a second, then loads Relate-WASM in the background and adds 3D terrain, columns and the NHDPlus rivers. A four-card introduction covers the documented Twelve Mile Creek 2015 cascade and ends on the blind spot. The Agent tab runs the warning agent and its Checker. Pick a state and the page loads its dams and links (plus the out-of-state dams its chains reach) into Relate-WASM, draws the state's Census outline, and runs the same audit Cypher live, showing the query and its time in milliseconds. Click any dam for a "what if it failed?" card, which runs the `what_if` Cypher live. The Cypher console is read-only and comes with example queries.
+**Browser (WASM).** `app/` opens on the 192-dam blind spot (with a "Show the red list" button for the 27), then the national list of 579 flags (precomputed on the store by `queries/consistency.cypher`, sorted by evidence tier) in under a second, then loads Relate-WASM in the background and adds 3D terrain, columns and the NHDPlus rivers. A four-card introduction covers the documented Twelve Mile Creek 2015 cascade and ends on the blind spot. The Agent tab runs the warning agent and its Checker. Pick a state and the page loads its dams and links (plus the out-of-state dams its chains reach) into Relate-WASM, draws the state's Census outline, and runs the same audit Cypher live, showing the query and its time in milliseconds. Click any dam for a "what if it failed?" card, which runs the `what_if` Cypher live. The Cypher console is read-only and comes with example queries.
 
-**CLI check.** `bash scripts/smoke.sh` takes 1–2 minutes and asserts every headline number: graph size, 69,249 links, 16,840 rating gaps, all 59,897 re-walked links consistent, the Tittabawassee and Twelve Mile Creek chains, and the 579 audit result (104 tier A). It exits non-zero on any mismatch, and CI runs it on every push. `node tests/app/parity.mjs` loads all 48 state files into Relate-WASM and checks that the browser audit gives the same 579.
+**CLI check.** `bash scripts/smoke.sh` takes 1–2 minutes and asserts every headline number: graph size, 69,249 links, 16,840 rating gaps, all 59,897 re-walked links consistent, the Tittabawassee and Twelve Mile Creek chains, the 579 audit result (104 tier A), the 192-dam blind spot and the 27-dam red list. It exits non-zero on any mismatch, and CI runs it on every push. `node tests/app/parity.mjs` loads all 48 state files into Relate-WASM and checks that the browser audit gives the same 579.
 
 ## How it works
 
@@ -200,6 +207,8 @@ python eval/run_eval.py data/nid/nid_2026-12-08.csv.gz && python eval/graph_lift
 python pipeline/export_app.py && python -m http.server -d app 8000
 ```
 
+Map baseline: `python eval/map_baseline.py`. ResNet comparison: see [`eval/results/RESNET.md`](eval/results/RESNET.md) (downloads the public ResNet.csv, 16 MB).
+
 ## Data: real, proxy, assumed
 
 | Item | Status | Source |
@@ -213,6 +222,8 @@ python pipeline/export_app.py && python -m http.server -d app 8000
 | Breach peak | model estimate: Froehlich (1995); embankments only | NID height |
 | Attenuation with distance | **assumption**: exp(−k·km), k uniform 0.005–0.05 per km, not fitted | Published alternatives (Washington Ecology TN1 curves, NRCS TR-66) need inputs we don't have at this scale |
 | Screening spreads | **assumption**: storage ±25%, height ±10%. `p_overwhelm` is a screening score, not a calibrated probability. | |
+| Emergency Action Plan, condition, state regulation | real, as reported to NID (EAP Prepared, Condition Assessment, State Regulated Dam) | NID; a plan or inspection a state did not report is not seen |
+| Outside check of the links | real, independent | ResNet (Hurst, Foster & Eckland, *Scientific Data* 2025), CC BY 4.0, not redistributed here |
 | Mocked data | none | |
 
 Known limits:
@@ -220,6 +231,7 @@ Known limits:
 - Alaska, Hawaii and the territories are not covered (NHDPlus V2.1 lower 48 only).
 - South Carolina's NID rarely has drainage area or spillway capacity, so most SC placements are nearest-line (placement 1 or 0) and most SC checks are volume-only.
 - SC state IDs are matched to NID by pattern (D1717 = SCD01717; 30/31 and 18/20 matched).
+- The red list only sees dams that have a condition rating in NID; many small dams are "Not Rated".
 - Today's NID ratings differ from those at the time of past failures: several 2015 SC dams were re-rated High afterwards.
 
 ## AI tools used
