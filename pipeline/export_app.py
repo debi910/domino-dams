@@ -54,6 +54,7 @@ def main(store=ROOT / "store/domino.rl", out=ROOT / "app/data"):
     cons = (ROOT / "queries/consistency.cypher").read_text()
     under = [dict(r) for r in db.execute(cons, {"p": 0.5, "maxKm": 150})]
     blind = [dict(r) for r in db.execute((ROOT / "queries/blind_spot.cypher").read_text(), {"p": 0.5, "maxKm": 150})]
+    red = [dict(r) for r in db.execute((ROOT / "queries/red_list.cypher").read_text(), {"p": 0.5, "maxKm": 150})]
     run = [r["r"] for r in db.execute("MATCH (r:Run) RETURN properties(r) AS r")][0]
     db.close()
     dams = [d for d in dams if d.get("id")]
@@ -99,9 +100,19 @@ def main(store=ROOT / "store/domino.rl", out=ROOT / "app/data"):
                              "no_plan": sum(1 for b in blind if b["eap"] == "No"),
                              "states": len({b["state"] for b in blind}), "high_dams_reached": len({b["reaches_high_dam"] for b in blind}),
                              "buildings_below_reached": int(sum({b["reaches_high_dam"]: b["buildings_below_reached_dam"] or 0 for b in blind}.values())),
-                             "tiers": {t: sum(1 for b in blind if b["tier"] == t) for t in "ABC"}}}
+                             "tiers": {t: sum(1 for b in blind if b["tier"] == t) for t in "ABC"},
+                             "red_list": {"dams": len(red), "states": len({r["state"] for r in red}),
+                                          "high_dams_reached": len({r["reaches_high_dam"] for r in red}),
+                                          "buildings_below_reached": int(sum({r["reaches_high_dam"]: r["buildings_below_reached_dam"] or 0 for r in red}.values())),
+                                          "not_state_regulated": sum(1 for r in red if r["state_regulated"] == "No")}}}
+    rn = ROOT / "eval/results/resnet.json"  # outside check, eval/PREREG_resnet.md
+    if rn.exists():
+        x = json.loads(rn.read_text())
+        totals["resnet"] = {k: x[k] for k in ("comparable", "agree", "h1", "blind_chains_comparable", "blind_agree", "flag_chains_comparable", "flag_agree")}
+    red_by = {r["dam"]: r for r in red}
     for b in blind:
         b["lat"], b["lon"] = by[b["dam"]]["lat"], by[b["dam"]]["lon"]
+        b["condition"] = by[b["dam"]].get("condition"); b["red"] = b["dam"] in red_by
     import csv  # the audit result as a flat file for reviewers
     with open(ROOT / "eval/results/national_consistency.csv", "w", newline="") as fh:
         w = csv.DictWriter(fh, fieldnames=[k for k in under[0] if k not in ("lat", "lon")], extrasaction="ignore")

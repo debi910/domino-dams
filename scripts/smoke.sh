@@ -26,6 +26,8 @@ check "national audit (queries/consistency.cypher)" "$(grep -v '^//' queries/con
   "len(rows) == 579 and sum(1 for r in rows if r['hops'] > 1) == 57 and sum(1 for r in rows if r['tier'] == 'A') == 104"
 check "emergency-plan blind spot (queries/blind_spot.cypher)" "$(grep -v '^//' queries/blind_spot.cypher)" \
   "len(rows) == 192 and sum(1 for r in rows if r['eap'] == 'Not Required') == 113 and len({r['state'] for r in rows}) == 37 and len({r['reaches_high_dam'] for r in rows}) == 149"
+check "red list: no plan + Poor/Unsatisfactory + reaches a High dam (queries/red_list.cypher)" "$(grep -v '^//' queries/red_list.cypher)" \
+  "len(rows) == 27 and len({r['state'] for r in rows}) == 11 and rows[0]['dam'] == 'RI03204' and sum(r['state_regulated'] == 'No' for r in rows) == 7"
 check "Twelve Mile Creek what-if (2015 cascade)" "$(grep -v '^//' queries/tools/what_if.cypher | sed 's/\$id/\"SCD01717\"/')" \
   "[r['reached_name'] for r in rows] == [\"Gibson's Pond Dam\", 'Lexington Old Mill Pond Dam', 'Wilbur and Marge Corley Dam']"
 echo "MCP: tools/list + one read_cypher call"

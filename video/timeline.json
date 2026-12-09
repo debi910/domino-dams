@@ -88,7 +88,7 @@
   },
   {
    "name": "s7_close",
-   "frames": "/tmp/fr_close",
+   "frames": "/tmp/fr_close2",
    "voice": [
     [
      "08-close",
@@ -96,7 +96,7 @@
     ]
    ],
    "start": 98.27,
-   "dur": 15.0
+   "dur": 16.5
   }
  ],
  "voice": [
@@ -133,5 +133,5 @@
    98.566666
   ]
  ],
- "total": 113.266666
+ "total": 114.766666
 }

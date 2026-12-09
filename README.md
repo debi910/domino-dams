@@ -25,6 +25,10 @@ So a Low-hazard dam that can take down a High-hazard dam below it is a dam whose
 
 Examples: **Brockton Reservoir Dam (MA00786)**, Significant, no EAP, 1.4 km above **Waldo Lake Dam (MA00426)**, High, 3,482 buildings below (tier A). **New Camp Site Dam (NJ00412)**, Low, plan "Not Required", 1.9 km above **Clementon Lake Dam (NJ00410)**, High, 2,263 buildings (tier A). **Braemar Lake Dam (MI00694)**, Low, plan "Not Required", reaches **Linden Mill Dam (MI00062)**, High, through Holly and Fenton dams over 24.3 km: three failures away, so no single-dam rating sees it.
 
+**The red list (`queries/red_list.cypher`): 27 of the 192 are also rated Poor or Unsatisfactory by their own inspectors.** No plan, a known-weak dam, and a High-hazard dam below it: 27 dams in 11 states, reaching 23 High-hazard dams with 10,600 buildings below them; 7 of the 27 are not regulated by their state at all (NID "State Regulated Dam" = No). Worst by buildings at risk: **Indian Lake (RI03204)**, Poor, no plan, not state-regulated, 3.3 km above **Peace Dale Pond**, High, 1,588 buildings. **Snyder Dam (NC04570)**, Poor, no plan, 0.4 km above **Holding Lake Dam**, High, 1,046 buildings.
+
+**Independently confirmed:** an outside, peer-reviewed dam network built with different code ([ResNet, Hurst et al., *Scientific Data* 2025](https://www.nature.com/articles/s41597-025-06315-8)) agrees with **119 of the 136** blind-spot chains it can check (87.5%), and with 91.6% of all 25,989 Domino links it covers (pre-registered, [`eval/results/RESNET.md`](eval/results/RESNET.md)). ResNet links dams; it does not look at hazard ratings or emergency plans. Domino is what reads the two together.
+
 "No plan on file" is what NID records. Plans can exist that a state did not report, and this is not a legal finding. Full list: [`eval/results/blind_spot.csv`](eval/results/blind_spot.csv).
 
 ## Could a map find them instead? No (pre-registered test)
@@ -117,8 +121,9 @@ The graph makes agents give the same, checkable answer every time, from a graph 
 
 | Check | Result |
 |---|---|
+| **Against an independent peer-reviewed network** ([ResNet, Hurst et al., *Scientific Data* 2025](https://www.nature.com/articles/s41597-025-06315-8), [data CC BY 4.0](https://doi.org/10.5281/zenodo.15644268)); pre-registered in [`eval/PREREG_resnet.md`](eval/PREREG_resnet.md) | **91.6%** of 25,989 comparable links agree; 87.5% of blind-spot chains; 92.6% of the 579 flag chains. All three bars (85%) pass ([`eval/results/RESNET.md`](eval/results/RESNET.md)) |
 | Documented dam chains linked correctly (Tittabawassee 2020, Twelve Mile Creek 2015, Rockyford 2015) | **6 / 6**. Nearest-river snapping on the same network gets 5 / 6 and misses Smallwood → Edenville. |
-| Every national river-walk link that has a reach path in the store re-walked in Cypher along the reach graph (`queries/check_links.cypher`, shortestPath over up to 500 `DOWNSTREAM` hops). This checks the pipeline against the graph, not against real rivers; the documented chains above are the check against reality, and there are only 6. | **59,897 / 59,897 consistent** (of 59,899 links found by walking between reaches, 2 have no stored path; the other 9,350 links join two dams on the same reach) |
+| Every national river-walk link that has a reach path in the store re-walked in Cypher along the reach graph (`queries/check_links.cypher`, shortestPath over up to 500 `DOWNSTREAM` hops). This checks the pipeline against the graph, not against real rivers; the ResNet comparison and the documented chains above are the checks against an outside source. | **59,897 / 59,897 consistent** (of 59,899 links found by walking between reaches, 2 have no stored path; the other 9,350 links join two dams on the same reach) |
 | Links derived in Cypher alone vs the Python pipeline, Michigan (`queries/derive_links.cypher`) | **713 / 727 agree**. The other 14 sit at the 150 km cap (Cypher counts whole reaches) or are two dams at the same point of a reach. |
 | Unit tests + CI (checksum-verified Relate CLI, smoke test of the committed store) | CI green |
 
@@ -142,6 +147,7 @@ The graph makes agents give the same, checkable answer every time, from a graph 
   - `what_if`: which dams could follow this one, with the buildings below each
   - `worst_chains`: a state's under-rated dams, most buildings first
   - `blind_spot`: a state's dams with no EAP on file whose chain reaches a High-hazard dam
+  - `red_list`: the national red list, no EAP on file, rated Poor or Unsatisfactory, chain reaches a High-hazard dam
   - `explain_dam`: every NID field and screen number behind a flag, plus build provenance
   - `state_overview`
   - `read_cypher`

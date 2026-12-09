@@ -1,0 +1,68 @@
+{
+ "resnet_dams_with_nid": 57452,
+ "links": 69249,
+ "comparable": 25989,
+ "agree": 23809,
+ "h1": 0.9161,
+ "blind_chains_comparable": 136,
+ "blind_agree": 119,
+ "h2": 0.875,
+ "flag_chains_comparable": 418,
+ "flag_agree": 387,
+ "h3": 0.9258,
+ "pass_h1": true,
+ "pass_h2": true,
+ "pass_h3": true,
+ "disagreement_examples": [
+  [
+   "AL00020",
+   "AL02364",
+   "AL01431"
+  ],
+  [
+   "AL00183",
+   "AL00299",
+   "MOUTH_Choct"
+  ],
+  [
+   "AL00185",
+   "AL00299",
+   "MOUTH_Choct"
+  ],
+  [
+   "AL00249",
+   "AL00299",
+   "MOUTH_Choct"
+  ],
+  [
+   "AL00251",
+   "AL00299",
+   "MOUTH_Choct"
+  ],
+  [
+   "AL00264",
+   "AL00299",
+   "MOUTH_Choct"
+  ],
+  [
+   "AL00266",
+   "AL00299",
+   "MOUTH_Choct"
+  ],
+  [
+   "AL00275",
+   "AL00299",
+   "MOUTH_Choct"
+  ],
+  [
+   "AL00285",
+   "AL00299",
+   "MOUTH_Choct"
+  ],
+  [
+   "AL00313",
+   "AL01556",
+   "AL01430"
+  ]
+ ]
+}
