@@ -1,5 +1,6 @@
 // Emergency-plan blind spot. FEMA: "Each high hazard potential or significant hazard potential dam should have
-// an EAP" (FEMA P-2181, fact sheet 2.3, citing FEMA P-64). NID field EAP: Y / N / NR = "Not Required by
+// an EAP" (FEMA P-2181, fact sheet 2.3 "Dams and Reservoirs", March 2022, citing FEMA P-64;
+// https://www.fema.gov/sites/default/files/documents/fema_p-2181-fact-sheet-2-3-dams-and-reservoirs.pdf). NID field EAP: Y / N / NR = "Not Required by
 // submitting agency" (NID data dictionary). Low-hazard dams are commonly not required to have one.
 // Returns every dam with NO emergency action plan on file (eap 'No' or 'Not Required') whose failure chain,
 // under the same screen as queries/consistency.cypher, reaches a High-hazard dam: the dam that would start
