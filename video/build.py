@@ -3,9 +3,10 @@ V = "/home/claude/domino-dams/video/voice"
 def run(c): subprocess.run(c, shell=True, check=True)
 def dur(f): return float(subprocess.check_output(f"ffprobe -v error -show_entries format=duration -of csv=p=0 {f}", shell=True))
 segs = []  # (mp4, duration)
-def from_frames(name, d, fps=30):
+def from_frames(name, d, fps=30, start=0, length=None):
     out = f"/tmp/vid/{name}.mp4"
-    run(f"ffmpeg -loglevel error -y -framerate {fps} -i {d}/f%05d.jpg -vf \"fade=in:st=0:d=0.35:color=0xf4efe4,format=yuv420p\" -c:v libx264 -preset slow -crf 18 -r 30 {out}")
+    cut = f"-start_number {int(start*fps)} "; lim = f"-frames:v {int(length*fps)} " if length else ""
+    run(f"ffmpeg -loglevel error -y -framerate {fps} {cut}-i {d}/f%05d.jpg {lim}-vf \"fade=in:st=0:d=0.35:color=0xf4efe4,format=yuv420p\" -c:v libx264 -preset slow -crf 18 -r 30 {out}")
     return out
 def from_app(name, d, t0, t1):
     m = json.load(open(f"{d}/meta.json")); fr = m["frames"]; base = m["marks"]
@@ -22,7 +23,7 @@ def from_app(name, d, t0, t1):
 plan = json.load(open("/tmp/vid/plan.json"))
 t = 0.0; voice = []; files = []
 for s in plan:
-    f = from_frames(s["name"], s["frames"]) if "frames" in s else from_app(s["name"], s["app"], s["t0"], s["t1"])
+    f = from_frames(s["name"], s["frames"], start=s.get("start_s", 0), length=s.get("len_s")) if "frames" in s else from_app(s["name"], s["app"], s["t0"], s["t1"])
     d = dur(f); files.append(f)
     for line, at in s["voice"]: voice.append((line, t + at))
     s["start"] = round(t, 2); s["dur"] = round(d, 2); t += d

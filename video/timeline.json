@@ -3,6 +3,7 @@
   {
    "name": "s1_valley",
    "frames": "/tmp/fr_valley",
+   "len_s": 15.0,
    "voice": [
     [
      "01-hook",
@@ -10,11 +11,12 @@
     ]
    ],
    "start": 0.0,
-   "dur": 21.5
+   "dur": 15.0
   },
   {
    "name": "s2_nation",
    "frames": "/tmp/fr_nation",
+   "len_s": 26.0,
    "voice": [
     [
      "02-gap",
@@ -23,57 +25,69 @@
     [
      "03-graph",
      15.3
-    ],
-    [
-     "05-national",
-     30.7
     ]
    ],
-   "start": 21.5,
-   "dur": 44.2
+   "start": 15.0,
+   "dur": 26.0
   },
   {
-   "name": "s3_app_cascade",
-   "app": "/tmp/fr_app",
-   "t0": 1796754262.199,
-   "t1": 1796754272.199,
+   "name": "s3_app_blindspot",
+   "app": "/tmp/fr_app2",
+   "t0": 1796832625.526,
+   "t1": 1796832643.567,
    "voice": [
     [
-     "04-cascade",
+     "05-national",
      0.4
     ]
    ],
-   "start": 65.7,
-   "dur": 10.03
+   "start": 41.0,
+   "dur": 18.13
   },
   {
-   "name": "s4_app_cypher",
-   "app": "/tmp/fr_app",
-   "t0": 1796754274.49,
-   "t1": 1796754285.49,
+   "name": "s4_app_cascade",
+   "app": "/tmp/fr_app2",
+   "t0": 1796832643.567,
+   "t1": 1796832655.406,
+   "voice": [
+    [
+     "04-cascade",
+     1.5
+    ]
+   ],
+   "start": 59.13,
+   "dur": 11.8
+  },
+  {
+   "name": "s5_app_cypher",
+   "app": "/tmp/fr_app2",
+   "t0": 1796832655.406,
+   "t1": 1796832666.99,
    "voice": [
     [
      "06-live",
      0.6
     ]
    ],
-   "start": 75.73,
-   "dur": 10.97
+   "start": 70.93,
+   "dur": 11.6
   },
   {
-   "name": "s5_agent",
-   "frames": "/tmp/fr_agent",
+   "name": "s6_app_agent",
+   "app": "/tmp/fr_app2",
+   "t0": 1796832666.99,
+   "t1": 1796832682.722,
    "voice": [
     [
      "07-agent",
-     0.4
+     0.8
     ]
    ],
-   "start": 86.7,
-   "dur": 10.8
+   "start": 82.53,
+   "dur": 15.73
   },
   {
-   "name": "s6_close",
+   "name": "s7_close",
    "frames": "/tmp/fr_close",
    "voice": [
     [
@@ -81,7 +95,7 @@
      0.3
     ]
    ],
-   "start": 97.5,
+   "start": 98.27,
    "dur": 15.0
   }
  ],
@@ -92,32 +106,32 @@
   ],
   [
    "02-gap",
-   21.8
+   15.3
   ],
   [
    "03-graph",
-   36.8
+   30.3
   ],
   [
    "05-national",
-   52.2
+   41.4
   ],
   [
    "04-cascade",
-   66.10000000000001
+   60.633333
   ],
   [
    "06-live",
-   76.333333
+   71.533333
   ],
   [
    "07-agent",
-   87.10000000000001
+   83.333333
   ],
   [
    "08-close",
-   97.8
+   98.566666
   ]
  ],
- "total": 112.5
+ "total": 113.266666
 }

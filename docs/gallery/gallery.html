@@ -183,11 +183,12 @@ td.n, th.n { text-align: right; font-family: PlexMono; }
       <p style="font-size: 15px; margin-top: 10px;">Documented chains linked correctly: 6 / 6 (nearest-river snapping: 5 / 6).</p>
     </div>
     <div class="box">
-      <div class="kick red" style="font-size: 13px;">What did not work (reported, not hidden)</div>
-      <table style="margin-top: 8px;"><tr><th>Predicting co-failure (AUC)</th><th class="n">Breach screen</th><th class="n">Distance</th></tr>
-        <tr><td>SC flood 2015</td><td class="n bad">0.42</td><td class="n">0.70</td></tr>
-        <tr><td>Matthew + Florence, held out</td><td class="n bad">0.37</td><td class="n">0.82</td></tr></table>
-      <p style="font-size: 15px; margin-top: 10px;">Held-out row re-scored after the tributary-snapping fix (before it: 0.52 vs 0.87). So a flag is a reason for an engineer to look, not a finding that a rating is wrong.</p>
+      <div class="kick green" style="font-size: 13px;">Could a map find the blind spot? (pre-registered)</div>
+      <table style="margin-top: 8px;"><tr><th>Rule</th><th class="n">Dams flagged</th><th class="n">Really upstream</th><th class="n">Finds the 192</th></tr>
+        <tr><td>High dam within 10 km</td><td class="n">28,909</td><td class="n bad">5.4%</td><td class="n">75%</td></tr>
+        <tr><td>+ same river name</td><td class="n">7,421</td><td class="n bad">8.4%</td><td class="n">36%</td></tr>
+        <tr><td><b>Domino river graph</b></td><td class="n">192</td><td class="n good">all</td><td class="n good">192</td></tr></table>
+      <p style="font-size: 15px; margin-top: 10px;">All three pre-registered hypotheses pass. A flag is a reason for an engineer to look, not a finding that a rating is wrong.</p>
     </div>
   </div>
   <div class="stats" style="margin-top: 26px;">

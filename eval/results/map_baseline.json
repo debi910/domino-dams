@@ -1,0 +1,111 @@
+{
+ "population": {
+  "no_plan_dams": 64682,
+  "high_dams": 16283
+ },
+ "rules": {
+  "M1(2)": {
+   "candidates": 4262,
+   "pairs": 5844,
+   "river_upstream": 312,
+   "precision": 0.0732,
+   "precision_placed_only": 0.0772,
+   "blind_spot_listed_with_reached_dam": 67,
+   "blind_spot_listed_any": 84,
+   "recall_reached": 0.349,
+   "recall_any": 0.4375
+  },
+  "M2(2)": {
+   "candidates": 1909,
+   "pairs": 2380,
+   "river_upstream": 171,
+   "precision": 0.0896,
+   "precision_placed_only": 0.097,
+   "blind_spot_listed_with_reached_dam": 40,
+   "blind_spot_listed_any": 50,
+   "recall_reached": 0.2083,
+   "recall_any": 0.2604
+  },
+  "M1(5)": {
+   "candidates": 14624,
+   "pairs": 31568,
+   "river_upstream": 872,
+   "precision": 0.0596,
+   "precision_placed_only": 0.0634,
+   "blind_spot_listed_with_reached_dam": 112,
+   "blind_spot_listed_any": 138,
+   "recall_reached": 0.5833,
+   "recall_any": 0.7188
+  },
+  "M2(5)": {
+   "candidates": 4743,
+   "pairs": 7108,
+   "river_upstream": 416,
+   "precision": 0.0877,
+   "precision_placed_only": 0.0952,
+   "blind_spot_listed_with_reached_dam": 60,
+   "blind_spot_listed_any": 74,
+   "recall_reached": 0.3125,
+   "recall_any": 0.3854
+  },
+  "M1(10)": {
+   "candidates": 28909,
+   "pairs": 112297,
+   "river_upstream": 1550,
+   "precision": 0.0536,
+   "precision_placed_only": 0.0571,
+   "blind_spot_listed_with_reached_dam": 144,
+   "blind_spot_listed_any": 167,
+   "recall_reached": 0.75,
+   "recall_any": 0.8698
+  },
+  "M2(10)": {
+   "candidates": 7421,
+   "pairs": 13164,
+   "river_upstream": 621,
+   "precision": 0.0837,
+   "precision_placed_only": 0.091,
+   "blind_spot_listed_with_reached_dam": 69,
+   "blind_spot_listed_any": 86,
+   "recall_reached": 0.3594,
+   "recall_any": 0.4479
+  },
+  "M1(25)": {
+   "candidates": 51213,
+   "pairs": 603667,
+   "river_upstream": 3114,
+   "precision": 0.0608,
+   "precision_placed_only": 0.0645,
+   "blind_spot_listed_with_reached_dam": 180,
+   "blind_spot_listed_any": 188,
+   "recall_reached": 0.9375,
+   "recall_any": 0.9792
+  },
+  "M2(25)": {
+   "candidates": 10956,
+   "pairs": 28445,
+   "river_upstream": 817,
+   "precision": 0.0746,
+   "precision_placed_only": 0.081,
+   "blind_spot_listed_with_reached_dam": 78,
+   "blind_spot_listed_any": 93,
+   "recall_reached": 0.4062,
+   "recall_any": 0.4844
+  }
+ },
+ "blind_spot": {
+  "dams": 192,
+  "multi_hop": 23,
+  "straight_km_to_reached": {
+   "median": 3.49,
+   "p90": 21.13,
+   "max": 63.08,
+   "over_10km": 48
+  }
+ },
+ "hypotheses": {
+  "H1_M1_10_precision_below_0.5": true,
+  "H2_M1_10_recall_reached_below_0.8": true,
+  "H3_M2_10_precision_below_0.5_or_recall_below_0.8": true
+ }
+}
