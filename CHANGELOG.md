@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-09 (night, IST): blind-spot view in the app
+- App opens on a new "No plan" view: 192 dams that could topple a High-hazard dam and have no Emergency Action Plan on file in NID, with totals, FEMA source line, tier filter and a top-case button (Brockton Reservoir Dam -> Waldo Lake Dam).
+- In a state, the same blind-spot Cypher runs live in Relate-WASM; tests/app/parity.mjs now checks browser 192 == store 192 as well as 579 == 579.
+- Dam card shows the plan status and a blind-spot note when it applies; intro has a fourth step on the blind spot.
+
 ## 2026-12-08 (IST)
 - Repo scaffold: pipeline/, data/, store/, eval/, app/. Apache-2.0 license (same as Relate).
 - `pipeline/fetch_nhd.sh` + `pipeline/nhd_network.py`: NHDPlus V2.1 river network for VPU 04 (Michigan, 107,692 flowlines) and VPU 03N (South Carolina, 136,181 flowlines) from the EPA public bucket, with EROM mean-annual flow and velocity per reach.

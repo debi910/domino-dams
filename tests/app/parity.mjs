@@ -8,7 +8,9 @@ await init({ module_or_path: fs.readFileSync(new URL("vendor/relate_bg.wasm", ro
 const N = JSON.parse(fs.readFileSync(new URL("data/national.json", root)));
 const html = fs.readFileSync(new URL("index.html", root), "utf8");
 const AUDIT = html.match(/audit: `([\s\S]*?)`,/)[1];
-let total = 0, bad = 0;
+const BLIND = html.match(/blind: `([\s\S]*?)`,/)[1];
+const wantB = {}; for (const r of N.blind_spot) wantB[r.state] = (wantB[r.state] || 0) + 1;
+let total = 0, bad = 0, btotal = 0;
 for (const o of N.overview) {
   const g = JSON.parse(fs.readFileSync(new URL(`data/states/${o.slug}.json`, root)));
   const db = new RelateDb();
@@ -18,7 +20,10 @@ for (const o of N.overview) {
   q("UNWIND $rows AS r MATCH (a:Dam {id: r.up_id}), (b:Dam {id: r.dn_id}) CREATE (a)-[f:FLOWS_TO]->(b) SET f = r", { rows: g.links });
   const n = q(AUDIT, { state: g.state }).length; total += n;
   if (n !== o.under_rated_transitive) { bad++; console.log(`MISMATCH ${o.state}: browser ${n}, store ${o.under_rated_transitive}`); }
+  const nb = q(BLIND, { state: g.state }).length; btotal += nb;
+  if (nb !== (wantB[g.state] || 0)) { bad++; console.log(`BLIND MISMATCH ${o.state}: browser ${nb}, store ${wantB[g.state] || 0}`); }
   db.free?.();
 }
 console.log(`${N.overview.length} states, browser total ${total}, store total ${N.totals.under_rated_transitive}`);
-process.exit(bad || total !== N.totals.under_rated_transitive ? 1 : 0);
+console.log(`emergency-plan blind spot: browser total ${btotal}, store total ${N.totals.blind_spot.dams}`);
+process.exit(bad || total !== N.totals.under_rated_transitive || btotal !== N.totals.blind_spot.dams ? 1 : 0);

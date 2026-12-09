@@ -106,6 +106,13 @@ select.state:focus-visible, .seg button:focus-visible, .row:focus-visible, .btn:
 .tiers:empty { display: none; }
 .tier { font: 600 10px PlexMono; padding: 1px 5px; border-radius: 4px; border: 1px solid var(--hair-2); color: var(--ink-2); }
 .tier.A { background: var(--ink); color: var(--card); border-color: var(--ink); }
+.eap { display: inline-block; font: 500 10.5px PlexMono; letter-spacing: .02em; padding: 1px 6px; border-radius: 4px; background: #16202a; color: #fffdf8; }
+.eap.nr { background: #7a3b1d; }
+.blind .stats3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 10px 0; }
+.blind .stats3 div { background: #fffdf8; border: 1px solid #efd3c4; border-radius: 8px; padding: 8px; }
+.blind .stats3 b { display: block; font: 500 18px PlexMono; color: var(--high); }
+.blind .stats3 span { font-size: 11px; color: var(--ink-2); }
+.blind .src { font-size: 11px; color: var(--ink-3); margin: 6px 0 0; }
 .story { margin: 4px 0 8px; padding: 14px; border-radius: 12px; background: linear-gradient(135deg, #fbeee6, #fffdf8); border: 1px solid #efd3c4; }
 .story .kicker { color: var(--high); }
 .story h4 { font: 400 18px/1.25 Fraunces; margin: 5px 0 6px; }
@@ -210,7 +217,7 @@ a { color: var(--river); text-decoration: none; } a:hover { text-decoration: und
 <div class="bar">
   <div class="brand box"><svg class="logo" viewBox="0 0 34 32" aria-hidden="true"><rect x="3" y="6" width="6" height="20" rx="1.5" fill="#16202a"/><rect x="13" y="6" width="6" height="20" rx="1.5" fill="#16202a"/><rect x="23" y="6" width="6" height="20" rx="1.5" fill="#d9401f"/><line x1="0" y1="26.5" x2="34" y2="26.5" stroke="#cfc7b3"/></svg><b>Domino</b></div>
   <div class="crumbs box"><button id="home">United States</button><span class="sep">/</span><select class="state" id="state" aria-label="Choose a state"><option value="">Choose a state</option></select></div>
-  <div class="seg box" id="seg"><button data-mode="flagged" class="on">Flagged</button><button data-mode="links">All links</button><button data-mode="cypher">Cypher</button></div>
+  <div class="seg box" id="seg"><button data-mode="blind" class="on" title="Dams that could topple a High-hazard dam and have no emergency plan on file">No plan</button><button data-mode="flagged">Flagged</button><button data-mode="links">All links</button><button data-mode="cypher">Cypher</button></div>
   <div class="spacer"></div>
   <div class="status box" id="status"><i></i><span id="stxt">loading Relate…</span></div>
   <button class="iconbtn box" id="replay" aria-label="How it works" title="How it works">?</button>
@@ -247,7 +254,7 @@ ORDER BY length(p) DESC LIMIT 25</textarea>
 </section>
 
 <div class="scrim gone" id="scrim"></div>
-<div class="intro box gone" id="intro" role="dialog" aria-label="How it works"><div class="step"><span id="istep"></span><span class="dots" id="idots"><i></i><i></i><i></i></span></div><div id="itxt"></div>
+<div class="intro box gone" id="intro" role="dialog" aria-label="How it works"><div class="step"><span id="istep"></span><span class="dots" id="idots"><i></i><i></i><i></i><i></i></span></div><div id="itxt"></div>
   <div class="actions"><button class="btn" id="inext">Next</button><button class="btn ghost" id="iskip">Skip</button></div></div>
 
 <script src="./vendor/maplibre/maplibre-gl.js"></script>
@@ -275,6 +282,9 @@ function decode(s, p = 1e5) {  // Google polyline (pipeline/export_geo.py)
 // ---------- 1. the precomputed national result (185 KB) paints first ----------
 const N = await fetch("./data/national.json").then((r) => r.json());
 const under = Object.fromEntries(N.under_rated.map((r) => [r.dam, r]));
+const BS = N.blind_spot, BT = N.totals.blind_spot, blindIds = new Set(BS.map((r) => r.dam));
+const EAPL = { "No": "no plan", "Not Required": "plan not required", "Yes": "plan on file" };
+const eap = (v) => v && v !== "Yes" ? `<span class="eap ${v === "Not Required" ? "nr" : ""}" title="Emergency Action Plan in NID: ${esc(v)}">${esc(EAPL[v] || v)}</span>` : "";
 for (const o of [...N.overview].sort((a, b) => a.state.localeCompare(b.state)))
   $("state").insertAdjacentHTML("beforeend", `<option value="${o.slug}">${esc(o.state)}</option>`);
 
@@ -290,9 +300,15 @@ const TIER = { A: "Tier A: both checks (volume and breach peak) ran and passed o
 const STORY = `<div class="story"><div class="kicker">Start here · a documented cascade</div><h4>Twelve Mile Creek, South Carolina, October 2015</h4>
   <p>A 2000 state study warned that if Barr Lake Dam failed it would likely take down Gibson's Pond and Lexington Old Mill Pond. In the 2015 flood all three failed. Domino's graph finds that exact chain.</p>
   <div class="acts"><button class="btn" data-act="story">Show the chain</button><button class="btn ghost" data-act="query">See the query</button></div></div>`;
+const BLIND = () => `<div class="story blind"><div class="kicker">The blind spot · from the national store</div>
+  <h4>They could take down a High-hazard dam. Nobody has a plan for warning the people below.</h4>
+  <p>FEMA guidance says every High and Significant hazard dam should have an Emergency Action Plan. A Low-hazard dam needs none, so when it fails into a High-hazard dam, no plan starts the warning. Domino walks the river graph to find them.</p>
+  <div class="stats3"><div><b>${BT.dams}</b><span>dams with no plan on file (${BT.not_required} "not required")</span></div><div><b>${BT.high_dams_reached}</b><span>High-hazard dams they reach</span></div><div><b>${BT.buildings_below_reached.toLocaleString()}</b><span>buildings below those dams</span></div></div>
+  <div class="acts"><button class="btn" data-act="top">Show the top case</button><button class="btn ghost" data-act="bquery">See the query</button></div>
+  <p class="src">Rule: FEMA P-2181 fact sheet 2.3, citing FEMA P-64. Plan status: the NID EAP field (Yes / No / Not Required by the submitting agency). "No plan on file" is what NID records, not a legal finding.</p></div>`;
 const PEEK = () => `<div class="qpeek"><div class="kicker">The query behind this list · ran in ${cache[state + "|audit"]?.ms ?? "?"} ms in your browser</div>
   <pre>${esc(Q.audit)}</pre><button class="btn ghost" data-act="query">Open it in the Cypher console</button></div>`;
-let db = null, g = null, byId = {}, paths = {}, state = "", mode = "flagged", rows = [], limit = 150;
+let db = null, g = null, byId = {}, paths = {}, state = "", mode = "blind", rows = [], limit = 150;
 const q = (cypher, params) => { const r = JSON.parse(db.execute(cypher, params ? JSON.stringify(params) : null)); if (r.error) throw new Error(r.error); return r.rows; };
 
 // The same Cypher as queries/tools/*.cypher, run live in Relate-WASM over one state.
@@ -317,6 +333,21 @@ WHERE f.placement >= 0
 RETURN u.id AS dam, u.name AS name, u.hazard AS nid_hazard, d.name AS to_name, d.hazard AS to_hazard, f.river_km AS km,
        f.p_overwhelm AS p, (u.hazard_rank < d.hazard_rank) AS gap, d.buildings_10km AS b_dn
 ORDER BY gap DESC, p DESC, km ASC`,
+  blind: `MATCH p = (u:Dam {state: $state})-[:FLOWS_TO*1..10]->(d:Dam {hazard: 'High'})
+WHERE u.hazard_rank IS NOT NULL AND d.hazard_rank > u.hazard_rank AND u.eap IN ['No', 'Not Required']
+  AND all(r IN relationships(p) WHERE r.p_overwhelm >= 0.5 AND r.placement >= 1 AND r.river_km >= 0.1)
+WITH u, d, p, reduce(s = 0.0, r IN relationships(p) | s + r.river_km) AS km
+WHERE km <= 150
+WITH u, d, km, length(p) AS hops,
+     CASE WHEN any(n IN tail(nodes(p)) WHERE n.embankment = 'no') THEN 'C'
+          WHEN all(r IN relationships(p) WHERE r.checks = 'both' AND r.placement = 2) THEN 'A'
+          WHEN none(r IN relationships(p) WHERE r.checks = 'volume_only') THEN 'B'
+          ELSE 'C' END AS tier
+ORDER BY tier ASC, km ASC
+WITH u, collect({name: d.name, km: km, hops: hops, tier: tier, bld: d.buildings_10km, eap: d.eap})[0] AS w
+RETURN u.id AS dam, u.name AS name, u.hazard AS nid_hazard, u.eap AS eap, w.name AS to_name, 'High' AS to_hazard,
+       w.eap AS to_eap, w.km AS km, w.hops AS hops, w.tier AS tier, w.bld AS b_dn
+ORDER BY tier, b_dn DESC`,
   whatIf: `MATCH (s:Dam {id: $id})
 OPTIONAL MATCH p = (s)-[:FLOWS_TO*1..10]->(d:Dam)
 WHERE all(r IN relationships(p) WHERE r.p_overwhelm >= 0.5 AND r.placement >= 1 AND r.river_km >= 0.1)
@@ -376,8 +407,10 @@ fetch("./data/states_outline.json").then((r) => r.json()).then((O) => {
 }).catch(() => {});
 function outline(slug) {
   const name = N.overview.find((o) => o.slug === slug)?.state;
-  map.setFilter("flags", name ? ["==", ["get", "st"], name] : null);
-  if (map.getLayer("cols")) {  // national columns would crowd a state view: show flagged dams as circles there instead
+  const fb = mode === "blind" ? ["in", ["get", "id"], ["literal", [...blindIds]]] : null;
+  const fs = name ? ["==", ["get", "st"], name] : null;
+  map.setFilter("flags", fb && fs ? ["all", fb, fs] : fb || fs);
+  if (map.getLayer("cols")) { map.setFilter("cols", fb); map.setFilter("tiles", fb);  // national columns would crowd a state view: show flagged dams as circles there instead
     map.setLayoutProperty("cols", "visibility", slug ? "none" : "visible");
     map.setLayerZoomRange("flags", slug ? 0 : 8.5, 24);
   }
@@ -459,7 +492,7 @@ hover("flags"); hover("sdams");
 let loading = null;
 async function loadState(slug, { fitIt = true } = {}) {
   if (slug === state && (g || !slug)) { if (fitIt && slug) fitState(); return; }
-  state = slug; $("state").value = slug; mode = mode === "links" ? "links" : "flagged";
+  state = slug; $("state").value = slug; if (mode === "cypher") mode = "blind";
   outline(slug);
   if (!slug) { g = null; byId = {}; map.getSource("paths").setData(fc([])); map.getSource("sdams").setData(fc([])); status(); render(); if (fitIt) go({ ...HOME, pitch: depth ? 45 : 0, bearing: depth ? -10 : 0 }); return; }
   $("ph").textContent = "Loading " + N.overview.find((o) => o.slug === slug).state + "…"; $("list").innerHTML = ""; $("stxt").textContent = "loading state…";
@@ -498,7 +531,17 @@ function cached(k) { const key = state + "|" + k; if (!cache[key]) { const t0 = 
 function render() {
   const term = $("search").value.trim().toLowerCase();
   const pk = $("pk"); pk.classList.toggle("live", !!state);
-  if (!state) {
+  if (!state && mode === "blind") {
+    pk.textContent = "United States · from the national store";
+    $("ph").innerHTML = `<em>${BT.dams}</em> dams could topple a High-hazard dam and have no emergency plan on file`;
+    $("ps").textContent = `${BT.states} states. Strongest evidence first, then most buildings below the High-hazard dam reached. Pick one to see the chain.`;
+    rows = BS.map((r) => ({ dam: r.dam, name: r.name, nid_hazard: r.nid_hazard, eap: r.eap, to_name: r.reaches_name, to_hazard: "High", km: r.river_km, hops: r.hops, b_dn: r.buildings_below_reached_dam, st: r.state, tier: r.tier }));
+  } else if (state && mode === "blind") {
+    const { rows: rr, ms } = cached("blind"); rows = rr; const n = rows.length;
+    pk.textContent = `${g.state} · live Cypher in your browser · ${ms} ms`;
+    $("ph").innerHTML = `<em>${n}</em> dam${n === 1 ? "" : "s"} could topple a High-hazard dam with no emergency plan on file`;
+    $("ps").textContent = n ? "Each is rated Low or Significant, has no Emergency Action Plan in NID, and passes the same screen as the flagged list on every hop to a High-hazard dam." : "None in this state. Try Flagged for every rating gap.";
+  } else if (!state) {
     pk.textContent = "United States · from the national store";
     $("ph").innerHTML = `<em>${N.totals.under_rated_transitive}</em> dams rated below a dam they could topple`;
     $("ps").textContent = "Strongest evidence first, then most buildings beside the river. Pick one to see what would follow, or choose a state.";
@@ -522,10 +565,10 @@ function render() {
     .map(([t, l, h]) => `<button data-t="${t}" class="${tierF === t ? "on" : ""}" title="${esc(h)}">${l}</button>`).join("") : "";
   const all = rows.filter((r) => (!tierF || r.tier === tierF)).filter((r) => !term || (r.name || "").toLowerCase().includes(term) || (r.st || "").toLowerCase().includes(term) || (r.to_name || "").toLowerCase().includes(term));
   const shown = all.slice(0, limit);
-  const top = !state && !term && !tierF && limit === 150 ? STORY : state && mode === "flagged" && !term ? PEEK() : "";
+  const top = !state && !term && !tierF && limit === 150 ? (mode === "blind" ? BLIND() : STORY) : state && mode === "flagged" && !term ? PEEK() : "";
   $("list").innerHTML = top + (shown.length ? shown.map((r) => `<div class="row" tabindex="0" data-id="${esc(r.dam)}">
       <div class="t">${esc(r.name)}</div><div class="b num">${r.b_dn == null ? "–" : fmt(r.b_dn)}<small>bldgs</small></div>
-      <div class="m">${r.tier ? `<span class="tier ${r.tier}" title="${esc(TIER[r.tier])}">${r.tier}</span>` : ""}${chip(r.nid_hazard)}<span class="arrow">${fmt(r.km, 1)} km${r.hops > 1 ? ` · ${r.hops} links` : ""} →</span>${chip(r.to_hazard)}${r.st ? `<span>· ${esc(r.st)}</span>` : ""}${r.p != null ? `<span>· ${Math.round(r.p * 100)}%</span>` : ""}</div></div>`).join("")
+      <div class="m">${eap(r.eap)}${r.tier ? `<span class="tier ${r.tier}" title="${esc(TIER[r.tier])}">${r.tier}</span>` : ""}${chip(r.nid_hazard)}<span class="arrow">${fmt(r.km, 1)} km${r.hops > 1 ? ` · ${r.hops} links` : ""} →</span>${chip(r.to_hazard)}${r.st ? `<span>· ${esc(r.st)}</span>` : ""}${r.p != null ? `<span>· ${Math.round(r.p * 100)}%</span>` : ""}</div></div>`).join("")
       + (all.length > limit ? `<button class="btn ghost more" id="more">Show ${Math.min(150, all.length - limit)} more of ${all.length - limit}</button>` : "")
     : '<div class="empty">Nothing matches.</div>');
   $("more")?.addEventListener("click", () => { limit += 150; render(); });
@@ -533,6 +576,8 @@ function render() {
 $("tiers").addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return; tierF = b.dataset.t; limit = 150; render(); });
 $("list").addEventListener("click", async (e) => { const a = e.target.closest("[data-act]");
   if (a?.dataset.act === "story") { await loadState("south-carolina", { fitIt: false }); return openDam("SCD01717"); }
+  if (a?.dataset.act === "top") { const t = BS[0]; await loadState(N.overview.find((o) => o.state === t.state).slug, { fitIt: false }); return openDam(t.dam); }
+  if (a?.dataset.act === "bquery") { if (!state) await loadState(N.overview.find((o) => o.state === BS[0].state).slug); openConsole(Q.blind); return; }
   if (a?.dataset.act === "query") { if (!state) await loadState("south-carolina"); openConsole(Q.audit); return; } });
 $("list").addEventListener("click", (e) => { const el = e.target.closest(".row"); if (el) openDam(el.dataset.id, el); });
 $("list").addEventListener("keydown", (e) => { const el = e.target.closest(".row"); if (!el) return;
@@ -560,6 +605,8 @@ async function openDam(id, rowEl) {
   $("card").innerHTML = `
     <div class="kicker live">What if it failed? · live Cypher · ${ms} ms</div>
     <h3>${esc(s.name)}</h3><div class="place">${chip(s.hazard)} &nbsp;${esc(s.county)} County, ${esc(s.state)}${(s.river || "").trim() ? " · " + esc(s.river.trim()) : ""} · <span class="mono">${esc(s.id)}</span></div>
+    ${(() => { const hi = hit.filter((r) => r.hazard === "High" && rank(s.hazard) < 3); if (!hi.length || !s.eap || s.eap === "Yes") return "";
+      return `<div class="story blind" style="margin:10px 0"><div class="kicker">Emergency plan blind spot</div><p style="margin:4px 0 0">NID records <b>${esc(s.eap === "No" ? "no Emergency Action Plan" : "an Emergency Action Plan as not required")}</b> for this ${esc(s.hazard)}-hazard dam, yet the screen says its failure could reach <b>${esc(hi[0].name)}</b>, a High-hazard dam with ${fmt(hi[0].b)} buildings beside the river below it. FEMA guidance says High and Significant hazard dams should have a plan; nothing in the record would start a warning from this one.</p></div>`; })()}
     ${dominoSvg(s, hit)}
     <p class="verdict">${hit.length ? `If it failed on a sunny day, the screen says <b>${hit.length} dam${hit.length > 1 ? "s" : ""}</b> below could follow${higher.length ? `, and ${higher.length} of them ${higher.length > 1 ? "are" : "is"} rated <b>higher</b> than this one` : ""}.` : "The screen finds no dam below that this one's failure would overwhelm, or the inputs are missing."}</p>
     <div class="stats"><div class="stat"><div class="v">${hit.length}</div><div class="l">dams that could follow</div></div>
@@ -576,6 +623,7 @@ async function openDam(id, rowEl) {
       <tr><td>Spillway capacity below</td><td>${out.f.q_spill_dn_cms ? fmt(out.f.q_spill_dn_cms) + " m³/s" : '<span class="missing">not recorded</span>'}</td></tr>
       <tr><td>Overwhelms the dam below</td><td>${Math.round((out.f.p_overwhelm || 0) * 100)}% of draws · ${esc(out.f.checks)}</td></tr>
       <tr><td>Height (${esc(s.height_source || "?")}) · embankment</td><td>${fmt(s.height_ft)} ft · ${esc(s.embankment)}</td></tr>
+      <tr><td>Emergency Action Plan (NID)</td><td>${esc(s.eap || "not recorded")}</td></tr>
       <tr><td>Placed on the river</td><td>${esc(s.snap_quality)} · ${fmt(s.snap_m)} m</td></tr></table></div></details>` : ""}
     <details><summary>Documented failures</summary><div class="body">${fails.length ? fails.map((x) => `<div>${esc(x.event)} · <a href="${esc(x.src)}" target="_blank" rel="noopener">source</a></div>`).join("") : '<span class="missing">None on record for this dam.</span>'}</div></details>
     <details><summary>The Cypher behind this card</summary><div class="body"><pre>${esc(Q.whatIf)}</pre></div></details>
@@ -603,7 +651,7 @@ function seg(m) { $("seg").querySelectorAll("button").forEach((x) => x.classList
 $("seg").querySelectorAll("button").forEach((b) => b.onclick = async () => {
   const m = b.dataset.mode; seg(m);
   if (m === "cypher") { $("console").classList.remove("hidden"); if (!state) await loadState("michigan"); return; }
-  $("console").classList.add("hidden"); mode = m; limit = 150; if (m === "links" && !state) await loadState("michigan"); else render();
+  $("console").classList.add("hidden"); mode = m; limit = 150; tierF = ""; outline(state); if (m === "links" && !state) await loadState("michigan"); else render();
 });
 const msg = (t) => { $("out").innerHTML = `<div class="msg">${esc(t)}</div>`; };
 function table(rows) {
@@ -650,13 +698,15 @@ const STEPS = [
   { h: "But rivers <em>chain them.</em>", p: "October 2015, Twelve Mile Creek, South Carolina: Barr Lake Dam failed, then Gibson's Pond, then Lexington Old Mill Pond. A state study had predicted this exact cascade in 2000.",
     a: D([[150, HZ.High, 24], [270, HZ.High, 24], [390, HZ.High]]) },
   { h: `Domino finds <em>${N.totals.under_rated_transitive}</em> dams rated below a dam they could topple.`, p: `All ${N.totals.dams.toLocaleString()} dams sit on 564,458 river segments in one Relate graph. A Cypher query applies FEMA's domino rule chain by chain. ${N.totals.tiers.A} of them have the strongest evidence (tier A). Taller columns mean more buildings beside the river below.`,
-    a: D([[150, HZ.Low, 24], [270, HZ.Significant, 24], [390, HZ.High]]) }
+    a: D([[150, HZ.Low, 24], [270, HZ.Significant, 24], [390, HZ.High]]) },
+  { h: `<em>${BT.dams}</em> of them have no emergency plan on file.`, p: `FEMA guidance says High and Significant hazard dams should have an Emergency Action Plan, the document that says who to call and who to evacuate. These ${BT.dams} dams can topple one of ${BT.high_dams_reached} High-hazard dams with ${BT.buildings_below_reached.toLocaleString()} buildings below, yet NID lists no plan for them (${BT.not_required} marked "not required"). If one fails first, nothing in the record starts the warning.`,
+    a: D([[150, HZ.Low, 24], [270, HZ.High]]) }
 ];
 let ii = 0;
-function showStep(i) { ii = i; const s = STEPS[i]; $("istep").textContent = `How it works · ${i + 1} of 3`; [...$("idots").children].forEach((d, j) => d.classList.toggle("on", j <= i));
-  $("itxt").innerHTML = `<div class="txt">${s.a}<h1>${s.h}</h1><p>${s.p}</p></div>`; $("inext").textContent = i === STEPS.length - 1 ? "Show me the 2015 cascade" : "Next"; $("iskip").textContent = i === STEPS.length - 1 ? "Explore the map" : "Skip"; $("inext").focus(); }
+function showStep(i) { ii = i; const s = STEPS[i]; $("istep").textContent = `How it works · ${i + 1} of ${STEPS.length}`; [...$("idots").children].forEach((d, j) => d.classList.toggle("on", j <= i));
+  $("itxt").innerHTML = `<div class="txt">${s.a}<h1>${s.h}</h1><p>${s.p}</p></div>`; $("inext").textContent = i === STEPS.length - 1 ? "Show me the top case" : "Next"; $("iskip").textContent = i === STEPS.length - 1 ? "Explore the map" : "Skip"; $("inext").focus(); }
 function endIntro() { $("intro").classList.add("gone"); $("scrim").classList.add("gone"); localStorage.setItem("domino.seen", "1"); showDepth(); }
-$("inext").onclick = async () => { if (ii < STEPS.length - 1) return showStep(ii + 1); endIntro(); await loadState("south-carolina", { fitIt: false }); openDam("SCD01717"); };
+$("inext").onclick = async () => { if (ii < STEPS.length - 1) return showStep(ii + 1); endIntro(); const t = BS[0]; await loadState(N.overview.find((o) => o.state === t.state).slug, { fitIt: false }); openDam(t.dam); };
 $("iskip").onclick = endIntro;
 $("scrim").onclick = endIntro;
 $("replay").onclick = () => { $("intro").classList.remove("gone"); $("scrim").classList.remove("gone"); showStep(0); };
