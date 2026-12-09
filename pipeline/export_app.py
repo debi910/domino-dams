@@ -14,7 +14,7 @@ ROOT = pathlib.Path(__file__).resolve().parents[1]
 # only what the page shows or queries (keeps the largest state file small enough to load fast)
 DAM_FIELDS = ["id", "name", "state", "county", "river", "lat", "lon", "hazard", "hazard_rank", "condition",
               "release_af", "natural_lake_cap", "height_ft", "height_source", "embankment", "snap_quality", "snap_m",
-              "buildings_10km"]
+              "buildings_10km", "eap"]
 LINK_FIELDS = ["up_id", "dn_id", "river_km", "travel_h", "p_overwhelm", "checks", "placement",
                "peak_check", "qp_up_cms", "q_arrive_cms", "q_spill_dn_cms"]
 
@@ -53,6 +53,7 @@ def main(store=ROOT / "store/domino.rl", out=ROOT / "app/data"):
     overview = [dict(r) for r in db.execute((ROOT / "queries/tools/state_overview.cypher").read_text(), {"p": 0.5})]
     cons = (ROOT / "queries/consistency.cypher").read_text()
     under = [dict(r) for r in db.execute(cons, {"p": 0.5, "maxKm": 150})]
+    blind = [dict(r) for r in db.execute((ROOT / "queries/blind_spot.cypher").read_text(), {"p": 0.5, "maxKm": 150})]
     run = [r["r"] for r in db.execute("MATCH (r:Run) RETURN properties(r) AS r")][0]
     db.close()
     dams = [d for d in dams if d.get("id")]
@@ -93,12 +94,19 @@ def main(store=ROOT / "store/domino.rl", out=ROOT / "app/data"):
               "via_multi_hop_chain": sum(1 for u in under if u["hops"] > 1), "states": len(states),
               "tiers": {t: sum(1 for u in under if u["tier"] == t) for t in "ABC"},
               "states_with_flags": len({u["state"] for u in under}),
-              "states_with_tier_a": len({u["state"] for u in under if u["tier"] == "A"})}
+              "states_with_tier_a": len({u["state"] for u in under if u["tier"] == "A"}),
+              "blind_spot": {"dams": len(blind), "not_required": sum(1 for b in blind if b["eap"] == "Not Required"),
+                             "no_plan": sum(1 for b in blind if b["eap"] == "No"),
+                             "states": len({b["state"] for b in blind}), "high_dams_reached": len({b["reaches_high_dam"] for b in blind}),
+                             "buildings_below_reached": int(sum({b["reaches_high_dam"]: b["buildings_below_reached_dam"] or 0 for b in blind}.values())),
+                             "tiers": {t: sum(1 for b in blind if b["tier"] == t) for t in "ABC"}}}
+    for b in blind:
+        b["lat"], b["lon"] = by[b["dam"]]["lat"], by[b["dam"]]["lon"]
     import csv  # the audit result as a flat file for reviewers
     with open(ROOT / "eval/results/national_consistency.csv", "w", newline="") as fh:
         w = csv.DictWriter(fh, fieldnames=[k for k in under[0] if k not in ("lat", "lon")], extrasaction="ignore")
         w.writeheader(); [w.writerow({**u, "chain": json.dumps(u["chain"])}) for u in under]
-    (out / "national.json").write_text(json.dumps({"totals": totals, "overview": overview, "under_rated": under, "run": run},
+    (out / "national.json").write_text(json.dumps({"totals": totals, "overview": overview, "under_rated": under, "blind_spot": blind, "run": run},
                                                   separators=(",", ":"), default=str))
     for f in [out / "dams_us.json"]:  # no longer used by the page
         f.unlink(missing_ok=True)
