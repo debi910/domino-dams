@@ -113,8 +113,8 @@ window.renderAt = (t) => {
   cols.instanceMatrix.needsUpdate = true;
   let html;
   if (t < T.links) html = `<div class="k">US National Inventory of Dams</div><div class="big">${n(91455 * ease(t / 5))}</div><div class="sub">dams, each given a hazard class for its <em>own</em> failure, <b>as if no other dam existed.</b></div>`;
-  else if (t < T.flags) html = `<div class="k">Domino · a graph in Relate</div><div class="big">${n(74285 * ease((t - T.links - 0.5) / 6))}</div><div class="sub">river links, each dam joined to the next dam downstream on the NHDPlus river network. One <b>.rl</b> file.</div>`;
-  else { const k = ease((t - T.flags - 0.5) / 4); html = `<div class="k">The audit · one Cypher query</div><div class="big"><em>${n(608 * k)}</em></div><div class="sub">dams in <b>45 states</b> rated below a dam they could topple.</div><div id="tiers" style="opacity:${ease((t - T.flags - 4) / 1)}"><div>Tier A <b>103</b></div><div>Tier B <b>180</b></div><div>Tier C <b>325</b></div></div>`; }
+  else if (t < T.flags) html = `<div class="k">Domino · a graph in Relate</div><div class="big">${n(69249 * ease((t - T.links - 0.5) / 6))}</div><div class="sub">river links, each dam joined to the next dam downstream on the NHDPlus river network. One <b>.rl</b> file.</div>`;
+  else { const k = ease((t - T.flags - 0.5) / 4); html = `<div class="k">The audit · one Cypher query</div><div class="big"><em>${n(579 * k)}</em></div><div class="sub">dams in <b>45 states</b> rated below a dam they could topple.</div><div id="tiers" style="opacity:${ease((t - T.flags - 4) / 1)}"><div>Tier A <b>104</b></div><div>Tier B <b>170</b></div><div>Tier C <b>305</b></div></div>`; }
   const fade = Math.min(ease((t - 0.3) / 0.8), [T.links, T.flags].some((x) => t > x - 0.6 && t < x) ? 0 : 1, [T.links, T.flags].some((x) => t >= x && t < x + 0.6) ? ease((t - Math.max(...[T.links, T.flags].filter((x) => x <= t))) / 0.6) : 1);
   txt.innerHTML = html; txt.style.opacity = fade;
   R.render(S, cam); return true;

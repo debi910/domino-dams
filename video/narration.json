@@ -3,7 +3,7 @@
   "lines": [
     {
       "id": "01-hook",
-      "text": "October 2015. A flood hits South Carolina. On Twelve Mile Creek, Barr Lake Dam fails. Its water takes out Gibson's Pond, then Lexington Old Mill Pond. Three dams. One chain. A state study had warned about exactly this, fifteen years earlier."
+      "text": "October 2015, South Carolina. Barr Lake Dam fails, and its flood takes out the two dams below it. A state study had warned about exactly this chain, fifteen years earlier."
     },
     {
       "id": "02-gap",
@@ -11,15 +11,15 @@
     },
     {
       "id": "03-graph",
-      "text": "Domino turns that inventory into a graph. Dams are snapped to the national river network and linked to the next dam downstream. Sixty-nine thousand links, stored in Relate, an embedded graph database, as one file."
+      "text": "Domino puts every dam on the national river network and links it to the next dam down. Sixty-nine thousand links, in one Relate file."
     },
     {
       "id": "04-cascade",
-      "text": "The app opens on the 2015 cascade. One Cypher query walks the river and finds the same chain the state predicted."
+      "text": "Pick a dam, and one Cypher query walks the river. Here it finds the same Twelve Mile Creek chain the state predicted."
     },
     {
       "id": "05-national",
-      "text": "Run across the country, it flags five hundred and seventy-nine dams in forty-five states, each rated below a dam it could topple. Evidence tiers put the strongest hundred and four first."
+      "text": "Across the country, a hundred and ninety-two of these dams can topple a high hazard dam, and have no emergency plan on file. FEMA says high hazard dams should have one. A low hazard dam needs none. So if it fails first, no plan starts the warning."
     },
     {
       "id": "06-live",
@@ -27,11 +27,21 @@
     },
     {
       "id": "07-agent",
-      "text": "The same store is served over MCP, so an AI agent can ask what happens if a dam fails. The agent explains. The graph computes."
+      "text": "Ask the agent who must be warned. It walks the chain with Domino's tools, and then code re-checks every dam and number it names. No key needed, or bring your own."
     },
     {
       "id": "08-close",
-      "text": "And we say what didn't work. Our breach physics was no better than distance alone, so we rank by evidence, not by a model we can't defend. Domino. Because dams don't fail alone."
+      "text": "And we say what didn't work. Our breach physics, and a pre-registered storm test, did not beat plain distance. So we rank by evidence. Domino. Because dams don't fail alone."
     }
+  ],
+  "order": [
+    "01-hook",
+    "02-gap",
+    "03-graph",
+    "05-national",
+    "04-cascade",
+    "06-live",
+    "07-agent",
+    "08-close"
   ]
 }

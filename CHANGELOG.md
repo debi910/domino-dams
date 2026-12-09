@@ -1,5 +1,16 @@
 # Changelog
 
+## 2026-12-09 (late night, IST): "who must be warned" agent in the app
+- New Agent tab (app/agent.js). Three modes, none needs a paid key from us: recorded AI runs (Claude Opus 5.5 in Claude Code over the Domino MCP server; raw logs in examples/warning_runs/) whose every tool call is re-run live in Relate-WASM; Guided (fixed steps in code, no AI); and Your own key (Anthropic, OpenAI, Gemini, or any OpenAI-compatible endpoint such as Ollama), with the key kept in the browser.
+- Checker: code re-runs what_if and verifies every claimed dam, hazard, plan status, km, building count, county list, the first plan in the chain, completeness, and every NID id in the text.
+- MCP: new blind_spot tool; what_if now returns plan status and county (queries/tools/).
+- Tests: tests/app/parity.mjs checks the app's agent Cypher equals queries/tools; tests/app/agent_e2e.js (with tests/app/mock_llm.py) runs all modes and proves the Checker catches a planted wrong number.
+
+## 2026-12-09 (night, IST): blind-spot view in the app
+- App opens on a new "No plan" view: 192 dams that could topple a High-hazard dam and have no Emergency Action Plan on file in NID, with totals, FEMA source line, tier filter and a top-case button (Brockton Reservoir Dam -> Waldo Lake Dam).
+- In a state, the same blind-spot Cypher runs live in Relate-WASM; tests/app/parity.mjs now checks browser 192 == store 192 as well as 579 == 579.
+- Dam card shows the plan status and a blind-spot note when it applies; intro has a fourth step on the blind spot.
+
 ## 2026-12-08 (IST)
 - Repo scaffold: pipeline/, data/, store/, eval/, app/. Apache-2.0 license (same as Relate).
 - `pipeline/fetch_nhd.sh` + `pipeline/nhd_network.py`: NHDPlus V2.1 river network for VPU 04 (Michigan, 107,692 flowlines) and VPU 03N (South Carolina, 136,181 flowlines) from the EPA public bucket, with EROM mean-annual flow and velocity per reach.
@@ -97,3 +108,5 @@
 - Agent benchmark (eval/agent_benchmark/, pre-registered): Domino MCP agent 100 vs raw-files agent 88.3 (pre-set 30-point gap not met); 4 runs each: Domino agents agree on 20/20 answers, raw-file agents on 17/20 (pre-set 20-point gap not met, 15).
 - Bug found by the benchmark agents: 5,993 dams the NID lists on a tributary ("Tr-X") were snapped onto river X itself. `domino/snap.py` now excludes flowlines named X for such dams (spelling-tolerant; tests/test_snap_tributary.py); 6,442 dams re-placed, 1,135 left unplaced.
 - Rebuilt national graph, exposure, store, app data, evaluation: 69,249 links (was 74,285), 16,840 rating gaps (16,371), 579 flags (608; 57 multi-hop, was 61), tiers A 104 / B 170 / C 305 (103 / 180 / 325), buildings 198,608 over 433 reached dams. Graph-lift OR 3.6, p = 0.006 (3.8, 0.003). Held-out storms re-scored: breach 0.37 vs distance 0.82 (0.52 vs 0.87). Twelve Mile Creek what-if now also reaches Wilbur and Marge Corley Dam (Low), which held in 2015.
+- Late 2026-12-08: video re-rendered after the snapping fix (nation scene 69,249 links / 579 flags / tiers 104-170-305; agent scene adds Corley Dam; close scene held-out AUC 0.37 vs 0.82, marked as re-scored). App footage re-recorded on the rebuilt data. Gallery images re-rendered with the same numbers and fresh app screenshots.
+- 2026-12-09 night: multi-storm replication of the graph-lift test, pre-registered (eval/PREREG_storms.md, 7f88632) before any list was read: did not pass (eval/results/STORMS.md). New finding, the emergency-plan blind spot (queries/blind_spot.cypher, asserted in smoke.sh): 192 of the 328 flagged dams whose chain reaches a High-hazard dam have no Emergency Action Plan on file in NID (113 marked Not Required), 37 states, 149 High-hazard dams reached, 60,153 buildings below them. FEMA P-2181 fact sheet 2.3: each high or significant hazard dam should have an EAP.

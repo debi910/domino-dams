@@ -10,6 +10,44 @@ The U.S. National Inventory of Dams (NID), however, records each dam's hazard cl
 
 A flag is a reason for an engineer to look. It is not a finding that a rating is wrong.
 
+## The blind spot: no one is set to warn the people below
+
+An Emergency Action Plan (EAP) is the document that says who the dam owner calls, and who gets evacuated, when a dam starts to fail. FEMA's guidance says "Each high hazard potential or significant hazard potential dam should have an EAP" ([FEMA P-2181, fact sheet 2.3 "Dams and Reservoirs", March 2022](https://www.fema.gov/sites/default/files/documents/fema_p-2181-fact-sheet-2-3-dams-and-reservoirs.pdf), citing FEMA P-64). A Low-hazard dam needs none, because its own failure is rated harmless. NID records each dam's plan as Yes, No, or NR, "Not Required by submitting agency" (NID data dictionary).
+
+So a Low-hazard dam that can take down a High-hazard dam below it is a dam whose failure starts a disaster that no plan covers. The plan of the High-hazard dam is written for that dam failing, not for a flood wave arriving from upstream. Finding these dams needs the river graph: the plan field is on one dam, the danger is on another, and the link between them is a chain of river reaches.
+
+| From the national store (`queries/blind_spot.cypher`, asserted in `scripts/smoke.sh`) | |
+|---|---|
+| **Dams that could topple a High-hazard dam and have no EAP on file in NID** | **192**, in 37 states (113 marked "Not Required", 79 "No"; 155 rated Low, 37 Significant) |
+| …by strength of evidence | tier A 33 · B 70 · C 89 (same tiers as the audit below) |
+| High-hazard dams they reach | 149, with 60,153 buildings beside the 10 km of river below them |
+| …of which the High-hazard dam itself has no plan on file either | 29 of the 149 (23 "No", 6 "Not Required"), reached by 31 of the 192 |
+
+Examples: **Brockton Reservoir Dam (MA00786)**, Significant, no EAP, 1.4 km above **Waldo Lake Dam (MA00426)**, High, 3,482 buildings below (tier A). **New Camp Site Dam (NJ00412)**, Low, plan "Not Required", 1.9 km above **Clementon Lake Dam (NJ00410)**, High, 2,263 buildings (tier A). **Braemar Lake Dam (MI00694)**, Low, plan "Not Required", reaches **Linden Mill Dam (MI00062)**, High, through Holly and Fenton dams over 24.3 km: three failures away, so no single-dam rating sees it.
+
+"No plan on file" is what NID records. Plans can exist that a state did not report, and this is not a legal finding. Full list: [`eval/results/blind_spot.csv`](eval/results/blind_spot.csv).
+
+## Who must be warned? (the agent)
+
+The app's **Agent** tab answers "if this dam failed, who must be warned?" and then proves its answer:
+
+- **Recorded AI runs (no key):** Claude Opus 5.5 in a Claude Code session answered three questions using the Domino MCP tools; the raw tool logs are in [`examples/warning_runs/`](examples/warning_runs/). The page re-runs every tool call live in Relate-WASM, not as a playback.
+- **Guided (no AI):** the same steps written in code, for any dam you pick.
+- **Your own key:** Anthropic, OpenAI, Google Gemini, or any OpenAI-compatible endpoint (Ollama, LM Studio, OpenRouter). The key goes from your browser straight to that provider; nothing in this repo or the hosting needs a key.
+- **The Checker** is code, not a model. It re-runs the graph and checks every dam the answer names, its hazard class, plan status, river km and building count, the counties to warn, the first plan in the chain, that no dam in the chain was left out, and that every NID id in the text exists. `tests/app/agent_e2e.js` plants a wrong building count in a fake model's answer and the Checker catches it.
+
+To use the tools from your own AI client, register `scripts/domino_mcp.py` (stdio) with it. The repo's `.mcp.json` already does this for Claude Code. Formats for other clients, using an absolute path to the clone (check your client's docs if its format has changed):
+
+| Client | Where | Entry |
+|---|---|---|
+| Claude Desktop | `claude_desktop_config.json` | `"mcpServers": {"domino-tools": {"command": "python3", "args": ["/path/domino-dams/scripts/domino_mcp.py"]}}` |
+| Cursor | `.cursor/mcp.json` | same `mcpServers` entry |
+| Gemini CLI | `~/.gemini/settings.json` | same `mcpServers` entry |
+| VS Code (Copilot agent mode) | `.vscode/mcp.json` | `"servers": {"domino-tools": {"type": "stdio", "command": "python3", "args": ["/path/domino-dams/scripts/domino_mcp.py"]}}` |
+| OpenAI Codex CLI | `~/.codex/config.toml` | `[mcp_servers.domino-tools]` with `command = "python3"` and `args = ["/path/domino-dams/scripts/domino_mcp.py"]` |
+
+The server needs `pip install -r requirements.txt` (the `relate` Python package) and reads `store/domino.rl`.
+
 ## What it finds (NID snapshot 2026-12-08, lower 48)
 
 | | |
@@ -65,7 +103,7 @@ Same model (Claude Opus 5.5), same 20 questions, same budget. Agent A had only D
 
 - **Not supported:** our pre-set claim that A would score 30+ points higher (gap 11.7), and that B's runs would agree on 20+ points fewer questions (gap 15). A strong model rebuilt a usable dam-to-river graph from raw files in under 3 minutes.
 - **Supported:** A's runs agreed on every answer; B's basin-wide answers moved between runs (one upstream count came back 194, 261, 189, 195), because each run invented its own snapping rules.
-- **The benchmark found a real bug, now fixed.** Two of A's runs flagged that the graph's answers to two questions looked like placement errors: dams the NID lists on a *tributary* ("Tr-Saluda River") had been snapped onto the main river itself. 5,993 dams had this pattern. `domino/snap.py` now keeps tributary dams off the river they name (spelling-tolerant, unit-tested), and every number in this README is from the rebuilt store (before: 74,285 links, 608 flags). Answer keys built from the old graph are kept as they were; RESULTS.md explains which two answers the fix changes.
+- **The benchmark found a real bug, now fixed.** Two of A's runs flagged that the graph's answers to two questions looked like placement errors: dams the NID lists on a *tributary* ("Tr-Saluda River") had been snapped onto the main river itself. 5,993 dams had this pattern. `domino/snap.py` now keeps tributary dams off the river they name (spelling-tolerant, unit-tested), and every number in this README is from the rebuilt store (before: 74,285 links, 608 flags). The original answer key is kept as it was. Re-keyed on the rebuilt store, four answers change, and the raw-file runs score 87.5-97.5 against the old-graph Domino answers' 90.8 ([RESULTS.md](eval/agent_benchmark/RESULTS.md)): independent snapping caught errors in ours.
 
 So we do not claim the graph makes an agent more accurate. It makes agents give the same, checkable answer every time, from a graph anyone can query and correct.
 
@@ -79,6 +117,8 @@ So we do not claim the graph makes an agent more accurate. It makes agents give 
 | Unit tests + CI (checksum-verified Relate CLI, smoke test of the committed store) | CI green |
 
 ## What did not work (reported, not hidden)
+
+**Multi-storm replication of the graph test failed.** We pre-registered ([`eval/PREREG_storms.md`](eval/PREREG_storms.md), committed before any failure list was read) a replication of the river-graph test on other storms with many dam failures. Only two events met the inclusion rule (Hurricane Matthew 2016 in North Carolina, 14 dams matched to NID; Burlington County NJ 2004, 7). Pooled, dams downstream on the graph co-failed with an odds ratio of 1.8 (p 0.19), short of the pre-set 2.0 with p < 0.05; none of the three hypotheses passed ([`eval/results/STORMS.md`](eval/results/STORMS.md)). So we do not claim the graph predicts cascades; the blind spot above is a records gap, and needs no prediction.
 
 The numbers in this section come from the South Carolina events.
 
@@ -104,12 +144,13 @@ The held-out storms were first scored once (breach 0.52, distance 0.87); the row
 
 **The audit is a Cypher query.** The FEMA P-333 rule, applied transitively, is a variable-length `FLOWS_TO*1..10` match. It uses `all()` over every hop's screen result and `reduce()` over river distance (`queries/consistency.cypher`, about 30 s on the national store). The graph checks walk up to 500 `DOWNSTREAM` reaches per link.
 
-**Agent tools (MCP).** `.mcp.json` registers two servers:
+**Agent tools (MCP).** `.mcp.json` registers two servers (other clients: see *Who must be warned?*):
 - `domino` is `relate serve --read-only --mcp stdio`. It offers `read_cypher` and `get_schema` on the national store.
 - `domino-tools` is `scripts/domino_mcp.py`. Its fixed, read-only tools run the exact queries in `queries/tools/`:
   - `find_dam`
   - `what_if`: which dams could follow this one, with the buildings below each
   - `worst_chains`: a state's under-rated dams, most buildings first
+  - `blind_spot`: a state's dams with no EAP on file whose chain reaches a High-hazard dam
   - `explain_dam`: every NID field and screen number behind a flag, plus build provenance
   - `state_overview`
   - `read_cypher`
@@ -118,7 +159,7 @@ The held-out storms were first scored once (breach 0.52, distance 0.87); the row
 
 [`examples/agent_session.md`](examples/agent_session.md) shows a Claude agent answering four dam-safety questions against the national store with only the `domino-tools` MCP server; every call and its full result is in [`examples/agent_transcript.jsonl`](examples/agent_transcript.jsonl). It recovered the 2015 Twelve Mile Creek cascade from `what_if` and flagged its own evidence as weak (tier C, volume-only). Bring your own LLM key; none is in this repo.
 
-**Browser (WASM).** `app/` paints the national list of 579 flags (precomputed on the store by `queries/consistency.cypher`, sorted by evidence tier) in under a second, then loads Relate-WASM in the background and adds 3D terrain, columns and the NHDPlus rivers. A three-card introduction ends on the documented Twelve Mile Creek 2015 cascade. Pick a state and the page loads its dams and links (plus the out-of-state dams its chains reach) into Relate-WASM, draws the state's Census outline, and runs the same audit Cypher live, showing the query and its time in milliseconds. Click any dam for a "what if it failed?" card, which runs the `what_if` Cypher live. The Cypher console is read-only and comes with example queries.
+**Browser (WASM).** `app/` opens on the 192-dam blind spot, then the national list of 579 flags (precomputed on the store by `queries/consistency.cypher`, sorted by evidence tier) in under a second, then loads Relate-WASM in the background and adds 3D terrain, columns and the NHDPlus rivers. A three-card introduction ends on the documented Twelve Mile Creek 2015 cascade. Pick a state and the page loads its dams and links (plus the out-of-state dams its chains reach) into Relate-WASM, draws the state's Census outline, and runs the same audit Cypher live, showing the query and its time in milliseconds. Click any dam for a "what if it failed?" card, which runs the `what_if` Cypher live. The Cypher console is read-only and comes with example queries.
 
 **CLI check.** `bash scripts/smoke.sh` takes 1–2 minutes and asserts every headline number: graph size, 69,249 links, 16,840 rating gaps, all 59,897 re-walked links consistent, the Tittabawassee and Twelve Mile Creek chains, and the 579 audit result (104 tier A). It exits non-zero on any mismatch, and CI runs it on every push. `node tests/app/parity.mjs` loads all 48 state files into Relate-WASM and checks that the browser audit gives the same 579.
 
@@ -149,7 +190,8 @@ The held-out storms were first scored once (breach 0.52, distance 0.87); the row
 # relate CLI v1.5.0 (release binary; CI checks its sha256):
 #   curl -sSfL -o relate https://github.com/relatedb/relate/releases/download/v1.5.0/relate-linux-amd64 && chmod +x relate
 bash scripts/smoke.sh                                   # needs only the relate CLI
-node tests/app/parity.mjs                               # browser audit == store audit
+node tests/app/parity.mjs                               # browser audit == store audit (579 and 192)
+python3 -m http.server 8765 -d app & python3 tests/app/mock_llm.py & node tests/app/agent_e2e.js   # agent + Checker, no real key
 pip install -r requirements.txt && python -m pytest -q tests
 bash pipeline/fetch_nhd_all.sh raw/nhdall               # ~3 GB, EPA public bucket
 for v in 01 02 03N 03S 03W 04 05 06 07 08 09 10L 10U 11 12 13 14 15 16 17 18; do
@@ -184,7 +226,7 @@ Known limits:
 - Today's NID ratings differ from those at the time of past failures: several 2015 SC dams were re-rated High afterwards.
 
 ## AI tools used
-Claude (Anthropic), via Claude Code, wrote most of the code and docs under Debi's direction. Three independent Claude reviewers (software engineer, dam-safety engineer, hackathon judge) critiqued the build. Their findings, such as a height-loader bug and flood-room artefacts, were fixed and are logged in the CHANGELOG. Every number comes from the committed code and data.
+Claude (Anthropic), via Claude Code, wrote most of the code and docs under Debi's direction. The recorded agent runs in the app were made by Claude Opus 5.5 in Claude Code calling the Domino MCP server; no paid API is called by the app or the repo. Three independent Claude reviewers (software engineer, dam-safety engineer, hackathon judge) critiqued the build. Their findings, such as a height-loader bug and flood-room artefacts, were fixed and are logged in the CHANGELOG. Every number comes from the committed code and data.
 
 ## License
 Apache-2.0. Vendored: Relate-WASM (Apache-2.0), MapLibre GL JS (BSD-3-Clause), Fraunces and IBM Plex fonts (SIL OFL 1.1). Terrain: Mapzen/AWS Terrain Tiles. Map tiles © OpenStreetMap contributors. State outlines: US Census Bureau via us-atlas (ISC). Building footprints © Overture Maps Foundation and contributors.
