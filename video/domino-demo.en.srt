@@ -1,103 +1,95 @@
 1
-00:00:01,000 --> 00:00:02,017
-October 2015.
+00:00:01,000 --> 00:00:03,258
+October 2015, South Carolina.
 
 2
-00:00:02,067 --> 00:00:04,315
-A flood hits South Carolina.
+00:00:03,258 --> 00:00:08,477
+Barr Lake Dam fails, and its flood takes out the two dams below it.
 
 3
-00:00:04,365 --> 00:00:07,761
-On Twelve Mile Creek, Barr Lake Dam fails.
+00:00:08,477 --> 00:00:14,162
+A state study had warned about exactly this chain, fifteen years earlier.
 
 4
-00:00:07,811 --> 00:00:13,014
-Its water takes out Gibson's Pond, then Lexington Old Mill Pond.
-
-5
-00:00:13,064 --> 00:00:13,916
-Three dams.
-
-6
-00:00:13,966 --> 00:00:14,737
-One chain.
-
-7
-00:00:14,787 --> 00:00:20,235
-A state study had warned about exactly this, fifteen years earlier.
-
-8
-00:00:21,800 --> 00:00:30,224
+00:00:15,300 --> 00:00:23,774
 Yet the National Inventory of Dams rates all ninety-one thousand US dams one at a time, as if no other dam existed.
 
-9
-00:00:30,274 --> 00:00:36,193
+5
+00:00:23,774 --> 00:00:29,742
 A dam rated low hazard can sit right above a high hazard dam it could knock down.
 
+6
+00:00:30,300 --> 00:00:36,290
+Domino puts every dam on the national river network and links it to the next dam down.
+
+7
+00:00:36,290 --> 00:00:39,494
+Sixty-nine thousand links, in one Relate file.
+
+8
+00:00:41,399 --> 00:00:50,290
+Across the country, a hundred and ninety-two of these dams can topple a high hazard dam, and have no emergency plan on file.
+
+9
+00:00:50,290 --> 00:00:53,372
+FEMA says high hazard dams should have one.
+
 10
-00:00:36,800 --> 00:00:39,648
-Domino turns that inventory into a graph.
+00:00:53,372 --> 00:00:55,380
+A low hazard dam needs none.
 
 11
-00:00:39,698 --> 00:00:45,655
-Dams are snapped to the national river network and linked to the next dam downstream.
+00:00:55,380 --> 00:00:58,893
+So if it fails first, no plan starts the warning.
 
 12
-00:00:45,705 --> 00:00:51,662
-Sixty-nine thousand links, stored in Relate, an embedded graph database, as one file.
+00:01:00,633 --> 00:01:03,913
+Pick a dam, and one Cypher query walks the river.
 
 13
-00:00:52,200 --> 00:01:01,001
-Run across the country, it flags five hundred and seventy-nine dams in forty-five states, each rated below a dam it could topple.
+00:01:03,913 --> 00:01:08,398
+Here it finds the same Twelve Mile Creek chain the state predicted.
 
 14
-00:01:01,051 --> 00:01:04,843
-Evidence tiers put the strongest hundred and four first.
-
-15
-00:01:06,100 --> 00:01:08,764
-The app opens on the 2015 cascade.
-
-16
-00:01:08,814 --> 00:01:14,989
-One Cypher query walks the river and finds the same chain the state predicted.
-
-17
-00:01:16,333 --> 00:01:17,998
+00:01:11,533 --> 00:01:13,248
 Nothing is pre-recorded.
 
-18
-00:01:18,048 --> 00:01:21,356
+15
+00:01:13,248 --> 00:01:16,606
 Relate runs inside your browser as WebAssembly.
 
-19
-00:01:21,406 --> 00:01:25,286
+16
+00:01:16,606 --> 00:01:20,535
 Edit the query, run it again, and see how long it took.
 
+17
+00:01:23,333 --> 00:01:25,731
+Ask the agent who must be warned.
+
+18
+00:01:25,731 --> 00:01:32,561
+It walks the chain with Domino's tools, and then code re-checks every dam and number it names.
+
+19
+00:01:32,561 --> 00:01:34,959
+No key needed, or bring your own.
+
 20
-00:01:27,100 --> 00:01:33,930
-The same store is served over MCP, so an AI agent can ask what happens if a dam fails.
-
-21
-00:01:33,980 --> 00:01:35,450
-The agent explains.
-
-22
-00:01:35,500 --> 00:01:36,970
-The graph computes.
-
-23
-00:01:37,800 --> 00:01:39,731
+00:01:38,566 --> 00:01:40,545
 And we say what didn't work.
 
-24
-00:01:39,781 --> 00:01:47,442
-Our breach physics was no better than distance alone, so we rank by evidence, not by a model we can't defend.
+21
+00:01:40,545 --> 00:01:46,271
+Our breach physics, and a pre-registered storm test, did not beat plain distance.
 
-25
-00:01:47,492 --> 00:01:47,937
+22
+00:01:46,271 --> 00:01:47,897
+So we rank by evidence.
+
+23
+00:01:47,897 --> 00:01:48,392
 Domino.
 
-26
-00:01:47,987 --> 00:01:50,059
+24
+00:01:48,392 --> 00:01:50,513
 Because dams don't fail alone.
