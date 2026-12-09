@@ -1,0 +1,158 @@
+{
+ "recorded_by": "Claude Opus 5.5 (claude-opus-5-5) in a Claude Code session, calling the Domino MCP server (scripts/domino_mcp.py) on the full store, 9 Dec 2026. Raw tool log: examples/warning_runs/",
+ "runs": [
+  {
+   "id": "brockton",
+   "question": "Brockton Reservoir Dam in Massachusetts has no emergency plan on file. If it failed, who must be warned?",
+   "log": "r1.jsonl",
+   "state": "Massachusetts",
+   "steps": [
+    {
+     "say": "Find the dam's NID id.",
+     "tool": "find_dam",
+     "args": {
+      "name": "Brockton Reservoir",
+      "state": "Massachusetts"
+     }
+    },
+    {
+     "say": "Walk the screened failure chain below it, with each dam's hazard class, plan status and county.",
+     "tool": "what_if",
+     "args": {
+      "dam_id": "MA00786"
+     }
+    }
+   ],
+   "answer": "If **Brockton Reservoir Dam** (MA00786, Significant, Norfolk County) failed, the screen says three dams below could follow within 2.4 km of river, all in Plymouth County:\n\n1. **Waldo Lake Dam** (MA00426), High hazard, 1.4 km, plan on file, 3,482 buildings beside the 10 km of river below it.\n2. **Upper Porter Pond Dam** (MA00425), Significant, 2.0 km, plan on file, 3,602 buildings.\n3. **Lower Porter Pond Dam** (MA00424), Significant, 2.4 km, plan on file, 3,654 buildings.\n\n**Who must be warned:** the owners of all three dams, Plymouth County and Norfolk County emergency management, and people along the river below Brockton (3,332 buildings in its first 10 km).\n\n**The gap:** NID records no Emergency Action Plan for Brockton. The first plan in the chain is Waldo Lake's, written for Waldo Lake failing, not for a flood arriving from 1.4 km upstream. Building counts overlap along the same river, so they are not added up.",
+   "claims": {
+    "start": "MA00786",
+    "start_eap": "No",
+    "warn": [
+     {
+      "id": "MA00426",
+      "hazard": "High",
+      "eap": "Yes",
+      "km": 1.36,
+      "buildings": 3482
+     },
+     {
+      "id": "MA00425",
+      "hazard": "Significant",
+      "eap": "Yes",
+      "km": 1.97,
+      "buildings": 3602
+     },
+     {
+      "id": "MA00424",
+      "hazard": "Significant",
+      "eap": "Yes",
+      "km": 2.38,
+      "buildings": 3654
+     }
+    ],
+    "counties": [
+     "Norfolk",
+     "Plymouth"
+    ],
+    "first_plan": "MA00426"
+   }
+  },
+  {
+   "id": "newjersey",
+   "question": "Which New Jersey dams could topple a High-hazard dam and have no emergency plan? For the strongest case, who must be warned?",
+   "log": "r2.jsonl",
+   "state": "New Jersey",
+   "steps": [
+    {
+     "say": "List the state's blind-spot dams, strongest evidence first.",
+     "tool": "blind_spot",
+     "args": {
+      "state": "New Jersey",
+      "limit": 10
+     }
+    },
+    {
+     "say": "The top tier-A case is New Camp Site Dam. Walk its chain.",
+     "tool": "what_if",
+     "args": {
+      "dam_id": "NJ00412"
+     }
+    }
+   ],
+   "answer": "Nine New Jersey dams are in the blind spot. All nine are Low hazard with an Emergency Action Plan marked **not required** in NID, and each could reach a High-hazard dam: two in tier A (New Camp Site NJ00412, Lahaway Plantation NJ00456), four in tier B, three in tier C.\n\nThe strongest case is **New Camp Site Dam** (NJ00412, Low, Camden County). If it failed, the screen says one dam below could follow:\n\n1. **Clementon Lake Dam** (NJ00410), High hazard, 1.9 km, plan on file, 2,263 buildings beside the 10 km of river below it.\n\n**Who must be warned:** the owner of Clementon Lake Dam, Camden County emergency management, and people along the river below New Camp Site (2,135 buildings in its first 10 km).\n\n**The gap:** the only plan in this chain is Clementon Lake's. Nothing on record starts a warning when New Camp Site fails 1.9 km upstream.",
+   "claims": {
+    "start": "NJ00412",
+    "start_eap": "Not Required",
+    "warn": [
+     {
+      "id": "NJ00410",
+      "hazard": "High",
+      "eap": "Yes",
+      "km": 1.93,
+      "buildings": 2263
+     }
+    ],
+    "counties": [
+     "Camden"
+    ],
+    "first_plan": "NJ00410"
+   }
+  },
+  {
+   "id": "braemar",
+   "question": "Braemar Lake Dam in Michigan is rated Low. If it failed, who must be warned, and how far could it go?",
+   "log": "r3.jsonl",
+   "state": "Michigan",
+   "steps": [
+    {
+     "say": "Find the dam's NID id.",
+     "tool": "find_dam",
+     "args": {
+      "name": "Braemar",
+      "state": "Michigan"
+     }
+    },
+    {
+     "say": "Walk the screened failure chain below it.",
+     "tool": "what_if",
+     "args": {
+      "dam_id": "MI00694"
+     }
+    }
+   ],
+   "answer": "If **Braemar Lake Dam** (MI00694, Low, Oakland County) failed, the screen says three dams could follow in a chain over 24.3 km of river, crossing into Genesee County:\n\n1. **Holly Dam** (MI00253), Significant, 6.0 km, plan on file, 1,467 buildings beside the 10 km below it.\n2. **Fenton Water Dam** (MI00058), Significant, 15.1 km, plan on file, 1,802 buildings.\n3. **Linden Mill Dam** (MI00062), High hazard, 24.3 km, plan on file, 787 buildings.\n\n**Who must be warned:** the owners of all three dams, Oakland County and Genesee County emergency management, and people along the river below Braemar (867 buildings in its first 10 km).\n\n**The gap:** Braemar's plan is marked not required. The first plan in the chain is Holly Dam's, 6 km down. The High-hazard dam at the end is three failures away, so a rating that looks only at Braemar's own flood misses it.",
+   "claims": {
+    "start": "MI00694",
+    "start_eap": "Not Required",
+    "warn": [
+     {
+      "id": "MI00253",
+      "hazard": "Significant",
+      "eap": "Yes",
+      "km": 6.0,
+      "buildings": 1467
+     },
+     {
+      "id": "MI00058",
+      "hazard": "Significant",
+      "eap": "Yes",
+      "km": 15.14,
+      "buildings": 1802
+     },
+     {
+      "id": "MI00062",
+      "hazard": "High",
+      "eap": "Yes",
+      "km": 24.34,
+      "buildings": 787
+     }
+    ],
+    "counties": [
+     "Oakland",
+     "Genesee"
+    ],
+    "first_plan": "MI00253"
+   }
+  }
+ ]
+}

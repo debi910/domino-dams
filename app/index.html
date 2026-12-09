@@ -217,7 +217,7 @@ a { color: var(--river); text-decoration: none; } a:hover { text-decoration: und
 <div class="bar">
   <div class="brand box"><svg class="logo" viewBox="0 0 34 32" aria-hidden="true"><rect x="3" y="6" width="6" height="20" rx="1.5" fill="#16202a"/><rect x="13" y="6" width="6" height="20" rx="1.5" fill="#16202a"/><rect x="23" y="6" width="6" height="20" rx="1.5" fill="#d9401f"/><line x1="0" y1="26.5" x2="34" y2="26.5" stroke="#cfc7b3"/></svg><b>Domino</b></div>
   <div class="crumbs box"><button id="home">United States</button><span class="sep">/</span><select class="state" id="state" aria-label="Choose a state"><option value="">Choose a state</option></select></div>
-  <div class="seg box" id="seg"><button data-mode="blind" class="on" title="Dams that could topple a High-hazard dam and have no emergency plan on file">No plan</button><button data-mode="flagged">Flagged</button><button data-mode="links">All links</button><button data-mode="cypher">Cypher</button></div>
+  <div class="seg box" id="seg"><button data-mode="blind" class="on" title="Dams that could topple a High-hazard dam and have no emergency plan on file">No plan</button><button data-mode="flagged">Flagged</button><button data-mode="links">All links</button><button data-mode="cypher">Cypher</button><button data-mode="agent" title="Who must be warned if a dam fails: an agent with a code Checker">Agent</button></div>
   <div class="spacer"></div>
   <div class="status box" id="status"><i></i><span id="stxt">loading Relate…</span></div>
   <button class="iconbtn box" id="replay" aria-label="How it works" title="How it works">?</button>
@@ -650,6 +650,8 @@ function closeDrawer() { flowOn = false; $("drawer").classList.remove("open"); m
 function seg(m) { $("seg").querySelectorAll("button").forEach((x) => x.classList.toggle("on", x.dataset.mode === m)); }
 $("seg").querySelectorAll("button").forEach((b) => b.onclick = async () => {
   const m = b.dataset.mode; seg(m);
+  if (m === "agent") { $("console").classList.add("hidden"); (await import("./agent.js")).open(); return; }
+  document.getElementById("agentpane")?.classList.add("hidden");
   if (m === "cypher") { $("console").classList.remove("hidden"); if (!state) await loadState("michigan"); return; }
   $("console").classList.add("hidden"); mode = m; limit = 150; tierF = ""; outline(state); if (m === "links" && !state) await loadState("michigan"); else render();
 });
@@ -687,8 +689,10 @@ ORDER BY event, dam`],
 MATCH ()-[f:FLOWS_TO]->() RETURN dams, count(f) AS links`]
 ];
 EX.forEach(([label, cy]) => { const b = document.createElement("button"); b.textContent = label; b.onclick = () => { $("q").value = cy; $("run").click(); }; $("ex").append(b); });
+window.domino = { N, esc, q: (c, p) => q(c, p), loadState, state: () => g?.state };
 function openConsole(cy) { $("q").value = cy; seg("cypher"); $("console").classList.remove("hidden"); $("run").click(); }
-addEventListener("keydown", (e) => { if (e.key === "Escape") { if (!$("intro").classList.contains("gone")) endIntro(); else if (!$("console").classList.contains("hidden")) { seg(mode); $("console").classList.add("hidden"); } else closeDrawer(); } });
+addEventListener("keydown", (e) => { if (e.key === "Escape") { if (!$("intro").classList.contains("gone")) endIntro(); else if (!$("console").classList.contains("hidden")) { seg(mode); $("console").classList.add("hidden"); }
+    else if (document.getElementById("agentpane") && !document.getElementById("agentpane").classList.contains("hidden")) { seg(mode); document.getElementById("agentpane").classList.add("hidden"); } else closeDrawer(); } });
 
 // ---------- three-card introduction (static, no camera moves) ----------
 const D = (cols) => `<svg viewBox="0 0 560 96" aria-hidden="true"><line x1="10" y1="88" x2="550" y2="88" stroke="#cfc7b3"/>${cols.map(([x, c, r = 0], i) => `<rect class="${r ? "falls" : ""}" style="--r:${r}deg;animation-delay:${300 + i * 180}ms" x="${x}" y="22" width="20" height="64" rx="3" fill="${c}"/>`).join("")}</svg>`;

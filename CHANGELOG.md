@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-09 (late night, IST): "who must be warned" agent in the app
+- New Agent tab (app/agent.js). Three modes, none needs a paid key from us: recorded AI runs (Claude Opus 5.5 in Claude Code over the Domino MCP server; raw logs in examples/warning_runs/) whose every tool call is re-run live in Relate-WASM; Guided (fixed steps in code, no AI); and Your own key (Anthropic, OpenAI, Gemini, or any OpenAI-compatible endpoint such as Ollama), with the key kept in the browser.
+- Checker: code re-runs what_if and verifies every claimed dam, hazard, plan status, km, building count, county list, the first plan in the chain, completeness, and every NID id in the text.
+- MCP: new blind_spot tool; what_if now returns plan status and county (queries/tools/).
+- Tests: tests/app/parity.mjs checks the app's agent Cypher equals queries/tools; tests/app/agent_e2e.js (with tests/app/mock_llm.py) runs all modes and proves the Checker catches a planted wrong number.
+
 ## 2026-12-09 (night, IST): blind-spot view in the app
 - App opens on a new "No plan" view: 192 dams that could topple a High-hazard dam and have no Emergency Action Plan on file in NID, with totals, FEMA source line, tier filter and a top-case button (Brockton Reservoir Dam -> Waldo Lake Dam).
 - In a state, the same blind-spot Cypher runs live in Relate-WASM; tests/app/parity.mjs now checks browser 192 == store 192 as well as 579 == 579.

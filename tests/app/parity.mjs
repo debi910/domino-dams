@@ -11,6 +11,13 @@ const AUDIT = html.match(/audit: `([\s\S]*?)`,/)[1];
 const BLIND = html.match(/blind: `([\s\S]*?)`,/)[1];
 const wantB = {}; for (const r of N.blind_spot) wantB[r.state] = (wantB[r.state] || 0) + 1;
 let total = 0, bad = 0, btotal = 0;
+// the agent's tool Cypher in app/agent.js must be the same text as queries/tools/*.cypher
+const agentSrc = fs.readFileSync(new URL("agent.js", root), "utf8");
+for (const t of ["what_if", "blind_spot"]) {
+  const file = fs.readFileSync(new URL(`../queries/tools/${t}.cypher`, root), "utf8").split("\n").filter((l) => !l.trimStart().startsWith("//")).join("\n").trim();
+  const app = agentSrc.match(new RegExp(`  ${t}: \`([\\s\\S]*?)\``))[1].trim();
+  if (file !== app) { bad++; console.log(`AGENT CYPHER DRIFT ${t}: app/agent.js differs from queries/tools/${t}.cypher`); }
+}
 for (const o of N.overview) {
   const g = JSON.parse(fs.readFileSync(new URL(`data/states/${o.slug}.json`, root)));
   const db = new RelateDb();
