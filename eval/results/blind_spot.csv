@@ -1,0 +1,193 @@
+state,dam,name,nid_hazard,eap,reaches_high_dam,reaches_name,reached_dam_eap,river_km,hops,chain,tier,buildings_below_reached_dam
+Massachusetts,MA00786,Brockton Reservoir Dam,Significant,No,MA00426,Waldo Lake Dam,Yes,1.359,1,"[""MA00786"", ""MA00426""]",A,3482.0
+New Jersey,NJ00412,New Camp Site Dam,Low,Not Required,NJ00410,Clementon Lake Dam,Yes,1.931,1,"[""NJ00412"", ""NJ00410""]",A,2263.0
+Rhode Island,RI03204,Indian Lake,Low,No,RI03201,Peace Dale Pond,Yes,3.283,1,"[""RI03204"", ""RI03201""]",A,1588.0
+Massachusetts,MA02787,Windle Pond Dam,Significant,No,MA00581,Pratts Pond Dam,Yes,1.108,1,"[""MA02787"", ""MA00581""]",A,1206.0
+North Carolina,NC04570,Snyder Dam,Low,No,NC00873,Holding Lake Dam,Yes,0.389,1,"[""NC04570"", ""NC00873""]",A,1046.0
+Michigan,MI00694,Braemar Lake Dam,Low,Not Required,MI00062,Linden Mill Dam,Yes,24.336,3,"[""MI00694"", ""MI00253"", ""MI00058"", ""MI00062""]",A,787.0
+North Carolina,NC02798,Pomona Quarry Dam Lower,Low,No,NC00695,Adams Lake Dam,Yes,3.132,1,"[""NC02798"", ""NC00695""]",A,740.0
+North Carolina,NC00632,Shephard Lake Dam,Low,No,NC00655,Hinson Lake Dam,Yes,7.17,1,"[""NC00632"", ""NC00655""]",A,585.0
+Washington,WA00091,Fawn Lake Dam,Low,Not Required,WA00114,Anderson Lake Dam,Yes,99.894,1,"[""WA00091"", ""WA00114""]",A,474.0
+Utah,UT00124,Grass Valley,Significant,No,UT00618,Baker,Yes,18.98,1,"[""UT00124"", ""UT00618""]",A,453.0
+Michigan,MI00392,Iron Lake Dam,Low,Not Required,MI00588,Atles Mill Dam,Yes,12.994,1,"[""MI00392"", ""MI00588""]",A,374.0
+Delaware,DE00023,Hudson Pond Dam,Low,Not Required,DE00085,Clendaniel Pond Dam,Not Required,3.591,1,"[""DE00023"", ""DE00085""]",A,259.0
+North Carolina,NC05040,Bill Millis Dam,Low,No,NC00179,Merry Hills Lake Dam,Yes,0.262,1,"[""NC05040"", ""NC00179""]",A,222.0
+Delaware,DE00029,Masseys Mill Pond Dam,Low,Not Required,DE00030,Garrisons Lake Dam,Yes,3.057,1,"[""DE00029"", ""DE00030""]",A,215.0
+Michigan,MI00043,Mckays Dam,Low,Not Required,MI00622,Shamrock Lake Dam,Yes,19.769,1,"[""MI00043"", ""MI00622""]",A,215.0
+North Carolina,NC01422,Glossen Lake Dam #3,Low,No,NC01395,Glossons Lake Dam #2,No,0.188,1,"[""NC01422"", ""NC01395""]",A,165.0
+New Jersey,NJ00456,Lahaway Plantation Dam,Low,Not Required,NJ00455,Prospertown Dam,Yes,1.699,1,"[""NJ00456"", ""NJ00455""]",A,158.0
+Colorado,CO00211,Upper Urad,Low,Not Required,CO00210,Lower Urad,Yes,3.58,1,"[""CO00211"", ""CO00210""]",A,122.0
+Arkansas,AR01217,Lake Coronado Dam,Significant,Not Required,AR01451,Balboa Lake Dam,Yes,7.784,1,"[""AR01217"", ""AR01451""]",A,110.0
+North Carolina,NC00948,Tull Millpond Dam,Low,No,NC00946,Kellys Pond Dam,No,23.494,1,"[""NC00948"", ""NC00946""]",A,104.0
+Wisconsin,WI00822,Lake Owen Outlet,Low,Not Required,WI00064,Drummond Mill Pond,Yes,5.671,1,"[""WI00822"", ""WI00064""]",A,64.0
+Colorado,CO00190,Upper Chinns,Low,Not Required,CO00191,Lower Chinns,Yes,0.42,1,"[""CO00190"", ""CO00191""]",A,61.0
+North Carolina,NC07876,Compton Lake Dam,Low,No,NC00773,Lake Orange Dam,Yes,4.041,1,"[""NC07876"", ""NC00773""]",A,58.0
+Minnesota,MN00611,Boulder Lake Main Dam,Low,Not Required,MN00612,Island Lake Main Dam,Yes,10.949,1,"[""MN00611"", ""MN00612""]",A,47.0
+Missouri,MO30355,Turkey Creek Dam #2,Low,No,MO30357,Brands Lake Dam,Yes,0.199,1,"[""MO30355"", ""MO30357""]",A,46.0
+Missouri,MO12101,Sielfleisch Dam,Significant,No,MO31276,Lake Lahweeno Dam,Yes,0.387,1,"[""MO12101"", ""MO31276""]",A,42.0
+Missouri,MO31724,Koepke Lake Dam South,Significant,No,MO30515,Koepke Lake Dam North,Yes,0.282,1,"[""MO31724"", ""MO30515""]",A,37.0
+New Hampshire,NH00062,Silver Lake Dam,Low,Not Required,NH00094,Seaver Reservoir Dam,Yes,0.646,1,"[""NH00062"", ""NH00094""]",A,31.0
+North Carolina,NC01089,Jones Lake Dam,Low,No,NC01087,Johns Lake Dam,Yes,15.01,1,"[""NC01089"", ""NC01087""]",A,22.0
+North Carolina,NC01088,Saint Andrews College Lake Dam,Low,No,NC01087,Johns Lake Dam,Yes,15.51,2,"[""NC01088"", ""NC01089"", ""NC01087""]",A,22.0
+Oregon,OR00024,Whited Reservoir (Baker),Significant,Not Required,OR00593,Unity Dam,Yes,9.826,1,"[""OR00024"", ""OR00593""]",A,15.0
+Montana,MT00822,Tub Lake Dam,Significant,Not Required,MT00820,Pear Lake Dam,No,1.048,1,"[""MT00822"", ""MT00820""]",A,4.0
+Utah,UT00326,Wigwam,Low,Not Required,UT00069,Chepeta Lake,Yes,1.485,1,"[""UT00326"", ""UT00069""]",A,2.0
+Connecticut,CT01689,Boggs Pond Dam,Significant,No,CT00070,West Lake Reservoir Dam,Yes,2.948,1,"[""CT01689"", ""CT00070""]",B,3052.0
+Florida,FL00163,Control Structure 6,Low,No,FL00162,Control Structure 5,Yes,2.398,1,"[""FL00163"", ""FL00162""]",B,1326.0
+Texas,TX06889,Lakewood Dams 1-3,Low,Not Required,TX05825,Woodland West Lake Dam,Yes,2.438,1,"[""TX06889"", ""TX05825""]",B,1290.0
+North Carolina,NC01446,Babcock Lake Dam,Low,No,NC00994,Turfgrass Lake Dam #3,Yes,0.504,1,"[""NC01446"", ""NC00994""]",B,1096.0
+Connecticut,CT00429,Tower Hill Lake Dam,Low,No,CT00392,Messerschmidt Pond Dam,Yes,3.03,1,"[""CT00429"", ""CT00392""]",B,996.0
+Michigan,MI00982,Carrier Creek Structure F,Low,Not Required,MI00981,Carrier Creek Structure B,Yes,3.797,1,"[""MI00982"", ""MI00981""]",B,971.0
+North Carolina,NC03089,Twelve Oaks Pond Dam,Low,No,NC01202,Upchurch Lake Dam,Yes,5.388,1,"[""NC03089"", ""NC01202""]",B,937.0
+North Carolina,NC00037,Barbour Pond Dam,Significant,No,NC01202,Upchurch Lake Dam,Yes,6.325,1,"[""NC00037"", ""NC01202""]",B,937.0
+North Carolina,NC00026,King Lake Dam,Low,No,NC01202,Upchurch Lake Dam,Yes,6.333,1,"[""NC00026"", ""NC01202""]",B,937.0
+North Carolina,NC00054,Mcgougan Lake Dam,Low,No,NC01202,Upchurch Lake Dam,Yes,11.456,1,"[""NC00054"", ""NC01202""]",B,937.0
+North Carolina,NC04812,Kaco-English Dam,Low,No,NC01202,Upchurch Lake Dam,Yes,12.741,1,"[""NC04812"", ""NC01202""]",B,937.0
+North Carolina,NC03094,Upchurch Milling Co. Dam,Low,No,NC01202,Upchurch Lake Dam,Yes,32.995,1,"[""NC03094"", ""NC01202""]",B,937.0
+North Carolina,NC00050,Lake Mcphaul Dam,Low,No,NC01202,Upchurch Lake Dam,Yes,51.016,1,"[""NC00050"", ""NC01202""]",B,937.0
+New Jersey,NJ00276,Upper Waterloo Lake Dam,Low,Not Required,NJ00277,Saxton Falls Dam,Yes,5.733,1,"[""NJ00276"", ""NJ00277""]",B,904.0
+New Jersey,NJ00670,Jefferson Lake Dike,Low,Not Required,NJ00277,Saxton Falls Dam,Yes,7.749,2,"[""NJ00670"", ""NJ00276"", ""NJ00277""]",B,904.0
+Michigan,MI00521,Alverno,Low,Not Required,MI00520,Cheboygan,No,12.632,1,"[""MI00521"", ""MI00520""]",B,773.0
+New Jersey,NJ00536,Dawns Dam,Low,Not Required,NJ00308,Allentown Dam,Yes,10.737,2,"[""NJ00536"", ""NJ00218"", ""NJ00308""]",B,744.0
+North Carolina,NC00034,Sanders Lake Dam,Low,No,NC00028,Lake Rim Dam,Yes,3.445,1,"[""NC00034"", ""NC00028""]",B,693.0
+Massachusetts,MA00533,Wetstone Tobacco Company No. 3 Dam,Low,Not Required,CT00279,Freshwater Pond Dam,Yes,10.225000000000001,2,"[""MA00533"", ""CT00278"", ""CT00279""]",B,532.0
+North Carolina,NC04867,Walden Pond Dam #1,Low,No,NC06019,Woodhall Dam,Yes,1.667,1,"[""NC04867"", ""NC06019""]",B,517.0
+Kansas,KS04471,Dam No 2,Low,Not Required,KS02989,Dam No 1,Yes,0.818,1,"[""KS04471"", ""KS02989""]",B,440.0
+North Carolina,NC02487,Lye Dam,Significant,No,NC00865,Mason Lake Dam,Yes,1.705,1,"[""NC02487"", ""NC00865""]",B,406.0
+Wisconsin,WI00050,Black Brook,Low,Not Required,WI00054,Riverdale,Yes,40.967,1,"[""WI00050"", ""WI00054""]",B,398.0
+Delaware,DE00067,Morris Millpond Dam,Significant,Not Required,DE00018,Millsboro Pond Dam,Yes,6.468,1,"[""DE00067"", ""DE00018""]",B,352.0
+Oklahoma,OK12576,Oknoname 027014,Low,Not Required,OK11090,Hall Park,Yes,0.357,1,"[""OK12576"", ""OK11090""]",B,269.0
+Wisconsin,WI00773,Lower Nine Mile,Low,Not Required,WI00807,Otter Rapids,Yes,28.965,2,"[""WI00773"", ""WI00764"", ""WI00807""]",B,196.0
+Wisconsin,WI00765,Seven Mile,Low,Not Required,WI00807,Otter Rapids,Yes,36.982,3,"[""WI00765"", ""WI00773"", ""WI00764"", ""WI00807""]",B,196.0
+Wisconsin,WI00258,Haymeadow Dam,Low,Not Required,WI00807,Otter Rapids,Yes,40.046,4,"[""WI00258"", ""WI00765"", ""WI00773"", ""WI00764"", ""WI00807""]",B,196.0
+North Carolina,NC04526,Lakestone Village North Dam,Significant,No,NC00853,Partin Lake Dam,No,3.675,1,"[""NC04526"", ""NC00853""]",B,195.0
+South Dakota,SD02619,Hanna,Significant,Not Required,SD02618,Rod & Gun,Yes,4.789,1,"[""SD02619"", ""SD02618""]",B,186.0
+Alabama,AL01132,Echo Lake Dam,Low,Not Required,AL01133,Canyon Lake Dam,No,1.703,1,"[""AL01132"", ""AL01133""]",B,180.0
+New Jersey,NJ00499,Johnson Lake Dam,Low,Not Required,NJ00325,Cranberry Lake Dam,Yes,1.554,1,"[""NJ00499"", ""NJ00325""]",B,173.0
+Alabama,AL00905,R M Pendergrass,Significant,No,AL00898,Crystal Lake,No,11.919,1,"[""AL00905"", ""AL00898""]",B,172.0
+Missouri,MO31612,Burton Duenke Dam #6,Low,No,MO31713,Burton Duenke #4 Dam,Yes,0.576,1,"[""MO31612"", ""MO31713""]",B,167.0
+North Carolina,NC00010,Roberts Lake Dam,Significant,No,NC00007,Blanchard Lake Dam #1,No,0.593,1,"[""NC00010"", ""NC00007""]",B,118.0
+North Carolina,NC00615,Wood Lake Dam,Low,No,NC00618,Siler City Water Supply Dam,No,5.769,1,"[""NC00615"", ""NC00618""]",B,113.0
+North Carolina,NC03847,Liberty Wastewater Dam,Low,No,NC00618,Siler City Water Supply Dam,No,20.141000000000002,2,"[""NC03847"", ""NC00616"", ""NC00618""]",B,113.0
+Alabama,AL01506,Woodhaven Lake,Significant,No,AL01202,Pittman Lakes Dam No 2,No,1.055,1,"[""AL01506"", ""AL01202""]",B,106.0
+Missouri,MO41001,Lake Lotawana Sediment Pond Dam,Significant,No,MO20040,Lake Lotawana Dam,Yes,3.088,1,"[""MO41001"", ""MO20040""]",B,105.0
+Georgia,GA02502,Bartholomew Lake Dam,Low,Not Required,GA00053,Atlanta Gas Light Lake Dam,Yes,4.983,1,"[""GA02502"", ""GA00053""]",B,105.0
+Georgia,GA05534,Densmore Lake Dam,Low,Not Required,GA00053,Atlanta Gas Light Lake Dam,Yes,13.983,1,"[""GA05534"", ""GA00053""]",B,105.0
+Georgia,GA00561,Settingdown Creek WS Str # 26,Low,Not Required,GA00053,Atlanta Gas Light Lake Dam,Yes,25.284,1,"[""GA00561"", ""GA00053""]",B,105.0
+Georgia,GA04927,Ledbetter Lake Dam,Low,Not Required,GA00053,Atlanta Gas Light Lake Dam,Yes,30.581,1,"[""GA04927"", ""GA00053""]",B,105.0
+Georgia,GA00316,Waterford Dam No. 1,Low,Not Required,GA00053,Atlanta Gas Light Lake Dam,Yes,36.497,1,"[""GA00316"", ""GA00053""]",B,105.0
+North Carolina,NC00116,Foote Mineral Tailings Dam,Low,No,NC00127,Albemarle Dam,Yes,0.417,1,"[""NC00116"", ""NC00127""]",B,89.0
+North Carolina,NC03514,Arch Johnson Pond Dam,Low,No,NC00060,Pine Lake Shooting Pres. Dam,Yes,6.054,1,"[""NC03514"", ""NC00060""]",B,82.0
+North Carolina,NC05908,Duncan Dam,Low,No,NC00051,Legacy Golf Links Dam No. 3,Yes,1.386,1,"[""NC05908"", ""NC00051""]",B,78.0
+Michigan,MI00069,Misteguay Creek 3a,Low,Not Required,MI00067,Misteguay Creek 4,Yes,9.991,1,"[""MI00069"", ""MI00067""]",B,70.0
+Michigan,MI00104,Misteguay Creek 2a,Low,Not Required,MI00067,Misteguay Creek 4,Yes,22.356,2,"[""MI00104"", ""MI00069"", ""MI00067""]",B,70.0
+Texas,TX00939,Big L Lake Dam,Significant,Not Required,TX00938,Kim-Juan Lake Dam,No,0.911,1,"[""TX00939"", ""TX00938""]",B,58.0
+North Carolina,NC00902,Fenner Lake Dam,Low,No,NC00924,Belmont Lake Dam,Yes,0.885,1,"[""NC00902"", ""NC00924""]",B,52.0
+North Carolina,NC00765,Harris Lake Dam #2,Low,No,NC00764,Harris Lake Dam #1,No,0.338,1,"[""NC00765"", ""NC00764""]",B,47.0
+Arkansas,AR00468,J L Craft Pond Dam,Low,Not Required,AR01621,Bono Lake Dam,No,0.312,1,"[""AR00468"", ""AR01621""]",B,46.0
+Colorado,CO00334,Arch Slough,Low,Not Required,CO00572,Hotel Lake Dam,Yes,0.899,1,"[""CO00334"", ""CO00572""]",B,40.0
+Colorado,CO00641,Upper Hotel Lake,Low,Not Required,CO00572,Hotel Lake Dam,Yes,1.106,1,"[""CO00641"", ""CO00572""]",B,40.0
+Idaho,ID00002,Deep Creek Upper,Significant,Not Required,ID00005,Deep Creek,Yes,3.349,1,"[""ID00002"", ""ID00005""]",B,40.0
+Wyoming,WY02120,Lachapelle Enl. of Ben Res.,Low,Not Required,WY01196,Sulphur Creek,Yes,20.517,1,"[""WY02120"", ""WY01196""]",B,36.0
+Montana,MT03279,Thiellis,Low,Not Required,MT00001,Cooney,Yes,41.888,1,"[""MT03279"", ""MT00001""]",B,33.0
+Alabama,AL00165,John Mcshan Number Two,Low,No,AL00164,John Mcshan Number One,No,0.802,1,"[""AL00165"", ""AL00164""]",B,30.0
+Arkansas,AR00396,Robinson Lake Dam,Significant,Not Required,AR00398,Hunters Rest Club Lake Dam,Not Required,2.106,1,"[""AR00396"", ""AR00398""]",B,28.0
+Oklahoma,OK02066,SCS-Whitegrass-Waterhole Cr Site-3,Low,Not Required,OK02065,SCS-Whitegrass-Waterhole Creek Site-2,Yes,0.556,1,"[""OK02066"", ""OK02065""]",B,19.0
+Oregon,OR00194,Murphy Dam,Low,No,OR00589,Agency Valley Dam,Yes,19.397,1,"[""OR00194"", ""OR00589""]",B,18.0
+North Carolina,NC00648,Dewitt Lake Dam,Low,No,NC00646,Rankin Lake Dam,Yes,7.682,1,"[""NC00648"", ""NC00646""]",B,16.0
+North Carolina,NC00647,Haywood Lake Dam,Low,No,NC00646,Rankin Lake Dam,Yes,7.985,1,"[""NC00647"", ""NC00646""]",B,16.0
+New Mexico,NM00297,Jaritas Dam No. 2,Low,Not Required,NM00661,Jaritas Reservoir B Dam,No,14.841,1,"[""NM00297"", ""NM00661""]",B,16.0
+Idaho,ID00201,Hall,Significant,Not Required,ID00202,Hot Springs No 2,Yes,3.768,1,"[""ID00201"", ""ID00202""]",B,10.0
+Idaho,ID00260,Twin Granite,Low,Not Required,ID00259,Goose Lake,Yes,5.557,1,"[""ID00260"", ""ID00259""]",B,5.0
+Nevada,NV10850,Tcr Spring Creek Dam,Low,Not Required,ID00233,Oakley,Yes,61.21,1,"[""NV10850"", ""ID00233""]",B,4.0
+Idaho,ID00396,Bruce,Significant,Not Required,ID00135,Crane Creek Main Dam,Yes,13.854,1,"[""ID00396"", ""ID00135""]",B,1.0
+Idaho,ID00419,Soulen Main Dam,Significant,No,ID00135,Crane Creek Main Dam,Yes,19.94,1,"[""ID00419"", ""ID00135""]",B,1.0
+Massachusetts,MA01125,Wedge Pond Dam,Low,Not Required,MA03560,Mill Pond Falls Dam,No,0.864,1,"[""MA01125"", ""MA03560""]",C,3679.0
+Connecticut,CT00300,Moss Farm Aka Lake Percivel Dam,Significant,No,CT00301,Broad Brook Reservoir Dam,Yes,13.381,1,"[""CT00300"", ""CT00301""]",C,1434.0
+Florida,FL78002,Alligator Lake Weir,Significant,No,FL78001,Unnamned Dam,No,9.176,1,"[""FL78002"", ""FL78001""]",C,1432.0
+New York,NY00062,Middle Warwick Dam,Low,Not Required,NY00059,Lower Warwick Dam,Yes,0.383,1,"[""NY00062"", ""NY00059""]",C,1347.0
+New Hampshire,NH00027,Arlington Mill Res Evergreen Dike,Significant,No,NH00028,Arlington Mills Res Wheeler Dam,Yes,0.35,1,"[""NH00027"", ""NH00028""]",C,1329.0
+Connecticut,CT00094,Shelton Reservoir #3 Dam,Significant,No,CT00093,Shelton Reservoir #2 Dam,Yes,1.625,1,"[""CT00094"", ""CT00093""]",C,1275.0
+New Jersey,NJ00335,Green Pond Reservoir Dam,Low,Not Required,NJ00002 ,Picatinny Lake,Yes,6.447,1,"[""NJ00335"", ""NJ00002 ""]",C,1225.0
+Georgia,GA01809,Lionel Lake Dam,Low,Not Required,GA04516,Cooper's Pond Dam,Yes,8.347,1,"[""GA01809"", ""GA04516""]",C,1160.0
+Connecticut,CT00998,Bear Hill Pond Dam,Significant,No,CT00172,Acme Pond Dam,Yes,0.219,1,"[""CT00998"", ""CT00172""]",C,926.0
+South Carolina,SCD00392,Barnnets Pond Dam,Low,Not Required,SCD04146,West Lake Farms Dam,Yes,1.243,1,"[""SCD00392"", ""SCD04146""]",C,777.0
+Maine,ME00400,Tacoma Lakes,Low,Not Required,ME00095,New Mills,Yes,20.861,1,"[""ME00400"", ""ME00095""]",C,753.0
+South Carolina,SCD02843,Freemans Lake Dam,Low,Not Required,SC01068,Piedmont,Yes,6.682,1,"[""SCD02843"", ""SC01068""]",C,693.0
+South Carolina,SCD03141,Woodson Pond Dam,Low,Not Required,SC01068,Piedmont,Yes,8.684,1,"[""SCD03141"", ""SC01068""]",C,693.0
+Texas,TX02454,Cullum Estate No 1 Dam,Low,Not Required,TX02453,Ingram Lake Dam,Yes,26.291,1,"[""TX02454"", ""TX02453""]",C,690.0
+Oregon,OR00365,Whistlers Bend,Low,No,OR00263,Winchester,Yes,20.689,1,"[""OR00365"", ""OR00263""]",C,664.0
+Oregon,OR00370,Hemlock Meadows Dam,Low,Not Required,OR00263,Winchester,Yes,80.548,1,"[""OR00370"", ""OR00263""]",C,664.0
+New Hampshire,NH00377,Pembroke,Low,Not Required,NH00023,China Mill Dam,Yes,0.224,1,"[""NH00377"", ""NH00023""]",C,646.0
+New Hampshire,NH00064,Russell Reservoir Dam,Low,Not Required,NH00104,Minnewawa,Yes,2.436,1,"[""NH00064"", ""NH00104""]",C,633.0
+Michigan,MI00092,Bowen Mill Dam,Low,Not Required,MI00522,Menasha Dam,Yes,32.903,1,"[""MI00092"", ""MI00522""]",C,581.0
+Rhode Island,RI01102,Breakheart Pond,Low,No,RI01401,Wyoming Upper,Yes,13.186,2,"[""RI01102"", ""RI04387"", ""RI01401""]",C,561.0
+Rhode Island,RI03702,Eisenhower Lake,Low,No,RI01401,Wyoming Upper,Yes,15.049,2,"[""RI03702"", ""RI04387"", ""RI01401""]",C,561.0
+Pennsylvania,PA00149,Gouldsboro Lake,Significant,No,PA00367,Larsen Lake,Yes,2.826,1,"[""PA00149"", ""PA00367""]",C,455.0
+New Jersey,NJ00331,Kopycinski Pond Dam,Low,Not Required,NJ00774,Blair Lake Dam,Yes,4.713,1,"[""NJ00331"", ""NJ00774""]",C,454.0
+Vermont,VT00060,Lake Iroquois,Low,Not Required,VT00059,Lower Pond,Not Required,2.051,1,"[""VT00060"", ""VT00059""]",C,399.0
+Michigan,MI00642,Delta Creek Pool Dam,Low,Not Required,MI00377,Manistique Papers Dam,Yes,87.971,1,"[""MI00642"", ""MI00377""]",C,388.0
+Tennessee,TN03509,Catherine Dam,Significant,Not Required,TN03511,Canterbury Dam,Yes,1.889,1,"[""TN03509"", ""TN03511""]",C,377.0
+Mississippi,MS02673,B Hardy Pond Dam,Low,Not Required,MS02667,Lakemont Lake Dam,Yes,0.399,1,"[""MS02673"", ""MS02667""]",C,334.0
+New York,NY01101,Arrow Park Rec Dam,Low,Not Required,NY01453,Little Dam Lake Dam,Yes,2.774,1,"[""NY01101"", ""NY01453""]",C,306.0
+North Carolina,NC00303,Janita Lake Dam Lower,Low,No,NC06603,Winston-Salem Forsyth County Lagoon #2 Dam,No,0.877,1,"[""NC00303"", ""NC06603""]",C,287.0
+North Carolina,NC00674,Benbow Lake Dam,Low,No,NC00604,Wood Lake Dam,Yes,1.737,1,"[""NC00674"", ""NC00604""]",C,280.0
+New York,NY01525,Lake Skannatati Dams A B & C,Low,Not Required,NY00058,Lake Kanawauke Dam,Yes,2.498,1,"[""NY01525"", ""NY00058""]",C,275.0
+New York,NY00491,Lake Askoti Dam,Low,Not Required,NY00058,Lake Kanawauke Dam,Yes,3.011,2,"[""NY00491"", ""NY01525"", ""NY00058""]",C,275.0
+New York,NY00311,Stillwater Pond Dam,Low,Not Required,NY00427,Upper (North) Wiccopee Dam,Yes,2.503,1,"[""NY00311"", ""NY00427""]",C,272.0
+South Carolina,SCD00987,Sweet Bay Pond Dam,Low,Not Required,SCD00986,Silver Lake Dam,Yes,0.995,1,"[""SCD00987"", ""SCD00986""]",C,266.0
+South Carolina,SCD00991,Geiger Pond Dam,Low,Not Required,SCD00986,Silver Lake Dam,Yes,1.458,2,"[""SCD00991"", ""SCD00987"", ""SCD00986""]",C,266.0
+North Carolina,NC00440,Colonial Country Club Dam Middle,Low,No,NC00439,Colonial Country Club Dam Lower,Yes,0.594,1,"[""NC00440"", ""NC00439""]",C,265.0
+North Carolina,NC00441,Colonial Country Club Dam Upper,Low,No,NC00439,Colonial Country Club Dam Lower,Yes,0.9159999999999999,2,"[""NC00441"", ""NC00440"", ""NC00439""]",C,265.0
+North Carolina,NC00326,Myers Lake Dam,Low,No,NC06602,Winston-Salem Forsyth County Lagoon #1 Dam,No,4.484,1,"[""NC00326"", ""NC06602""]",C,265.0
+New Hampshire,NH00215,Lower Beech Pond Dam,Low,Not Required,NH00819,Beech River Mill Dam,No,16.691,1,"[""NH00215"", ""NH00819""]",C,209.0
+Wisconsin,WI00346,Lake,Low,No,WI00234,Neopit,Yes,19.184,1,"[""WI00346"", ""WI00234""]",C,190.0
+North Carolina,NC00450,Camp Nawaka Dam #1,Low,No,NC00449,Randleman City Lake Dam,Yes,2.681,1,"[""NC00450"", ""NC00449""]",C,188.0
+North Carolina,NC00731,Jones Dam,Low,No,NC00449,Randleman City Lake Dam,Yes,14.354,2,"[""NC00731"", ""NC00450"", ""NC00449""]",C,188.0
+North Carolina,NC03833,Upper Ferree Dam,Low,No,NC00449,Randleman City Lake Dam,Yes,15.471,2,"[""NC03833"", ""NC00450"", ""NC00449""]",C,188.0
+North Carolina,NC00582,Hunt Lake Dam,Low,No,NC00449,Randleman City Lake Dam,Yes,17.708,2,"[""NC00582"", ""NC00450"", ""NC00449""]",C,188.0
+North Carolina,NC02818,Williams Dam,Low,No,NC00449,Randleman City Lake Dam,Yes,27.953,2,"[""NC02818"", ""NC00450"", ""NC00449""]",C,188.0
+New Hampshire,NH00383,Pearly Pond Dam,Low,Not Required,NH00382,Damon Upper Reservoir Dam,Yes,5.347,1,"[""NH00383"", ""NH00382""]",C,174.0
+New Jersey,NJ00309,Cozy Lake Dam,Low,Not Required,NJ00333,Longwood Lake Dam,Yes,5.977,1,"[""NJ00309"", ""NJ00333""]",C,153.0
+South Carolina,SCD02829,Timber Lands Lake Dam,Low,Not Required,SCD01103,Tankersley Lake Dam,Yes,5.509,1,"[""SCD02829"", ""SCD01103""]",C,135.0
+South Carolina,SCD02215,Awanita Lake Dam,Low,Not Required,SCD01103,Tankersley Lake Dam,Yes,8.072,1,"[""SCD02215"", ""SCD01103""]",C,135.0
+Utah,UT54046,Smhg Management LLC,Significant,No,UT53571,Ten Acre Lake,Yes,3.903,1,"[""UT54046"", ""UT53571""]",C,121.0
+Utah,UT53228,Wolf Creek Water Conservancy District,Significant,No,UT53571,Ten Acre Lake,Yes,5.24,2,"[""UT53228"", ""UT54046"", ""UT53571""]",C,121.0
+North Carolina,NC00617,Clapp Lake Dam,Low,No,NC00619,Charles L. Turner Reservoir Dam,Yes,0.56,1,"[""NC00617"", ""NC00619""]",C,112.0
+Maine,ME00272,Upper West Bay Pond,Low,Not Required,ME00703,Lower West Bay Pond,Yes,2.798,1,"[""ME00272"", ""ME00703""]",C,95.0
+North Carolina,NC05226,Upper Zoo Dam,Low,No,NC05150,Lower Zoo Dam,Yes,1.818,1,"[""NC05226"", ""NC05150""]",C,91.0
+North Carolina,NC01273,Love Pond Dam,Low,No,NC04262,Town of Pilot Mountain Dam,Yes,14.932,1,"[""NC01273"", ""NC04262""]",C,88.0
+Colorado,CO01366,Ute Creek,Low,Not Required,CO00717,Williams Fork Main,Yes,29.191,1,"[""CO01366"", ""CO00717""]",C,78.0
+Vermont,VT00246,Green River Reservoir Dike,Significant,Not Required,VT00024,Green River Dam,Yes,1.548,1,"[""VT00246"", ""VT00024""]",C,72.0
+South Carolina,SCD02667,Hills No2 Pond Dam,Low,Not Required,SCD02922,Boozer Lower Pond Dam,Yes,1.785,1,"[""SCD02667"", ""SCD02922""]",C,72.0
+South Carolina,SCD04225,Thelma Hill Pond Dam,Low,Not Required,SCD02922,Boozer Lower Pond Dam,Yes,2.048,1,"[""SCD04225"", ""SCD02922""]",C,72.0
+South Carolina,SCD02018,Boyd Pond Dam,Low,Not Required,SCD02007,Johnsons Lake Dam,Yes,2.136,1,"[""SCD02018"", ""SCD02007""]",C,63.0
+Mississippi,MS03447,Kickapoo Lake Number 2a Dam,Low,Not Required,MS01713,J C Gladney Lake Dam,No,0.261,1,"[""MS03447"", ""MS01713""]",C,62.0
+South Carolina,SCD04161,Ta Dubose Dam 2,Low,Not Required,SCD00832,Florence T Hall Dam,Yes,3.747,1,"[""SCD04161"", ""SCD00832""]",C,59.0
+South Carolina,SCD04159,Norma S Grice Dam,Low,Not Required,SCD00832,Florence T Hall Dam,Yes,3.853,1,"[""SCD04159"", ""SCD00832""]",C,59.0
+South Carolina,SCD04160,Ta Dubose Dam 1,Low,Not Required,SCD00832,Florence T Hall Dam,Yes,4.087,2,"[""SCD04160"", ""SCD04161"", ""SCD00832""]",C,59.0
+Montana,MT01172,Wyant Lake,Low,Not Required,MT01173,Canyon Lake,Yes,0.594,1,"[""MT01172"", ""MT01173""]",C,58.0
+Georgia,GA04193,4-J Farms (Upper) Lake Dam,Low,Not Required,GA03131,4-J Farms Lower Lake Dam,No,0.491,1,"[""GA04193"", ""GA03131""]",C,50.0
+North Carolina,NC01206,Gossett Lake Dam,Significant,No,NC02617,Johnny Long Pond Dam,No,1.515,1,"[""NC01206"", ""NC02617""]",C,47.0
+New York,NY00385,Newton Falls Stabilization Pond #4 Dam,Low,Not Required,NY00762,Browns Falls,Yes,2.952,1,"[""NY00385"", ""NY00762""]",C,44.0
+North Carolina,NC01081,Scotland Lake Dam,Low,No,NC00058,Big Muddy Lake,Yes,5.723,1,"[""NC01081"", ""NC00058""]",C,36.0
+Washington,WA00325,Blue Lake Dam Okanogan Co,Low,Not Required,WA00007,Sinlahekin Dam No 1,Yes,5.812,1,"[""WA00325"", ""WA00007""]",C,36.0
+North Carolina,NC01086,Cameron Lake Dam,Low,No,NC00058,Big Muddy Lake,Yes,7.273,1,"[""NC01086"", ""NC00058""]",C,36.0
+Oregon,OR02196,Little Hyatt Dam,Low,Not Required,OR00031,Keene Creek Dam,Yes,3.972,1,"[""OR02196"", ""OR00031""]",C,35.0
+Missouri,MO40032,Strobel Lake Dam,Low,Not Required,MO40042,Hendley Lake Dam,Not Required,23.742,1,"[""MO40032"", ""MO40042""]",C,29.0
+Maine,ME00197,Telos,Low,Not Required,ME00180,Grand Lake (Matagamon),Yes,35.798,1,"[""ME00197"", ""ME00180""]",C,24.0
+Maine,ME00198,Lock,Low,Not Required,ME00180,Grand Lake (Matagamon),Yes,63.579,2,"[""ME00198"", ""ME00197"", ""ME00180""]",C,24.0
+Missouri,MO12199,Hazel Creek Dam,Significant,No,MO10136,Spring Lake Dam,Not Required,34.223,1,"[""MO12199"", ""MO10136""]",C,21.0
+Iowa,IA00094,Moulton Watershed Site A-1,Low,Not Required,MO10136,Spring Lake Dam,Not Required,94.289,1,"[""IA00094"", ""MO10136""]",C,21.0
+Oregon,OR00300,Bull Run Lake Dam,Low,No,OR00327,Development No. 1 Dam,Yes,22.488,1,"[""OR00300"", ""OR00327""]",C,19.0
+South Carolina,SCD01997,Tylers Pond Dam,Low,Not Required,SCD02030,Longleaf Plantation Dam,Yes,2.947,1,"[""SCD01997"", ""SCD02030""]",C,9.0
+Colorado,CO01024,Martin,Low,Not Required,CO02702,Stagecoach,Yes,5.198,1,"[""CO01024"", ""CO02702""]",C,8.0
+Colorado,CO01947,Overman,Low,Not Required,CO02702,Stagecoach,Yes,7.321,1,"[""CO01947"", ""CO02702""]",C,8.0
+Colorado,CO01035,Whiteley-Nelson,Low,Not Required,CO02702,Stagecoach,Yes,28.944,1,"[""CO01035"", ""CO02702""]",C,8.0
+Colorado,CO01029,Simon #1,Low,Not Required,CO02702,Stagecoach,Yes,35.538,1,"[""CO01029"", ""CO02702""]",C,8.0
+Colorado,CO00891,Crowner,Low,Not Required,CO02702,Stagecoach,Yes,43.579,1,"[""CO00891"", ""CO02702""]",C,8.0
+Colorado,CO01025,Mcchivvis,Low,Not Required,CO02702,Stagecoach,Yes,43.671,1,"[""CO01025"", ""CO02702""]",C,8.0
+Colorado,CO01916,Heart Lake,Low,Not Required,CO02702,Stagecoach,Yes,45.313,2,"[""CO01916"", ""CO01025"", ""CO02702""]",C,8.0
+Missouri,MO10398,Milan Lake Dam South,Low,No,MO11093,Eddy's Lake Dam,Not Required,1.782,1,"[""MO10398"", ""MO11093""]",C,7.0
+California,CA00818,Gerle Creek,Low,Not Required,CA00859,Ralston Afterbay,Yes,47.245,1,"[""CA00818"", ""CA00859""]",C,7.0
+Oregon,OR00517,Stinking Water Creek,Significant,Not Required,OR00082,Warm Springs Dam,Yes,67.403,1,"[""OR00517"", ""OR00082""]",C,6.0

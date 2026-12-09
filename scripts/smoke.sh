@@ -24,6 +24,8 @@ check "Tittabawassee chain (2020 cascade)" "MATCH p=(:Dam {id:'MI00547'})-[:FLOW
   "rows and rows[0]['chain'] == ['Secord Dam', 'Smallwood Dam', 'Edenville Dam', 'Sanford Dam']"
 check "national audit (queries/consistency.cypher)" "$(grep -v '^//' queries/consistency.cypher)" \
   "len(rows) == 579 and sum(1 for r in rows if r['hops'] > 1) == 57 and sum(1 for r in rows if r['tier'] == 'A') == 104"
+check "emergency-plan blind spot (queries/blind_spot.cypher)" "$(grep -v '^//' queries/blind_spot.cypher)" \
+  "len(rows) == 192 and sum(1 for r in rows if r['eap'] == 'Not Required') == 113 and len({r['state'] for r in rows}) == 37 and len({r['reaches_high_dam'] for r in rows}) == 149"
 check "Twelve Mile Creek what-if (2015 cascade)" "$(grep -v '^//' queries/tools/what_if.cypher | sed 's/\$id/\"SCD01717\"/')" \
   "[r['reached_name'] for r in rows] == [\"Gibson's Pond Dam\", 'Lexington Old Mill Pond Dam', 'Wilbur and Marge Corley Dam']"
 echo "MCP: tools/list + one read_cypher call"
