@@ -75,21 +75,21 @@ td.n, th.n { text-align: right; font-family: PlexMono; }
 .tool b { color: var(--river); font-weight: 500; }
 </style></head><body>
 
-<!-- 1. cover -->
+<!-- 1. cover: the blind spot -->
 <section class="slide" id="g1">
-  <div class="shot" style="left: 690px; top: 70px; width: 900px; height: 600px; border-radius: 22px;"><img src="shots/national.jpg" style="object-position: 70% 40%;"></div>
+  <div class="shot" style="left: 690px; top: 70px; width: 900px; height: 600px; border-radius: 22px;"><img src="shots/blind_national.jpg" style="object-position: 0% 0%;"></div>
   <div style="position: relative; z-index: 2; width: 590px;">
     <div class="brand"><svg viewBox="0 0 34 32"><rect x="3" y="6" width="6" height="20" rx="1.5" fill="#16202a" transform="rotate(28 9 26)"/><rect x="13" y="6" width="6" height="20" rx="1.5" fill="#16202a" transform="rotate(28 19 26)"/><rect x="23" y="6" width="6" height="20" rx="1.5" fill="#d9401f" transform="rotate(34 29 26)"/></svg>Domino</div>
-    <h1 style="font-size: 76px; margin-top: 54px;">Every US dam is rated <em>as if it stood alone.</em></h1>
-    <p style="font-size: 24px; line-height: 1.45;">Rivers chain them. Domino puts all 91,455 dams in the National Inventory of Dams on one river graph in <b style="color: var(--ink)">Relate</b> and asks, in Cypher, which dams are rated below a dam their failure could take down.</p>
+    <h1 style="font-size: 66px; margin-top: 44px;">192 dams could topple a High-hazard dam. <em>None has an emergency plan on file.</em></h1>
+    <p style="font-size: 22px; line-height: 1.45;">FEMA guidance says High and Significant hazard dams should have an Emergency Action Plan. A Low-hazard dam needs none. Domino puts all 91,455 US dams on one river graph in <b style="color: var(--ink)">Relate</b> and finds the low-rated dams whose failure chain reaches a High-hazard dam, where no plan starts the warning.</p>
   </div>
   <div class="stats" style="position: absolute; left: 72px; right: 72px; bottom: 96px; grid-template-columns: repeat(4, 1fr);">
-    <div class="stat"><div class="v">86,426</div><div class="l">of 91,455 NID dams placed on the NHDPlus river network</div></div>
-    <div class="stat"><div class="v">69,249</div><div class="l">dam-to-dam river links, 3,863 across state lines</div></div>
-    <div class="stat"><div class="v red">579</div><div class="l">dams rated below a dam their failure chain reaches</div></div>
-    <div class="stat"><div class="v">1 file</div><div class="l">store/domino.rl serves the CLI, MCP and the browser (WASM)</div></div>
+    <div class="stat"><div class="v red">192</div><div class="l">dams, 37 states, no EAP in NID (113 "not required")</div></div>
+    <div class="stat"><div class="v">149</div><div class="l">High-hazard dams their failure chains reach</div></div>
+    <div class="stat"><div class="v">60,153</div><div class="l">buildings beside the river below those dams</div></div>
+    <div class="stat"><div class="v">579</div><div class="l">dams rated below a dam they could topple (FEMA P-333 rule)</div></div>
   </div>
-  <div class="foot"><span>Relate by Neo4j Hackathon 2026</span><span>FEMA P-333 domino rule · applied transitively in Cypher</span></div>
+  <div class="foot"><span>Relate by Neo4j Hackathon 2026 · one .rl file: CLI, MCP, browser (WASM)</span><span>FEMA P-2181 fact sheet 2.3 · NID EAP field</span></div>
 </section>
 
 <!-- 2. the cascade -->
@@ -198,26 +198,19 @@ td.n, th.n { text-align: right; font-family: PlexMono; }
   <div class="foot"><span>NID snapshot 2026-12-08 · Overture 2026-11-18.0</span><span>eval/graph_lift.py · eval/run_eval.py</span></div>
 </section>
 
-<!-- 6. agent over MCP -->
+<!-- 6. warning agent + Checker -->
 <section class="slide" id="g6">
-  <div style="display: grid; grid-template-columns: 430px 1fr; gap: 50px;">
-    <div>
-      <div class="kick">An AI agent over MCP</div>
-      <h2>The agent explains. <em>The graph computes.</em></h2>
-      <p style="font-size: 20px;">A Claude agent with access only to the domino-tools MCP server answered four dam-safety questions on the national store. Every tool result carries the Cypher it ran and the rules it applied, so the agent cannot quietly drop the 150 km cap or the placement rule.</p>
-      <p style="font-size: 16px; margin-top: 22px; color: var(--ink-3);">Full transcript: examples/agent_session.md and agent_transcript.jsonl</p>
-    </div>
-    <div class="chat">
-      <div class="msg u">Barr Lake Dam failed in October 2015. If it failed again on a sunny day, which dams could follow, and how does that compare with the 2015 failures?</div>
-      <div class="tool"><b>find_dam</b> {"name": "Barr Lake", "state": "South Carolina"} → SCD01717</div>
-      <div class="tool"><b>what_if</b> {"dam_id": "SCD01717"} &nbsp;·&nbsp; <b>explain_dam</b> · <b>read_cypher</b></div>
-      <div class="msg a">The screen says three dams could follow: <b>Gibson's Pond</b> (2.1 km) and <b>Lexington Old Mill Pond</b> (3.9 km), both on record as failed in October 2015, then <b>Corley Dam</b> (Low, 14.1 km), with no failure on record. Of the 9 dams the graph places downstream, the first two are the only ones with a 2015 failure.<br><br><span style="color: var(--ink-3); font-size: 16px;">Caveats: every hop is volume-only (tier C) because Barr Lake has no discharge on record; it is placed by nearest river line; 2015 was a rain flood, so this is consistent with the screen, not a validation of it.</span></div>
-      <div class="msg u" style="margin-top: 10px;">In Connecticut, which dams are rated lower than a dam their failure could take down? Strongest evidence first.</div>
-      <div class="tool"><b>worst_chains</b> {"state": "Connecticut", "limit": 30}</div>
-      <div class="msg a">27 dams: <b>10 in tier A</b>, 11 in B, 6 in C, all one-hop. Top of tier A: <b>Cedar Lake Dam</b> (Significant) reaches <b>Scoville Reservoir Dam</b> (High) 7.3 km downstream, with 2,854 buildings beside the river below Scoville.</div>
-    </div>
+  <div class="shot" style="left: 560px; top: 150px; width: 868px; height: 676px;"><img src="shots/agent_checker.jpg"></div>
+  <div style="width: 440px;">
+    <div class="kick">The warning agent</div>
+    <h2>The agent answers. <em>Code checks every claim.</em></h2>
+    <p style="font-size: 19px;">"If this dam failed, who must be warned?" The agent walks the failure chain with the Domino MCP tools, then a Checker written in code re-runs the graph and verifies each dam, hazard class, plan status, distance, building count and county, and flags anything left out.</p>
+    <div class="box" style="margin-top: 26px; padding: 16px 20px; font-size: 16px; line-height: 1.5; color: var(--ink-2);">
+      <b style="color: var(--ink)">No key:</b> recorded runs by Claude Opus 5.5, every tool call re-run live in Relate-WASM, or a guided mode with no AI.<br>
+      <b style="color: var(--ink)">Your key:</b> Anthropic, OpenAI, Gemini, or any OpenAI-compatible endpoint such as Ollama. The key never leaves your browser for anyone but that provider.</div>
+    <p style="font-size: 15px; margin-top: 18px; color: var(--ink-3);">Test: a fake model plants a wrong building count; the Checker flags it (tests/app/agent_e2e.js).</p>
   </div>
-  <div class="foot"><span>relate serve --mcp · scripts/domino_mcp.py</span><span>No API keys in the repo · bring your own LLM</span></div>
+  <div class="foot" style="width: 440px;"><span>scripts/domino_mcp.py · app/agent.js</span></div>
 </section>
 
 <!-- 7. cypher console -->
