@@ -108,6 +108,8 @@ select.state:focus-visible, .seg button:focus-visible, .row:focus-visible, .btn:
 .tier.A { background: var(--ink); color: var(--card); border-color: var(--ink); }
 .eap { display: inline-block; font: 500 10.5px PlexMono; letter-spacing: .02em; padding: 1px 6px; border-radius: 4px; background: #16202a; color: #fffdf8; }
 .eap.nr { background: #7a3b1d; }
+.eap.red { background: #b3261e; }
+.story .confirm { margin: 8px 0 0; font-size: 12.5px; }
 .blind .stats3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 10px 0; }
 .blind .stats3 div { background: #fffdf8; border: 1px solid #efd3c4; border-radius: 8px; padding: 8px; }
 .blind .stats3 b { display: block; font: 500 18px PlexMono; color: var(--high); }
@@ -304,11 +306,13 @@ const BLIND = () => `<div class="story blind"><div class="kicker">The blind spot
   <h4>They could take down a High-hazard dam. Nobody has a plan for warning the people below.</h4>
   <p>FEMA guidance says every High and Significant hazard dam should have an Emergency Action Plan. A Low-hazard dam needs none, so when it fails into a High-hazard dam, no plan starts the warning. Domino walks the river graph to find them.</p>
   <div class="stats3"><div><b>${BT.dams}</b><span>dams with no plan on file (${BT.not_required} "not required")</span></div><div><b>${BT.high_dams_reached}</b><span>High-hazard dams they reach</span></div><div><b>${BT.buildings_below_reached.toLocaleString()}</b><span>buildings below those dams</span></div></div>
-  <div class="acts"><button class="btn" data-act="top">Show the top case</button><button class="btn ghost" data-act="bquery">See the query</button></div>
+  <p class="confirm"><b>Red list:</b> ${BT.red_list.dams} of them are also rated Poor or Unsatisfactory by their own inspectors, in ${BT.red_list.states} states, above ${BT.red_list.buildings_below_reached.toLocaleString()} buildings${BT.red_list.not_state_regulated ? `; ${BT.red_list.not_state_regulated} are not regulated by their state at all` : ""}.</p>
+  ${N.totals.resnet ? `<p class="confirm"><b>Independently confirmed:</b> an outside peer-reviewed dam network (ResNet, <i>Scientific Data</i> 2025) agrees with ${N.totals.resnet.blind_agree} of the ${N.totals.resnet.blind_chains_comparable} chains it can check, and ${(N.totals.resnet.h1 * 100).toFixed(1)}% of all ${N.totals.resnet.comparable.toLocaleString()} links it covers.</p>` : ""}
+  <div class="acts"><button class="btn" data-act="top">Show the top case</button><button class="btn ghost" data-act="red">${redOnly ? `Show all ${BT.dams}` : `Show the red list (${BT.red_list.dams})`}</button><button class="btn ghost" data-act="bquery">See the query</button></div>
   <p class="src">Rule: FEMA P-2181 fact sheet 2.3, citing FEMA P-64. Plan status: the NID EAP field (Yes / No / Not Required by the submitting agency). "No plan on file" is what NID records, not a legal finding.</p></div>`;
 const PEEK = () => `<div class="qpeek"><div class="kicker">The query behind this list · ran in ${cache[state + "|audit"]?.ms ?? "?"} ms in your browser</div>
   <pre>${esc(Q.audit)}</pre><button class="btn ghost" data-act="query">Open it in the Cypher console</button></div>`;
-let db = null, g = null, byId = {}, paths = {}, state = "", mode = "blind", rows = [], limit = 150;
+let db = null, g = null, byId = {}, paths = {}, state = "", mode = "blind", rows = [], limit = 150, redOnly = false;
 const q = (cypher, params) => { const r = JSON.parse(db.execute(cypher, params ? JSON.stringify(params) : null)); if (r.error) throw new Error(r.error); return r.rows; };
 
 // The same Cypher as queries/tools/*.cypher, run live in Relate-WASM over one state.
@@ -533,9 +537,10 @@ function render() {
   const pk = $("pk"); pk.classList.toggle("live", !!state);
   if (!state && mode === "blind") {
     pk.textContent = "United States · from the national store";
-    $("ph").innerHTML = `<em>${BT.dams}</em> dams could topple a High-hazard dam and have no emergency plan on file`;
-    $("ps").textContent = `${BT.states} states. Strongest evidence first, then most buildings below the High-hazard dam reached. Pick one to see the chain.`;
-    rows = BS.map((r) => ({ dam: r.dam, name: r.name, nid_hazard: r.nid_hazard, eap: r.eap, to_name: r.reaches_name, to_hazard: "High", km: r.river_km, hops: r.hops, b_dn: r.buildings_below_reached_dam, st: r.state, tier: r.tier }));
+    $("ph").innerHTML = redOnly ? `<em>${BT.red_list.dams}</em> rated Poor or Unsatisfactory, no emergency plan, and could topple a High-hazard dam` : `<em>${BT.dams}</em> dams could topple a High-hazard dam and have no emergency plan on file`;
+    $("ps").textContent = redOnly ? `The red list (queries/red_list.cypher): ${BT.red_list.states} states. Most buildings below the High-hazard dam reached first.` : `${BT.states} states. Strongest evidence first, then most buildings below the High-hazard dam reached. Pick one to see the chain.`;
+    rows = BS.filter((r) => !redOnly || r.red).map((r) => ({ dam: r.dam, name: r.name, nid_hazard: r.nid_hazard, eap: r.eap, to_name: r.reaches_name, to_hazard: "High", km: r.river_km, hops: r.hops, b_dn: r.buildings_below_reached_dam, st: r.state, tier: r.tier, red: r.red, cond: r.condition }));
+    if (redOnly) rows.sort((a, b) => (b.b_dn || 0) - (a.b_dn || 0));
   } else if (state && mode === "blind") {
     const { rows: rr, ms } = cached("blind"); rows = rr; const n = rows.length;
     pk.textContent = `${g.state} · live Cypher in your browser · ${ms} ms`;
@@ -568,7 +573,7 @@ function render() {
   const top = !state && !term && !tierF && limit === 150 ? (mode === "blind" ? BLIND() : STORY) : state && mode === "flagged" && !term ? PEEK() : "";
   $("list").innerHTML = top + (shown.length ? shown.map((r) => `<div class="row" tabindex="0" data-id="${esc(r.dam)}">
       <div class="t">${esc(r.name)}</div><div class="b num">${r.b_dn == null ? "–" : fmt(r.b_dn)}<small>bldgs</small></div>
-      <div class="m">${eap(r.eap)}${r.tier ? `<span class="tier ${r.tier}" title="${esc(TIER[r.tier])}">${r.tier}</span>` : ""}${chip(r.nid_hazard)}<span class="arrow">${fmt(r.km, 1)} km${r.hops > 1 ? ` · ${r.hops} links` : ""} →</span>${chip(r.to_hazard)}${r.st ? `<span>· ${esc(r.st)}</span>` : ""}${r.p != null ? `<span>· ${Math.round(r.p * 100)}%</span>` : ""}</div></div>`).join("")
+      <div class="m">${r.red ? `<span class="eap red" title="Condition in NID: ${esc(r.cond)}">${esc((r.cond || "").toUpperCase())}</span>` : ""}${eap(r.eap)}${r.tier ? `<span class="tier ${r.tier}" title="${esc(TIER[r.tier])}">${r.tier}</span>` : ""}${chip(r.nid_hazard)}<span class="arrow">${fmt(r.km, 1)} km${r.hops > 1 ? ` · ${r.hops} links` : ""} →</span>${chip(r.to_hazard)}${r.st ? `<span>· ${esc(r.st)}</span>` : ""}${r.p != null ? `<span>· ${Math.round(r.p * 100)}%</span>` : ""}</div></div>`).join("")
       + (all.length > limit ? `<button class="btn ghost more" id="more">Show ${Math.min(150, all.length - limit)} more of ${all.length - limit}</button>` : "")
     : '<div class="empty">Nothing matches.</div>');
   $("more")?.addEventListener("click", () => { limit += 150; render(); });
@@ -577,6 +582,7 @@ $("tiers").addEventListener("click", (e) => { const b = e.target.closest("button
 $("list").addEventListener("click", async (e) => { const a = e.target.closest("[data-act]");
   if (a?.dataset.act === "story") { await loadState("south-carolina", { fitIt: false }); return openDam("SCD01717"); }
   if (a?.dataset.act === "top") { const t = BS[0]; await loadState(N.overview.find((o) => o.state === t.state).slug, { fitIt: false }); return openDam(t.dam); }
+  if (a?.dataset.act === "red") { redOnly = !redOnly; limit = 150; return render(); }
   if (a?.dataset.act === "bquery") { if (!state) await loadState(N.overview.find((o) => o.state === BS[0].state).slug); openConsole(Q.blind); return; }
   if (a?.dataset.act === "query") { if (!state) await loadState("south-carolina"); openConsole(Q.audit); return; } });
 $("list").addEventListener("click", (e) => { const el = e.target.closest(".row"); if (el) openDam(el.dataset.id, el); });

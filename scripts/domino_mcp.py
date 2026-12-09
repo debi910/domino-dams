@@ -6,7 +6,7 @@ Why a second server next to `relate serve --mcp`: an agent with only read_cypher
 get a domino chain subtly wrong (forgetting the 150 km cap or the placement rule). These tools run the exact
 queries in queries/tools/*.cypher, so every answer uses the same rules as the audit, and every result carries
 the Cypher it ran and the build provenance. Code computes; the agent explains.
-Tools: find_dam, what_if, worst_chains, blind_spot, explain_dam, state_overview, read_cypher (escape hatch, read-only).
+Tools: find_dam, what_if, worst_chains, blind_spot, red_list, explain_dam, state_overview, read_cypher (escape hatch, read-only).
 """
 import json, pathlib, sys
 import relate
@@ -14,6 +14,7 @@ import relate
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 Q = {p.stem: "\n".join(l for l in p.read_text().splitlines() if not l.lstrip().startswith("//"))
      for p in (ROOT / "queries/tools").glob("*.cypher")}
+Q["red_list"] = "\n".join(l for l in (ROOT / "queries/red_list.cypher").read_text().splitlines() if not l.lstrip().startswith("//"))
 Q["find_dam"] = ("MATCH (d:Dam) WHERE toLower(d.name) CONTAINS toLower($name) AND ($state IS NULL OR d.state = $state) "
                  "RETURN d.id AS id, d.name AS name, d.state AS state, d.county AS county, d.hazard AS hazard, "
                  "d.river AS river ORDER BY d.state, d.name LIMIT 25")
@@ -27,6 +28,8 @@ TOOLS = [
      "inputSchema": {"type": "object", "properties": {"state": {"type": "string"}, "limit": {"type": "integer"}, "p": P}, "required": ["state"]}},
     {"name": "blind_spot", "description": "Emergency-plan blind spot in a state: Low or Significant dams with no Emergency Action Plan in NID ('No' or 'Not Required') whose screened failure chain reaches a High-hazard dam. FEMA P-2181 fact sheet 2.3 says High and Significant hazard dams should have an EAP.",
      "inputSchema": {"type": "object", "properties": {"state": {"type": "string"}, "limit": {"type": "integer"}, "p": P}, "required": ["state"]}},
+    {"name": "red_list", "description": "National red list: dams with no Emergency Action Plan in NID, rated Poor or Unsatisfactory by their own inspectors (NID Condition Assessment), whose screened failure chain reaches a High-hazard dam. Includes whether the state regulates the dam (NID State Regulated Dam). Most buildings below the reached High-hazard dam first.",
+     "inputSchema": {"type": "object", "properties": {"p": P}}},
     {"name": "explain_dam", "description": "The NID fields, screen results for each link in and out, documented failures and build provenance for one dam.",
      "inputSchema": {"type": "object", "properties": {"dam_id": {"type": "string"}}, "required": ["dam_id"]}},
     {"name": "state_overview", "description": "Per state: dam-to-dam links, one-hop rating gaps, and gaps whose link passes the screen with confident placement.",
@@ -54,6 +57,7 @@ def run(name, args):
                   "what_if": {"id": args.get("dam_id"), "p": p},
                   "worst_chains": {"state": args.get("state"), "limit": int(args.get("limit", 10)), "p": p},
                   "blind_spot": {"state": args.get("state"), "limit": int(args.get("limit", 25)), "p": p},
+                  "red_list": {"p": p, "maxKm": 150},
                   "explain_dam": {"id": args.get("dam_id")},
                   "state_overview": {"p": p}}[name]
     rows = [dict(r) for r in db().execute(stmt, params).fetchall()]

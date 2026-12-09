@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-10 (early, IST): red list + outside confirmation
+- queries/red_list.cypher: 27 of the 192 blind-spot dams are also rated Poor or Unsatisfactory by their own inspectors (NID Condition Assessment); 11 states, 23 High-hazard dams reached, 10,600 buildings; 7 not regulated by their state. Asserted in scripts/smoke.sh; new MCP tool red_list; "Show the red list" toggle and a condition badge in the app.
+- Pre-registered comparison with ResNet (Hurst, Foster & Eckland, Scientific Data 2025), an independent dam network built with different code (eval/PREREG_resnet.md before running; eval/resnet_compare.py; eval/results/RESNET.md): 91.6% of 25,989 comparable links, 87.5% of comparable blind-spot chains (119/136) and 92.6% of flag chains (387/418) agree. All three bars (85%) pass.
+
 ## 2026-12-09 (late night, IST): "who must be warned" agent in the app
 - New Agent tab (app/agent.js). Three modes, none needs a paid key from us: recorded AI runs (Claude Opus 5.5 in Claude Code over the Domino MCP server; raw logs in examples/warning_runs/) whose every tool call is re-run live in Relate-WASM; Guided (fixed steps in code, no AI); and Your own key (Anthropic, OpenAI, Gemini, or any OpenAI-compatible endpoint such as Ollama), with the key kept in the browser.
 - Checker: code re-runs what_if and verifies every claimed dam, hazard, plan status, km, building count, county list, the first plan in the chain, completeness, and every NID id in the text.
