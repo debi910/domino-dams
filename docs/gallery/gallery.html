@@ -177,7 +177,7 @@ td.n, th.n { text-align: right; font-family: PlexMono; }
     <div class="box">
       <div class="kick green" style="font-size: 13px;">Does the river graph matter? (pre-registered)</div>
       <table style="margin-top: 8px;"><tr><th>Neighbour of a failed SC dam, same distance</th><th class="n">Odds ratio</th><th class="n">p</th></tr>
-        <tr><td>Downstream on the graph</td><td class="n good">3.6</td><td class="n">0.006</td></tr>
+        <tr><td>Downstream on the graph</td><td class="n good">3.6 <span style="font-size:13px">(1.4–9.0)</span></td><td class="n">0.006</td></tr>
         <tr><td>Upstream on the graph</td><td class="n">2.8</td><td class="n">0.014</td></tr>
         <tr><td>Not connected</td><td class="n">1</td><td class="n"></td></tr></table>
       <p style="font-size: 15px; margin-top: 10px;">Documented chains linked correctly: 6 / 6. Red list: 27 no-plan dams rated Poor or Unsatisfactory reach a High-hazard dam.</p>
@@ -193,8 +193,8 @@ td.n, th.n { text-align: right; font-family: PlexMono; }
   </div>
   <div class="stats" style="margin-top: 26px;">
     <div class="stat"><div class="v">57</div><div class="l">flags found only through chains of 2–4 dams: a pairwise check cannot see them</div></div>
-    <div class="stat"><div class="v">91.6%</div><div class="l">of 25,989 links agree with ResNet, an independent peer-reviewed dam network (<i>Sci. Data</i> 2025), pre-registered</div></div>
-    <div class="stat"><div class="v">579 = 579</div><div class="l">browser audit in Relate-WASM over all 48 state files equals the store audit (in CI)</div></div>
+    <div class="stat"><div class="v">91.6%</div><div class="l">of 25,989 links (95% range 91.3–91.9) agree with ResNet, an independent peer-reviewed dam network (<i>Sci. Data</i> 2025)</div></div>
+    <div class="stat"><div class="v">3 ways, 1 answer</div><div class="l">Relate Cypher, recursive SQL and plain Python return the same 579 / 192 / 27 dams (in CI)</div></div>
   </div>
   <div class="foot"><span>NID snapshot 2026-12-08 · Overture 2026-11-18.0</span><span>eval/graph_lift.py · eval/map_baseline.py · eval/resnet_compare.py</span></div>
 </section>

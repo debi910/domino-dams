@@ -14,7 +14,9 @@ A flag is a reason for an engineer to look. It is not a finding that a rating is
 **In one minute**
 - **192 dams in 37 states could topple a High-hazard dam and have no Emergency Action Plan on file.** Their own rating says they need none, so if one fails, no plan starts the warning for the 60,153 buildings below the High-hazard dams they reach.
 - **The red list: 27 of them are also rated Poor or Unsatisfactory** by their own inspectors; 7 are not regulated by their state.
-- **Checked against outside sources** (pre-registered): 91.6% of the river links agree with ResNet, an independent peer-reviewed US dam network (*Scientific Data* 2025), and in real floods, dams just downstream of a failed dam failed 3.6 times as often as equally close dams off its river (p = 0.006).
+- **Checked against outside sources** (pre-registered, 95% ranges): 91.6% (91.3–91.9%) of 25,989 river links agree with ResNet, an independent peer-reviewed US dam network (*Scientific Data* 2025), and in real floods, dams just downstream of a failed dam failed 3.6 times as often (1.4–9.0) as equally close dams off its river (p = 0.006).
+- **Same answer three ways:** Relate Cypher, plain recursive SQL (DuckDB) and a plain-Python walk return the identical 579 / 192 / 27 dams, checked in CI.
+- **Honest about the gaps:** for 577 more no-plan dams above a High-hazard dam, the records can't say: NID lacks the storage figures to test the chain. Domino neither flags nor clears them, and lists them. All three lists are [frozen with a hash](eval/frozen/README.md) so anyone can check them against the next NID release.
 - **A map cannot find them** (pre-registered): "High-hazard dam within 10 km" flags 28,909 dams, only 5.4% of them really upstream, and still misses a quarter.
 - **One Relate file does it all**: the audit is Cypher on `store/domino.rl`, the same file answers AI agents over MCP and runs in your browser as WebAssembly, and an agent's warning list is checked by code against the graph.
 
@@ -39,6 +41,7 @@ rows[1]{rated_below_a_dam_they_could_topple,no_plan_above_a_high_hazard_dam}:
 ```
 
 Two more checks, each about a minute:
+- `pip install duckdb && python eval/sql_crosscheck.py` loads the same dams and links into DuckDB and walks them with one `WITH RECURSIVE` query. Expected: the same 579 / 192 / 27 dams and the same 673 dam pairs as the Cypher (`"identical_pairs": true`).
 - `python scripts/crosscheck.py` reads only dams and single links from the store and walks every chain in plain Python, with no variable-length Cypher. Expected: `flags 579 (Cypher 579) · blind spot 192 (Cypher 192) · red list 27 (Cypher 27)`.
 - `bash scripts/smoke.sh` asserts every headline number with the CLI alone and ends with `ALL CHECKS PASSED`. CI runs it on every push.
 
@@ -89,17 +92,22 @@ Examples: **Brockton Reservoir Dam (MA00786)**, Significant, no EAP, 1.4 km abov
 
 **Independently confirmed:** an outside, peer-reviewed dam network built with different code ([ResNet, Hurst et al., *Scientific Data* 2025](https://www.nature.com/articles/s41597-025-06315-8)) agrees with **119 of the 136** blind-spot chains it can check (87.5%), and with 91.6% of all 25,989 Domino links it covers (pre-registered, [`eval/results/RESNET.md`](eval/results/RESNET.md)). ResNet links dams; it does not look at hazard ratings or emergency plans. Domino is what reads the two together.
 
+**Where the records can't say (`queries/cant_say.cypher`): 577 more dams.** They have no plan on file and sit upstream of a High-hazard dam (242 of them, 130,010 buildings below), but at least one link in the chain could not be screened because NID lacks the figures it needs, mostly the dam below's maximum storage or the dam above's storage. Domino does not flag them and does not clear them: it lists them ([`eval/results/cant_say.csv`](eval/results/cant_say.csv)) as the data a state would need to fill in first.
+
+**Frozen for checking later:** the 27, the other 165 and the 577 are fixed in [`eval/frozen/`](eval/frozen/README.md) with a sha256 before judging; `eval/frozen/check_against_nid.py` reports, on any later NID release, how many gained a plan or changed rating.
+
 "No plan on file" is what NID records. Plans can exist that a state did not report, and this is not a legal finding. Full list: [`eval/results/blind_spot.csv`](eval/results/blind_spot.csv).
 
 ## Is it right? Checks against outside sources
 
 | Check | Result |
 |---|---|
-| **Against an independent peer-reviewed network** ([ResNet, Hurst et al., *Scientific Data* 2025](https://www.nature.com/articles/s41597-025-06315-8), [data CC BY 4.0](https://doi.org/10.5281/zenodo.15644268)); pre-registered in [`eval/PREREG_resnet.md`](eval/PREREG_resnet.md) | **91.6%** of 25,989 comparable links agree; 87.5% of blind-spot chains; 92.6% of the 418 flag chains it can check. All three bars (85%) pass ([`eval/results/RESNET.md`](eval/results/RESNET.md)) |
+| **Against an independent peer-reviewed network** ([ResNet, Hurst et al., *Scientific Data* 2025](https://www.nature.com/articles/s41597-025-06315-8), [data CC BY 4.0](https://doi.org/10.5281/zenodo.15644268)); pre-registered in [`eval/PREREG_resnet.md`](eval/PREREG_resnet.md) | **91.6%** (95% range 91.3–91.9%) of 25,989 comparable links agree; 87.5% (80.9–92.1%) of blind-spot chains; 92.6% (89.7–94.7%) of the 418 flag chains it can check. All three bars (85%) pass ([`eval/results/RESNET.md`](eval/results/RESNET.md)) |
 | Documented dam chains linked correctly (Tittabawassee 2020, Twelve Mile Creek 2015, Rockyford 2015) | **6 / 6**. Nearest-river snapping on the same network gets 5 / 6 and misses Smallwood → Edenville. |
 | Every national river-walk link that has a reach path in the store re-walked in Cypher along the reach graph (`queries/check_links.cypher`, shortestPath over up to 500 `DOWNSTREAM` hops). This checks the pipeline against the graph, not against real rivers; the ResNet comparison and the documented chains are the checks against an outside source. | **59,897 / 59,897 consistent** (of 59,899 links found by walking between reaches, 2 have no stored path; the other 9,350 links join two dams on the same reach) |
 | Links derived in Cypher alone vs the Python pipeline, Michigan (`queries/derive_links.cypher`) | **713 / 727 agree**. The other 14 sit at the 150 km cap (Cypher counts whole reaches) or are two dams at the same point of a reach. |
 | Plain-Python re-walk of every chain from single links (`scripts/crosscheck.py`) | **579 / 192 / 27**, identical to the Cypher results |
+| Plain recursive SQL in DuckDB (`eval/sql_crosscheck.py`, one `WITH RECURSIVE` query) | **579 / 192 / 27**, and the identical 673 dam pairs |
 | Unit tests + CI (checksum-verified Relate CLI, smoke test of the committed store) | CI green |
 
 ### Real failures: do dams on the same river fail together? (pre-registered)
@@ -110,11 +118,11 @@ Dams near each other share rainfall, so a map alone predicts some co-failure. Th
 
 | Relationship to the failed dam (straight-line distance held equal) | Pairs | Also failed | Mantel-Haenszel odds ratio vs not connected | Permutation p |
 |---|---|---|---|---|
-| **Downstream on the river graph** | 36 | 10 (28%) | **3.6** | **0.006** |
-| Upstream on the river graph | 42 | 10 (24%) | 2.8 | 0.014 |
+| **Downstream on the river graph** | 36 | 10 (28%) | **3.6** (95% range 1.4–9.0) | **0.006** |
+| Upstream on the river graph | 42 | 10 (24%) | 2.8 (1.2–6.5) | 0.014 |
 | Not connected | 4,580 | 264 (5.8%) | 1 | |
 
-The result holds at 10 km (OR 4.0, p = 0.005) and at 50 km (OR 3.1, p = 0.011).
+The result holds at 10 km (OR 4.0, p = 0.005) and at 50 km (OR 3.1, p = 0.011). Pairs that share a failed dam are not independent, so we also resampled whole failed dams (10,000 draws): the downstream odds ratio stays above 1 in 98% of draws, 95% range 1.1–8.6 ([`eval/intervals.py`](eval/intervals.py), [`eval/results/intervals.json`](eval/results/intervals.json)).
 
 River connectivity carries real signal at equal distance, and a map cannot say which dam is *below* which.
 
@@ -126,9 +134,9 @@ Without a river graph, the obvious way to look for these dams is a map: list eve
 
 | Rule | Dams flagged | Actually upstream of that High dam on the river | Finds the 192 |
 |---|---|---|---|
-| Map: a High-hazard dam within 10 km | 28,909 | **5.4%** | 75% |
-| Map + same river name, 10 km | 7,421 | 8.4% | 36% |
-| Map: within 25 km | 51,213 | 6.1% | 94% |
+| Map: a High-hazard dam within 10 km | 28,909 | **5.4%** (5.1–5.6%) | 75% (68–81%) |
+| Map + same river name, 10 km | 7,421 | 8.4% (7.8–9.0%) | 36% (29–43%) |
+| Map: within 25 km | 51,213 | 6.1% (5.9–6.3%) | 94% (89–96%) |
 | **Domino river graph** | **192** | reference | **192** |
 
 A map sends a reviewer to 28,909 dams, 19 of every 20 of which cannot send water to the High-hazard dam beside them, and it still misses a quarter of the real cases. 48 of the 192 are more than 10 km in a straight line from the dam they reach (up to 63 km), and 23 reach it only through a chain of dams. All three pre-registered hypotheses pass ([`eval/results/MAP_BASELINE.md`](eval/results/MAP_BASELINE.md)). The graph's 192 are the reference here, so this table measures what a map misses and how much noise it adds; the graph itself is checked against outside sources in the section above.
@@ -250,7 +258,7 @@ python eval/run_eval.py data/nid/nid_2026-12-08.csv.gz && python eval/graph_lift
 python pipeline/export_app.py && python -m http.server -d app 8000
 ```
 
-Map baseline: `python eval/map_baseline.py`. ResNet comparison: see [`eval/results/RESNET.md`](eval/results/RESNET.md) (downloads the public ResNet.csv, 16 MB).
+Map baseline: `python eval/map_baseline.py`. 95% ranges: `python eval/intervals.py`. SQL cross-check: `python eval/sql_crosscheck.py`. ResNet comparison: see [`eval/results/RESNET.md`](eval/results/RESNET.md) (downloads the public ResNet.csv, 16 MB).
 
 ## Data: real, proxy, assumed
 

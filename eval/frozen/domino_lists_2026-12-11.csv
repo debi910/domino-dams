@@ -1,0 +1,770 @@
+list,dam,name,state,hazard,eap,condition,reaches_high_dam
+blind_spot,MA00786,Brockton Reservoir Dam,Massachusetts,Significant,No,Fair,MA00426
+blind_spot,NJ00412,New Camp Site Dam,New Jersey,Low,Not Required,Fair,NJ00410
+red_list,RI03204,Indian Lake,Rhode Island,Low,No,Poor,RI03201
+red_list,MA02787,Windle Pond Dam,Massachusetts,Significant,No,Poor,MA00581
+red_list,NC04570,Snyder Dam,North Carolina,Low,No,Poor,NC00873
+blind_spot,MI00694,Braemar Lake Dam,Michigan,Low,Not Required,Satisfactory,MI00062
+blind_spot,NC02798,Pomona Quarry Dam Lower,North Carolina,Low,No,Fair,NC00695
+blind_spot,NC00632,Shephard Lake Dam,North Carolina,Low,No,,NC00655
+blind_spot,WA00091,Fawn Lake Dam,Washington,Low,Not Required,,WA00114
+blind_spot,UT00124,Grass Valley,Utah,Significant,No,Not Rated,UT00618
+blind_spot,MI00392,Iron Lake Dam,Michigan,Low,Not Required,Satisfactory,MI00588
+red_list,DE00023,Hudson Pond Dam,Delaware,Low,Not Required,Poor,DE00085
+blind_spot,NC05040,Bill Millis Dam,North Carolina,Low,No,Not Rated,NC00179
+blind_spot,DE00029,Masseys Mill Pond Dam,Delaware,Low,Not Required,Not Rated,DE00030
+red_list,MI00043,Mckays Dam,Michigan,Low,Not Required,Poor,MI00622
+blind_spot,NC01422,Glossen Lake Dam #3,North Carolina,Low,No,Not Rated,NC01395
+blind_spot,NJ00456,Lahaway Plantation Dam,New Jersey,Low,Not Required,,NJ00455
+blind_spot,CO00211,Upper Urad,Colorado,Low,Not Required,Not Rated,CO00210
+blind_spot,AR01217,Lake Coronado Dam,Arkansas,Significant,Not Required,Satisfactory,AR01451
+red_list,NC00948,Tull Millpond Dam,North Carolina,Low,No,Unsatisfactory,NC00946
+blind_spot,WI00822,Lake Owen Outlet,Wisconsin,Low,Not Required,Not Rated,WI00064
+blind_spot,CO00190,Upper Chinns,Colorado,Low,Not Required,Satisfactory,CO00191
+blind_spot,NC07876,Compton Lake Dam,North Carolina,Low,No,,NC00773
+blind_spot,MN00611,Boulder Lake Main Dam,Minnesota,Low,Not Required,Satisfactory,MN00612
+blind_spot,MO30355,Turkey Creek Dam #2,Missouri,Low,No,Satisfactory,MO30357
+blind_spot,MO12101,Sielfleisch Dam,Missouri,Significant,No,Satisfactory,MO31276
+blind_spot,MO31724,Koepke Lake Dam South,Missouri,Significant,No,Satisfactory,MO30515
+blind_spot,NH00062,Silver Lake Dam,New Hampshire,Low,Not Required,Satisfactory,NH00094
+blind_spot,NC01089,Jones Lake Dam,North Carolina,Low,No,Fair,NC01087
+blind_spot,NC01088,Saint Andrews College Lake Dam,North Carolina,Low,No,,NC01087
+blind_spot,OR00024,Whited Reservoir (Baker),Oregon,Significant,Not Required,Not Rated,OR00593
+blind_spot,MT00822,Tub Lake Dam,Montana,Significant,Not Required,,MT00820
+blind_spot,UT00326,Wigwam,Utah,Low,Not Required,Not Rated,UT00069
+blind_spot,CT01689,Boggs Pond Dam,Connecticut,Significant,No,Satisfactory,CT00070
+blind_spot,FL00163,Control Structure 6,Florida,Low,No,Not Rated,FL00162
+blind_spot,TX06889,Lakewood Dams 1-3,Texas,Low,Not Required,Not Rated,TX05825
+blind_spot,NC01446,Babcock Lake Dam,North Carolina,Low,No,,NC00994
+blind_spot,CT00429,Tower Hill Lake Dam,Connecticut,Low,No,Not Rated,CT00392
+blind_spot,MI00982,Carrier Creek Structure F,Michigan,Low,Not Required,Satisfactory,MI00981
+blind_spot,NC03089,Twelve Oaks Pond Dam,North Carolina,Low,No,Fair,NC01202
+red_list,NC00037,Barbour Pond Dam,North Carolina,Significant,No,Poor,NC01202
+blind_spot,NC00026,King Lake Dam,North Carolina,Low,No,,NC01202
+blind_spot,NC00054,Mcgougan Lake Dam,North Carolina,Low,No,Not Rated,NC01202
+blind_spot,NC04812,Kaco-English Dam,North Carolina,Low,No,Not Rated,NC01202
+blind_spot,NC03094,Upchurch Milling Co. Dam,North Carolina,Low,No,Fair,NC01202
+blind_spot,NC00050,Lake Mcphaul Dam,North Carolina,Low,No,Fair,NC01202
+red_list,NJ00276,Upper Waterloo Lake Dam,New Jersey,Low,Not Required,Poor,NJ00277
+blind_spot,NJ00670,Jefferson Lake Dike,New Jersey,Low,Not Required,,NJ00277
+red_list,MI00521,Alverno,Michigan,Low,Not Required,Poor,MI00520
+blind_spot,NJ00536,Dawns Dam,New Jersey,Low,Not Required,Satisfactory,NJ00308
+blind_spot,NC00034,Sanders Lake Dam,North Carolina,Low,No,Fair,NC00028
+red_list,MA00533,Wetstone Tobacco Company No. 3 Dam,Massachusetts,Low,Not Required,Poor,CT00279
+blind_spot,NC04867,Walden Pond Dam #1,North Carolina,Low,No,Fair,NC06019
+blind_spot,KS04471,Dam No 2,Kansas,Low,Not Required,,KS02989
+blind_spot,NC02487,Lye Dam,North Carolina,Significant,No,Fair,NC00865
+blind_spot,WI00050,Black Brook,Wisconsin,Low,Not Required,Satisfactory,WI00054
+blind_spot,DE00067,Morris Millpond Dam,Delaware,Significant,Not Required,Not Rated,DE00018
+blind_spot,OK12576,Oknoname 027014,Oklahoma,Low,Not Required,Not Rated,OK11090
+blind_spot,WI00773,Lower Nine Mile,Wisconsin,Low,Not Required,Satisfactory,WI00807
+blind_spot,WI00765,Seven Mile,Wisconsin,Low,Not Required,Satisfactory,WI00807
+blind_spot,WI00258,Haymeadow Dam,Wisconsin,Low,Not Required,Not Rated,WI00807
+blind_spot,NC04526,Lakestone Village North Dam,North Carolina,Significant,No,Fair,NC00853
+blind_spot,SD02619,Hanna,South Dakota,Significant,Not Required,Not Rated,SD02618
+blind_spot,AL01132,Echo Lake Dam,Alabama,Low,Not Required,Not Rated,AL01133
+blind_spot,NJ00499,Johnson Lake Dam,New Jersey,Low,Not Required,Satisfactory,NJ00325
+blind_spot,AL00905,R M Pendergrass,Alabama,Significant,No,Not Rated,AL00898
+blind_spot,MO31612,Burton Duenke Dam #6,Missouri,Low,No,Satisfactory,MO31713
+blind_spot,NC00010,Roberts Lake Dam,North Carolina,Significant,No,Fair,NC00007
+blind_spot,NC00615,Wood Lake Dam,North Carolina,Low,No,Fair,NC00618
+blind_spot,NC03847,Liberty Wastewater Dam,North Carolina,Low,No,Not Rated,NC00618
+blind_spot,AL01506,Woodhaven Lake,Alabama,Significant,No,Not Rated,AL01202
+blind_spot,MO41001,Lake Lotawana Sediment Pond Dam,Missouri,Significant,No,Not Rated,MO20040
+blind_spot,GA02502,Bartholomew Lake Dam,Georgia,Low,Not Required,Not Rated,GA00053
+blind_spot,GA05534,Densmore Lake Dam,Georgia,Low,Not Required,Not Rated,GA00053
+blind_spot,GA00561,Settingdown Creek WS Str # 26,Georgia,Low,Not Required,Not Rated,GA00053
+blind_spot,GA04927,Ledbetter Lake Dam,Georgia,Low,Not Required,Not Rated,GA00053
+blind_spot,GA00316,Waterford Dam No. 1,Georgia,Low,Not Required,Not Rated,GA00053
+blind_spot,NC00116,Foote Mineral Tailings Dam,North Carolina,Low,No,Fair,NC00127
+blind_spot,NC03514,Arch Johnson Pond Dam,North Carolina,Low,No,Fair,NC00060
+blind_spot,NC05908,Duncan Dam,North Carolina,Low,No,Fair,NC00051
+blind_spot,MI00069,Misteguay Creek 3a,Michigan,Low,Not Required,Satisfactory,MI00067
+blind_spot,MI00104,Misteguay Creek 2a,Michigan,Low,Not Required,Satisfactory,MI00067
+blind_spot,TX00939,Big L Lake Dam,Texas,Significant,Not Required,Not Rated,TX00938
+blind_spot,NC00902,Fenner Lake Dam,North Carolina,Low,No,,NC00924
+blind_spot,NC00765,Harris Lake Dam #2,North Carolina,Low,No,,NC00764
+blind_spot,AR00468,J L Craft Pond Dam,Arkansas,Low,Not Required,Not Rated,AR01621
+blind_spot,CO00334,Arch Slough,Colorado,Low,Not Required,Not Rated,CO00572
+blind_spot,CO00641,Upper Hotel Lake,Colorado,Low,Not Required,Not Rated,CO00572
+blind_spot,ID00002,Deep Creek Upper,Idaho,Significant,Not Required,Fair,ID00005
+blind_spot,WY02120,Lachapelle Enl. of Ben Res.,Wyoming,Low,Not Required,Fair,WY01196
+blind_spot,MT03279,Thiellis,Montana,Low,Not Required,,MT00001
+blind_spot,AL00165,John Mcshan Number Two,Alabama,Low,No,Not Rated,AL00164
+blind_spot,AR00396,Robinson Lake Dam,Arkansas,Significant,Not Required,Not Rated,AR00398
+blind_spot,OK02066,SCS-Whitegrass-Waterhole Cr Site-3,Oklahoma,Low,Not Required,Not Rated,OK02065
+blind_spot,OR00194,Murphy Dam,Oregon,Low,No,Not Rated,OR00589
+blind_spot,NC00648,Dewitt Lake Dam,North Carolina,Low,No,,NC00646
+blind_spot,NC00647,Haywood Lake Dam,North Carolina,Low,No,,NC00646
+red_list,NM00297,Jaritas Dam No. 2,New Mexico,Low,Not Required,Poor,NM00661
+red_list,ID00201,Hall,Idaho,Significant,Not Required,Poor,ID00202
+blind_spot,ID00260,Twin Granite,Idaho,Low,Not Required,Fair,ID00259
+blind_spot,NV10850,Tcr Spring Creek Dam,Nevada,Low,Not Required,Fair,ID00233
+blind_spot,ID00396,Bruce,Idaho,Significant,Not Required,Fair,ID00135
+blind_spot,ID00419,Soulen Main Dam,Idaho,Significant,No,Fair,ID00135
+blind_spot,MA01125,Wedge Pond Dam,Massachusetts,Low,Not Required,Fair,MA03560
+blind_spot,CT00300,Moss Farm Aka Lake Percivel Dam,Connecticut,Significant,No,Fair,CT00301
+blind_spot,FL78002,Alligator Lake Weir,Florida,Significant,No,Fair,FL78001
+blind_spot,NY00062,Middle Warwick Dam,New York,Low,Not Required,Fair,NY00059
+blind_spot,NH00027,Arlington Mill Res Evergreen Dike,New Hampshire,Significant,No,Fair,NH00028
+blind_spot,CT00094,Shelton Reservoir #3 Dam,Connecticut,Significant,No,Fair,CT00093
+blind_spot,NJ00335,Green Pond Reservoir Dam,New Jersey,Low,Not Required,,NJ00002 
+blind_spot,GA01809,Lionel Lake Dam,Georgia,Low,Not Required,Not Rated,GA04516
+blind_spot,CT00998,Bear Hill Pond Dam,Connecticut,Significant,No,Satisfactory,CT00172
+red_list,SCD00392,Barnnets Pond Dam,South Carolina,Low,Not Required,Poor,SCD04146
+blind_spot,ME00400,Tacoma Lakes,Maine,Low,Not Required,Not Rated,ME00095
+red_list,SCD02843,Freemans Lake Dam,South Carolina,Low,Not Required,Poor,SC01068
+blind_spot,SCD03141,Woodson Pond Dam,South Carolina,Low,Not Required,Fair,SC01068
+blind_spot,TX02454,Cullum Estate No 1 Dam,Texas,Low,Not Required,Not Rated,TX02453
+blind_spot,OR00365,Whistlers Bend,Oregon,Low,No,Not Rated,OR00263
+blind_spot,OR00370,Hemlock Meadows Dam,Oregon,Low,Not Required,Not Rated,OR00263
+blind_spot,NH00377,Pembroke,New Hampshire,Low,Not Required,Satisfactory,NH00023
+blind_spot,NH00064,Russell Reservoir Dam,New Hampshire,Low,Not Required,Fair,NH00104
+blind_spot,MI00092,Bowen Mill Dam,Michigan,Low,Not Required,Satisfactory,MI00522
+red_list,RI01102,Breakheart Pond,Rhode Island,Low,No,Poor,RI01401
+red_list,RI03702,Eisenhower Lake,Rhode Island,Low,No,Poor,RI01401
+blind_spot,PA00149,Gouldsboro Lake,Pennsylvania,Significant,No,Fair,PA00367
+blind_spot,NJ00331,Kopycinski Pond Dam,New Jersey,Low,Not Required,,NJ00774
+blind_spot,VT00060,Lake Iroquois,Vermont,Low,Not Required,Fair,VT00059
+red_list,MI00642,Delta Creek Pool Dam,Michigan,Low,Not Required,Poor,MI00377
+blind_spot,TN03509,Catherine Dam,Tennessee,Significant,Not Required,Satisfactory,TN03511
+blind_spot,MS02673,B Hardy Pond Dam,Mississippi,Low,Not Required,,MS02667
+blind_spot,NY01101,Arrow Park Rec Dam,New York,Low,Not Required,Not Rated,NY01453
+blind_spot,NC00303,Janita Lake Dam Lower,North Carolina,Low,No,Not Rated,NC06603
+blind_spot,NC00674,Benbow Lake Dam,North Carolina,Low,No,Not Rated,NC00604
+blind_spot,NY01525,Lake Skannatati Dams A B & C,New York,Low,Not Required,Not Rated,NY00058
+blind_spot,NY00491,Lake Askoti Dam,New York,Low,Not Required,Not Rated,NY00058
+blind_spot,NY00311,Stillwater Pond Dam,New York,Low,Not Required,Not Rated,NY00427
+red_list,SCD00987,Sweet Bay Pond Dam,South Carolina,Low,Not Required,Poor,SCD00986
+blind_spot,SCD00991,Geiger Pond Dam,South Carolina,Low,Not Required,Fair,SCD00986
+blind_spot,NC00440,Colonial Country Club Dam Middle,North Carolina,Low,No,Fair,NC00439
+blind_spot,NC00441,Colonial Country Club Dam Upper,North Carolina,Low,No,Fair,NC00439
+blind_spot,NC00326,Myers Lake Dam,North Carolina,Low,No,Fair,NC06602
+blind_spot,NH00215,Lower Beech Pond Dam,New Hampshire,Low,Not Required,Satisfactory,NH00819
+blind_spot,WI00346,Lake,Wisconsin,Low,No,Not Available,WI00234
+blind_spot,NC00450,Camp Nawaka Dam #1,North Carolina,Low,No,Not Rated,NC00449
+blind_spot,NC00731,Jones Dam,North Carolina,Low,No,Not Rated,NC00449
+blind_spot,NC03833,Upper Ferree Dam,North Carolina,Low,No,Fair,NC00449
+blind_spot,NC00582,Hunt Lake Dam,North Carolina,Low,No,Not Rated,NC00449
+blind_spot,NC02818,Williams Dam,North Carolina,Low,No,Not Rated,NC00449
+blind_spot,NH00383,Pearly Pond Dam,New Hampshire,Low,Not Required,Fair,NH00382
+blind_spot,NJ00309,Cozy Lake Dam,New Jersey,Low,Not Required,Satisfactory,NJ00333
+red_list,SCD02829,Timber Lands Lake Dam,South Carolina,Low,Not Required,Poor,SCD01103
+red_list,SCD02215,Awanita Lake Dam,South Carolina,Low,Not Required,Poor,SCD01103
+blind_spot,UT54046,Smhg Management LLC,Utah,Significant,No,Not Rated,UT53571
+blind_spot,UT53228,Wolf Creek Water Conservancy District,Utah,Significant,No,Not Rated,UT53571
+blind_spot,NC00617,Clapp Lake Dam,North Carolina,Low,No,Fair,NC00619
+blind_spot,ME00272,Upper West Bay Pond,Maine,Low,Not Required,Not Rated,ME00703
+blind_spot,NC05226,Upper Zoo Dam,North Carolina,Low,No,Fair,NC05150
+blind_spot,NC01273,Love Pond Dam,North Carolina,Low,No,Not Rated,NC04262
+blind_spot,CO01366,Ute Creek,Colorado,Low,Not Required,Not Rated,CO00717
+blind_spot,VT00246,Green River Reservoir Dike,Vermont,Significant,Not Required,Not Rated,VT00024
+blind_spot,SCD02667,Hills No2 Pond Dam,South Carolina,Low,Not Required,Fair,SCD02922
+blind_spot,SCD04225,Thelma Hill Pond Dam,South Carolina,Low,Not Required,Fair,SCD02922
+red_list,SCD02018,Boyd Pond Dam,South Carolina,Low,Not Required,Poor,SCD02007
+blind_spot,MS03447,Kickapoo Lake Number 2a Dam,Mississippi,Low,Not Required,,MS01713
+red_list,SCD04161,Ta Dubose Dam 2,South Carolina,Low,Not Required,Poor,SCD00832
+red_list,SCD04159,Norma S Grice Dam,South Carolina,Low,Not Required,Poor,SCD00832
+red_list,SCD04160,Ta Dubose Dam 1,South Carolina,Low,Not Required,Poor,SCD00832
+blind_spot,MT01172,Wyant Lake,Montana,Low,Not Required,,MT01173
+blind_spot,GA04193,4-J Farms (Upper) Lake Dam,Georgia,Low,Not Required,Not Rated,GA03131
+blind_spot,NC01206,Gossett Lake Dam,North Carolina,Significant,No,Fair,NC02617
+blind_spot,NY00385,Newton Falls Stabilization Pond #4 Dam,New York,Low,Not Required,Not Rated,NY00762
+blind_spot,NC01081,Scotland Lake Dam,North Carolina,Low,No,Not Rated,NC00058
+blind_spot,WA00325,Blue Lake Dam Okanogan Co,Washington,Low,Not Required,,WA00007
+blind_spot,NC01086,Cameron Lake Dam,North Carolina,Low,No,Fair,NC00058
+red_list,OR02196,Little Hyatt Dam,Oregon,Low,Not Required,Poor,OR00031
+blind_spot,MO40032,Strobel Lake Dam,Missouri,Low,Not Required,Not Rated,MO40042
+red_list,ME00197,Telos,Maine,Low,Not Required,Poor,ME00180
+blind_spot,ME00198,Lock,Maine,Low,Not Required,Not Rated,ME00180
+blind_spot,MO12199,Hazel Creek Dam,Missouri,Significant,No,Satisfactory,MO10136
+blind_spot,IA00094,Moulton Watershed Site A-1,Iowa,Low,Not Required,Satisfactory,MO10136
+blind_spot,OR00300,Bull Run Lake Dam,Oregon,Low,No,Not Rated,OR00327
+red_list,SCD01997,Tylers Pond Dam,South Carolina,Low,Not Required,Poor,SCD02030
+blind_spot,CO01024,Martin,Colorado,Low,Not Required,Satisfactory,CO02702
+blind_spot,CO01947,Overman,Colorado,Low,Not Required,Not Rated,CO02702
+blind_spot,CO01035,Whiteley-Nelson,Colorado,Low,Not Required,Satisfactory,CO02702
+blind_spot,CO01029,Simon #1,Colorado,Low,Not Required,Satisfactory,CO02702
+blind_spot,CO00891,Crowner,Colorado,Low,Not Required,Fair,CO02702
+blind_spot,CO01025,Mcchivvis,Colorado,Low,Not Required,Not Rated,CO02702
+blind_spot,CO01916,Heart Lake,Colorado,Low,Not Required,Fair,CO02702
+blind_spot,MO10398,Milan Lake Dam South,Missouri,Low,No,Satisfactory,MO11093
+blind_spot,CA00818,Gerle Creek,California,Low,Not Required,Satisfactory,CA00859
+blind_spot,OR00517,Stinking Water Creek,Oregon,Significant,Not Required,Not Rated,OR00082
+cant_say,CA00093,Channel Diversion Dike,California,Low,No,,CA01081
+cant_say,CT00532,Wooley Pond Dam,Connecticut,Significant,No,,CT00043
+cant_say,CT00534,F W Perry Dam,Connecticut,Significant,No,,CT00043
+cant_say,CT00535,Wilshire Pond Dam,Connecticut,Significant,No,,CT00043
+cant_say,CT00536,Topping Road Dam,Connecticut,Significant,No,,CT00043
+cant_say,CT00930,Wilcox Pond Dam,Connecticut,Significant,No,,CT00043
+cant_say,CT00931,Ville Pond Dam,Connecticut,Significant,No,,CT00043
+cant_say,CT00932,Angulus Pond Dam,Connecticut,Significant,No,,CT00043
+cant_say,CT00933,East Pond Dam Greenwich Creek,Connecticut,Significant,No,,CT00043
+cant_say,CT00934,Valley Pond Dam,Connecticut,Significant,No,,CT00043
+cant_say,CT00936,Cross Pond Dam,Connecticut,Significant,No,,CT00043
+cant_say,CT01799,Carringtons Pond Dam,Connecticut,Significant,No,,CT00043
+cant_say,CT01801,Blind Pond Dam,Connecticut,Significant,No,,CT00043
+cant_say,IN03117,Adams Lake Control Structure,Indiana,Low,No,,IN03011
+cant_say,IN03221,Cliff Pettit Dam,Indiana,Significant,No,,IN03011
+cant_say,IN03283,Elkhart River (In-Channel) Dam,Indiana,Low,No,,IN03011
+cant_say,IN03724,Syracuse Lake Control Structure,Indiana,Low,No,,IN03011
+cant_say,CT01902,Ehrsam Pond Dam,Connecticut,Significant,No,,CT00078
+cant_say,CT00056,Siscowit Reservoir Dam,Connecticut,Significant,No,,CT00048
+cant_say,CT01104,Lockwood Pond Dam,Connecticut,Significant,No,,CT00048
+cant_say,CT01107,Collins Pond Dam,Connecticut,Significant,No,,CT00048
+cant_say,CT01108,Greenley Pond Dam,Connecticut,Significant,No,,CT00048
+cant_say,CT01577,Two Acre Pond Dam,Connecticut,Significant,No,,CT00048
+cant_say,NY01504,Oakridge Land & Property Corp Dam,New York,Low,Not Required,,CT00048
+cant_say,CT00809,Rogers Pond Dam,Connecticut,Significant,No,,CT00068
+cant_say,IN00347,Ontario Millpond Dam,Indiana,Significant,No,,IN03010
+cant_say,CT01350,Migeon Pond Dam,Connecticut,Significant,No,,CT00098
+cant_say,NJ00285,Stickle Pond Dam,New Jersey,Low,Not Required,,NJ00028
+cant_say,CT00869,Button Mill Pond Dam,Connecticut,Significant,No,,CT00017
+cant_say,IL55143,Kress Creek Regional Flood Control Dam,Illinois,Low,No,,IL01236
+cant_say,MA00830,Fletcher Pond Dam,Massachusetts,Significant,No,,MA00834
+cant_say,MA00831,Locust Pond Dam,Massachusetts,Significant,No,,MA00834
+cant_say,MA02505,Lower Flint Pond Dam,Massachusetts,Low,Not Required,,MA00834
+cant_say,NH00169,Ayers Pond Dam,New Hampshire,Low,Not Required,,MA00834
+cant_say,NH00332,Salmon Brook I Dam,New Hampshire,Low,Not Required,,MA00834
+cant_say,NH00541,Salmon Brook Dam,New Hampshire,Low,Not Required,,MA00834
+cant_say,NC00033,Loraine Lake Dam,North Carolina,Low,No,,NC02137
+cant_say,VT00162,Lower Orange Reservoir,Vermont,Low,Not Required,,VT00053
+cant_say,VT00308,Hands Mill,Vermont,Significant,Not Required,,VT00053
+cant_say,NM00490,Alameda Dam,New Mexico,Low,Not Required,,NM00405
+cant_say,CT01417,Morehouse Pond Dam,Connecticut,Significant,No,,CT00123
+cant_say,CT00698,West River Pond Dam,Connecticut,Significant,No,,CT00318
+cant_say,CA01360,Bee Canyon Retention Basin,California,Low,No,,CA01426
+cant_say,CA01378,Round Canyon Retarding Basin,California,Low,No,,CA01426
+cant_say,MA00724,Putts Bridge,Massachusetts,Low,Not Required,,MA00722
+cant_say,NJ00206,Lake Tamarack Dam,New Jersey,Low,Not Required,,NJ00249
+cant_say,NJ00217,Crystal Lake Dam,New Jersey,Low,Not Required,,NJ00249
+cant_say,NJ00496,Bear Swamp Pond Dam,New Jersey,Low,Not Required,,NJ00249
+cant_say,NJ00497,Mcmillan Reservoir Dam,New Jersey,Low,Not Required,,NJ00249
+cant_say,NY01347,Forest Lake Dam,New York,Low,Not Required,,NJ00249
+cant_say,NY01348,Cranberry Lake Dam,New York,Low,Not Required,,NJ00249
+cant_say,NY13189,Echo Lake Dam,New York,Low,Not Required,,NJ00249
+cant_say,NY13260,John Patrick Pond Dam,New York,Significant,No,,NJ00249
+cant_say,NY13273,Wesley Chapel Dam #1,New York,Significant,No,,NJ00249
+cant_say,NY14640,Tivoli Lake Spillway,New York,Significant,No,,NJ00249
+cant_say,CT00103,Rugg Brook Reservoir Dam,Connecticut,Significant,No,,CT00500
+cant_say,CT00569,Spaulding Pond Dam,Connecticut,Low,No,,CT00500
+cant_say,CT01644,Grannis Pond Dam,Connecticut,Significant,No,,CT00301
+cant_say,NY00384,Lehigh Valley Dam,New York,Low,Not Required,,NY00709
+cant_say,NY01628,Montour Falls Reservoir Dam,New York,Significant,No,,NY00709
+cant_say,NY00063,Upper Warwick Dam,New York,Low,Not Required,,NY00059
+cant_say,CT01743,Johnsons Pond Dam,Connecticut,Significant,No,,CT00232
+cant_say,CT01940,Mountain View Estate Pond Dam,Connecticut,Significant,No,,CT00013
+cant_say,NH00242,Daniels Lake Dam,New Hampshire,Low,Not Required,,NH00093
+cant_say,NH00482,Perkins Pond Marsh Dam,New Hampshire,Low,Not Required,,NH00093
+cant_say,NH01103,Riverdale Dam,New Hampshire,Low,Not Required,,NH00093
+cant_say,CT01176,Chestnut Hill Pond Dam,Connecticut,Significant,No,,CT00060
+cant_say,CT00942,Babcock Pond Dam,Connecticut,Significant,No,,CT00041
+cant_say,PA00172,Camp Cayuga Lake,Pennsylvania,Low,Not Required,,PA00009
+cant_say,CT01565,Fenn Pond,Connecticut,Significant,No,,CT00504
+cant_say,MA00062,Lake Warner Dam,Massachusetts,Low,Not Required,,MA00973
+cant_say,MA00496,Fitzgerald Lake Dam,Massachusetts,Low,Not Required,,MA00973
+cant_say,MA00847,Cabot Spillway,Massachusetts,Low,Not Required,,MA00973
+cant_say,MA00853,Gardners Falls,Massachusetts,Low,Not Required,,MA00973
+cant_say,NC00793,Camp Durant Lake Dam #1,North Carolina,Low,No,,NC01457
+cant_say,CT01241,Field Dam,Connecticut,Significant,No,,CT00217
+cant_say,CT01868,Taylors Pond Dam,Connecticut,Significant,No,,CT00217
+cant_say,NY13541,East Mountain Lake Dam,New York,Low,No,,NY14845
+cant_say,NY15080,Lake Sekunna Dam,New York,Significant,No,,NY14845
+cant_say,CT01106,Above Pond Dam,Connecticut,Significant,No,,CT00049
+cant_say,IL50192,Barclay Station Detention Dam,Illinois,Low,No,,IL00007
+cant_say,IL50289,Fullersburg Dam,Illinois,Low,No,,IL00007
+cant_say,MN00134,Rice-Skunk Lakes,Minnesota,Low,Not Required,,MN00505
+cant_say,VT00170,Ladd's Mill,Vermont,Low,Not Required,,VT00052
+cant_say,NY00410,Caughdenoy Dam,New York,Low,Not Required,,NY00402
+cant_say,NY00422,Kessinger Taberg Dam,New York,Low,Not Required,,NY00402
+cant_say,NY00638,Wittig Dam,New York,Low,Not Required,,NY00402
+cant_say,NY00802,Jamesville Water District Dam,New York,Low,Not Required,,NY00402
+cant_say,NY01231,Teelins Pond Dam,New York,Low,Not Required,,NY00402
+cant_say,NY01409,Chase Dam,New York,Low,Not Required,,NY00402
+cant_say,NY01447,Cody Pond Dam,New York,Low,Not Required,,NY00402
+cant_say,NY01630,Mcconnellsville Dam,New York,Low,Not Required,,NY00402
+cant_say,NY11736,Snooks Ice Pond Dam,New York,Low,Not Required,,NY00402
+cant_say,IL55144,Churchill Woods Dam,Illinois,Low,No,,IL55014
+cant_say,CT00553,Mcgrath Dam,Connecticut,Low,No,,CT00510
+cant_say,CT00221,Lake Windwing Dam,Connecticut,Significant,No,,CT00108
+cant_say,CT00222,Wataba Lake Dam,Connecticut,Significant,No,,CT00108
+cant_say,CT00811,Saugatuck River Dam,Connecticut,Significant,No,,CT00108
+cant_say,CT01140,Small Pond Dam,Connecticut,Significant,No,,CT00023
+cant_say,CT01203,Keiser Dam,Connecticut,Significant,No,,CT00023
+cant_say,CT01291,Kettletown Brook Pond Dam,Connecticut,Significant,No,,CT00023
+cant_say,CT01292,Pomperaug River Dam,Connecticut,Significant,No,,CT00023
+cant_say,CT01602,Kwoka's Pond Dam,Connecticut,Significant,No,,CT00023
+cant_say,CT01633,Lower Hillhouse Road Pond Dam,Connecticut,Significant,No,,CT00023
+cant_say,CT01635,Goodman Upper Pond Dam,Connecticut,Significant,No,,CT00023
+cant_say,CT01636,Nazelrod Pond Dam,Connecticut,Significant,No,,CT00023
+cant_say,CT01878,Kettletown Detention Dam,Connecticut,Significant,No,,CT00023
+cant_say,NC01093,Lake Walter Dam,North Carolina,Low,No,,NC02159
+cant_say,NJ00193,Lake Sonoma Dam,New Jersey,Low,Not Required,,NJ00205
+cant_say,NJ00537,Harrison Mountain Lake Dam,New Jersey,Low,Not Required,,NJ00205
+cant_say,CA01015,R. Simoni Irrigation,California,Low,No,,CA00807
+cant_say,CT01211,Mccoy Pond Dam,Connecticut,Significant,No,,CT00507
+cant_say,CT00419,Eddy Pray Reservoir,Connecticut,Significant,No,,CT00172
+cant_say,CT50013,Middle Reservoir Dam,Connecticut,Significant,No,,CT00172
+cant_say,GA01998,Kalb Lake  Dam,Georgia,Low,Not Required,,GA00554
+cant_say,ME83024,Stony Brook,Maine,Low,Not Required,,ME00013
+cant_say,NH00052,Shelburne,New Hampshire,Low,Not Required,,ME00013
+cant_say,CT01290,Jeremy Brook Dam,Connecticut,Significant,No,,CT00026
+cant_say,CT01859,Hurley Road Pond Dam,Connecticut,Significant,No,,CT00026
+cant_say,CT01930,Kelley Pond Dam,Connecticut,Significant,No,,CT00026
+cant_say,MD00292,Newpage Westvaco Dam,Maryland,Low,No,,MD00574
+cant_say,MD00392,Piedmont Water Supply Intake Dam,Maryland,Low,No,,MD00574
+cant_say,MI01144,Verona Dam,Michigan,Low,Not Required,,MI00146
+cant_say,CT01114,Merten's Mill Pond Dam,Connecticut,Significant,No,,CT00224
+cant_say,CT01864,West Brook Diversion Dam,Connecticut,Significant,No,,CT00303
+cant_say,CA10394,Sheep Canyon,California,Significant,Not Required,,CA10022
+cant_say,NC07328,Straight Fork Road Dam,North Carolina,Significant,No,,NC00790
+cant_say,NY00701,Unionville,New York,Low,Not Required,,NY00743
+cant_say,CT01306,Stanley Gladysz Dam,Connecticut,Significant,No,,CT00481
+cant_say,OR00594,Bend Hydro (Mirrorpond),Oregon,Significant,No,,OR00566
+cant_say,OR00750,Gilchrist Log Pond,Oregon,Low,Not Required,,OR00566
+cant_say,ME00008,Livermore Falls,Maine,Low,Not Required,,ME00007
+cant_say,ME00009,Otis,Maine,Low,Not Required,,ME00007
+cant_say,ME00010,Jay North Dam and Powerhouse,Maine,Low,Not Required,,ME00007
+cant_say,ME00022,Lovejoy Pond,Maine,Low,Not Required,,ME00007
+cant_say,ME00313,Bear Pond,Maine,Low,Not Required,,ME00007
+cant_say,ME00365,Pleasant Pond,Maine,Low,Not Required,,ME00007
+cant_say,ME00370,Wayne Village,Maine,Low,Not Required,,ME00007
+cant_say,ME00433,Dead River,Maine,Low,Not Required,,ME00007
+cant_say,ME00437,Martin Stream,Maine,Low,Not Required,,ME00007
+cant_say,MA00551,Zero Manufacturing Company Dam,Massachusetts,Significant,No,,MA00723
+cant_say,MA00614,Church Manufacturing Company Dam,Massachusetts,Low,Not Required,,MA00723
+cant_say,NY00219,Wolf Pond Dam,New York,Low,Not Required,,NY00707
+cant_say,NY00220,Lake Clear Outlet Dam,New York,Low,Not Required,,NY00707
+cant_say,NY01113,Camp Adirondack Dam,New York,Low,Not Required,,NY00707
+cant_say,CT01029,Stannard Pond Dam,Connecticut,Significant,No,,CT00400
+cant_say,NH00116,Mine Falls,New Hampshire,Low,Not Required,,NH03813
+cant_say,NH00167,Woodbury Estate Pond Dam,New Hampshire,Significant,No,,NH03813
+cant_say,NH00292,Pine Island Pond Dam,New Hampshire,Low,Not Required,,NH03813
+cant_say,NH00312,Goldman Dam,New Hampshire,Low,Not Required,,NH03813
+cant_say,NH00430,Nashua Canal Dam and Dike,New Hampshire,Low,Not Required,,NH03813
+cant_say,NH00485,Freestyle Farm Pond Dam,New Hampshire,Low,Not Required,,NH03813
+cant_say,NH00509,Little Cohas Brook Dam,New Hampshire,Low,Not Required,,NH03813
+cant_say,NH02383,Manchester Airport Det Pond Dam,New Hampshire,Low,Not Required,,NH03813
+cant_say,OR03979,Rock Creek Hatchery,Oregon,Low,Not Required,,OR00263
+cant_say,CT01610,Ragged Hill Pond Dam,Connecticut,Significant,No,,CT00503
+cant_say,CT00369,Bull Pond Dam,Connecticut,Significant,No,,CT00501
+cant_say,CT00987,Kelly Pond Dam,Connecticut,Significant,No,,CT00501
+cant_say,CT00988,Weiss Pond Dam,Connecticut,Significant,No,,CT00501
+cant_say,CT01214,Minor Pond Dam,Connecticut,Significant,No,,CT00501
+cant_say,CT01897,Stein Pond Dam,Connecticut,Significant,No,,CT00501
+cant_say,CT01629,Valley Lake Dam,Connecticut,Significant,No,,NY00031
+cant_say,NH00596,Locke Lake Dam,New Hampshire,Low,Not Required,,NH00229
+cant_say,NH01089,Adams Pond Dam,New Hampshire,Low,Not Required,,NH00229
+cant_say,MN00046,Pelican Lake,Minnesota,Low,Not Required,,MN00597
+cant_say,MN00047,Lake Ossawinnamakee,Minnesota,Low,Not Required,,MN00597
+cant_say,MN00052,Lake Emily,Minnesota,Low,Not Required,,MN00597
+cant_say,MN00243,Ripple Lake,Minnesota,Low,Not Required,,MN00597
+cant_say,MN00244,Hanging Kettle Lake,Minnesota,Low,Not Required,,MN00597
+cant_say,MN00246,Waukenabo Lake,Minnesota,Low,Not Required,,MN00597
+cant_say,MN00622,Rice River Pool,Minnesota,Low,Not Required,,MN00597
+cant_say,NH00556,Lake Tarleton Dam,New Hampshire,Low,Not Required,,NH00259
+cant_say,VT00271,Howland,Vermont,Significant,Not Required,,VT00013
+cant_say,CT01372,Yellow Mill Dam,Connecticut,Significant,No,,CT00627
+cant_say,CT01904,Still Waters Pond Dam,Connecticut,Low,No,,CT00627
+cant_say,CT00424,Comstock Pond Dam,Connecticut,Low,No,,CT00423
+cant_say,CT01815,Up Dam (H Bigelow V G C),Connecticut,Significant,No,,CT00470
+cant_say,NC01460,Matthews Lake Dam,North Carolina,Low,No,,NC06216
+cant_say,ME00266,Green Lake,Maine,Low,Not Required,,ME00264
+cant_say,NC01958,Pritchard Pond Dam,North Carolina,Significant,No,,NC06658
+cant_say,NC02048,Reinhardt Pond Dam,North Carolina,Significant,No,,NC06658
+cant_say,NC07767,Hart Lake Dam Middle,North Carolina,Significant,No,,NC06658
+cant_say,MI00056,Avery Lake Dam,Michigan,Low,Not Required,,MI00189
+cant_say,MI00076,Crooked Lake Level Control Structure,Michigan,Low,Not Required,,MI00189
+cant_say,MI00173,Hillman,Michigan,Low,Not Required,,MI00189
+cant_say,MI00226,Atlanta Dam,Michigan,Low,Not Required,,MI00189
+cant_say,MI00336,Woodland Dam,Michigan,Low,Not Required,,MI00189
+cant_say,MI01217,Fuller Creek Pond Dam,Michigan,Low,Not Required,,MI00189
+cant_say,NY01177,Lake Oniad Dam,New York,Low,Not Required,,NY00003
+cant_say,ME00084,Shawmut,Maine,Low,Not Required,,ME83054
+cant_say,WA01314,Baker Lake Dam,Washington,Low,Not Required,,WA00172
+cant_say,NJ00158,Durham Pond Dam,New Jersey,Low,Not Required,,NJ00264
+cant_say,TN16701,Pristine Lake 2000 Dam,Tennessee,Low,Not Required,,TN15795
+cant_say,PA01848,Whitetail C,Pennsylvania,Significant,No,,MD00061
+cant_say,NY00336,Briscoe Lake Dam,New York,Low,Not Required,,NY00205
+cant_say,ME00122,Chesterville Marsh,Maine,Low,Not Required,,ME00085
+cant_say,ME00420,Mill Stream,Maine,Low,Not Required,,ME00085
+cant_say,ME00729,Mercer Bog,Maine,Low,Not Required,,ME00085
+cant_say,ME00736,Madison Paper Corp Log,Maine,Low,Not Required,,ME00085
+cant_say,CT00772,Schriber Park (Great Brook Dam),Connecticut,Significant,No,,CT00396
+cant_say,CT00774,Pattaconk Dam #3,Connecticut,Significant,No,,CT00396
+cant_say,CT00777,Upper Pond Dam #1,Connecticut,Significant,No,,CT00396
+cant_say,CT00926,Rubber Pond Dam,Connecticut,Significant,No,,CT00084
+cant_say,VT00048,Winooski No. 8,Vermont,Low,Not Required,,VT00029
+cant_say,VT00063,Curtis Pond,Vermont,Significant,Not Required,,VT00029
+cant_say,VT00081,Kingsbury,Vermont,Low,Not Required,,VT00029
+cant_say,VT00082,Mirror Lake,Vermont,Significant,Not Required,,VT00029
+cant_say,VT00084,Berlin Pond,Vermont,Low,Not Required,,VT00029
+cant_say,VT00108,Bailey Pond,Vermont,Low,Not Required,,VT00029
+cant_say,VT00135,Baker Pond,Vermont,Low,Not Required,,VT00029
+cant_say,VT00248,Woodbury Upper,Vermont,Significant,Not Required,,VT00029
+cant_say,VT00251,Adamant Pond,Vermont,Significant,Not Required,,VT00029
+cant_say,VT00252,Lane,Vermont,Low,Not Required,,VT00029
+cant_say,VT00292,Elmslie,Vermont,Significant,Not Required,,VT00029
+cant_say,VT00311,South Woodbury Pond,Vermont,Significant,Not Required,,VT00029
+cant_say,VT00326,Bolster Reservoir,Vermont,Low,Not Required,,VT00029
+cant_say,VT00348,East Calais Mill,Vermont,Low,Not Required,,VT00029
+cant_say,CT01830,Bone Mill Pond Dam,Connecticut,Significant,No,,CT00161
+cant_say,NH00351,Club Pond Dam,New Hampshire,Low,Not Required,,NH03803
+cant_say,NH00599,Currier Pond Dam,New Hampshire,Low,Not Required,,NH03803
+cant_say,VA061012,Dalton Pond Dam,Virginia,Low,Not Required,,VA153004
+cant_say,NY00705,Hoosick Falls Dam,New York,Low,Not Required,,NY00119
+cant_say,VT00220,Pownal Tannery,Vermont,Low,Not Required,,NY00119
+cant_say,VT00223,Bugbee Mill Pond,Vermont,Low,Not Required,,NY00119
+cant_say,CA00679,Williams,California,Low,No,,CA00680
+cant_say,CT01647,Spring Lake Dam,Connecticut,Significant,No,,CT00037
+cant_say,CT01905,Bristol Myers Squibb Dam,Connecticut,Significant,No,,CT00037
+cant_say,WA00038,Upper Falls Control Works,Washington,Low,Not Required,,WA00068
+cant_say,ME00134,Crocker Pond,Maine,Low,Not Required,,ME00133
+cant_say,VT00019,Lefferts Pond Dam,Vermont,Low,Not Required,,VT00178
+cant_say,NJ00785,Cherokee Lake Dam,New Jersey,Low,Not Required,,NJ00362
+cant_say,NJ00848,Cifrese Dam,New Jersey,Low,Not Required,,NJ00362
+cant_say,VT00050,Peacham Pond,Vermont,Significant,Not Required,,VT00046
+cant_say,CA00570,Graham,California,Low,No,,CA00828
+cant_say,CA10216,Fallen Leaf Lake Dam,California,Significant,Not Required,,CA10162
+cant_say,MD00592,Guilford Road Dam,Maryland,Significant,No,,MD00608
+cant_say,CT01511,Little City Pond,Connecticut,Significant,No,,CT00430
+cant_say,CT01807,Bartman Road Pond Dam,Connecticut,Significant,No,,CT00430
+cant_say,CA00774,Corte Madera,California,Low,No,,CA00106
+cant_say,CA00777,Henry Jr.,California,Low,No,,CA00106
+cant_say,IL00704,Walnut Pond Dam,Illinois,Low,No,,IL01010
+cant_say,IL50003,Belvidere Dam,Illinois,Low,No,,IL01010
+cant_say,IL50309,Cherry Valley Lower Dam,Illinois,Low,No,,IL01010
+cant_say,NC00065,Monroe Lake Dam Lower,North Carolina,Low,No,,NC05624
+cant_say,IL50733,Sangamon Valley Pwd Pcf Dam,Illinois,Significant,No,,IL00146
+cant_say,ME00145,Craig Pond Dam,Maine,Low,Not Required,,ME00144
+cant_say,OR00538,Squaw Lake Dam,Oregon,Significant,Not Required,,OR00624
+cant_say,AL01211,Prestwood,Alabama,Significant,No,,AL83481
+cant_say,AL01215,Hawkins,Alabama,Low,No,,AL83481
+cant_say,VT00023,Seymour Lake,Vermont,Low,Not Required,,VT00021
+cant_say,CA01080,Elderberry Forebay,California,Low,Not Required,,CA00044
+cant_say,PA00631,Lower Lake,Pennsylvania,Low,Not Required,,PA00814
+cant_say,NH01070,Loon Pond Dam,New Hampshire,Low,Not Required,,NH03710
+cant_say,OH02756,Armington Dam No. 1,Ohio,Low,Not Required,,OH00490
+cant_say,TN03518,Dorton Dam,Tennessee,Significant,Not Required,,TN03566
+cant_say,NY00407,Theresa,New York,Low,Not Required,,NY00400
+cant_say,NY00780,Antwerp Dam #2,New York,Low,Not Required,,NY00400
+cant_say,NY00855,Indian Falls,New York,Low,Not Required,,NY00400
+cant_say,NY01350,Antwerp Village Dam,New York,Low,Not Required,,NY00400
+cant_say,NY12020,Sandy Hollow Dam,New York,Significant,Not Required,,NY00400
+cant_say,ME00080,Panther Pond,Maine,Low,Not Required,,ME00070
+cant_say,ME00296,Patte Mill Dam,Maine,Low,Not Required,,ME00070
+cant_say,ME00554,Bear Pond,Maine,Low,Not Required,,ME00070
+cant_say,ME96179,Keoka Lake,Maine,Low,Not Required,,ME00070
+cant_say,OH00513,Troy Low Head Dam,Ohio,Significant,No,,OH00427
+cant_say,VT00034,Fairfax Falls,Vermont,Low,Not Required,,VT00033
+cant_say,VT00039,Cadys Falls,Vermont,Low,Not Required,,VT00033
+cant_say,VT00040,Morrisville,Vermont,Low,Not Required,,VT00033
+cant_say,CT00545,Holbrook Pond Dam,Connecticut,Significant,No,,CT00662
+cant_say,CT00577,Foote Hill Farm Dam,Connecticut,Significant,No,,CT00662
+cant_say,CT00993,Foote Saw Mill Pond Dam,Connecticut,Significant,No,,CT00662
+cant_say,CT01781,Wopowog Pond Dam,Connecticut,Significant,No,,CT00662
+cant_say,CT01783,Wallien Pond,Connecticut,Significant,No,,CT00662
+cant_say,CT01819,Holman Pond Dam,Connecticut,Significant,No,,CT00662
+cant_say,MI00102,Sterner Dam,Michigan,Low,Not Required,,MI00508
+cant_say,MI00509,Lyons Dam,Michigan,Low,Not Required,,MI00508
+cant_say,NC06876,Justice Dam,North Carolina,Low,No,,NC03691
+cant_say,CT00528,Morgan Pond Dam,Connecticut,Significant,No,,CT00231
+cant_say,VT00067,Lake Fairlee,Vermont,Low,Not Required,,VT00005
+cant_say,VT00093,Middle Brook,Vermont,Significant,Not Required,,VT00005
+cant_say,VT00310,Keefe Site 2,Vermont,Significant,Not Required,,VT00005
+cant_say,CT00461,Morosani Pond #2 Dam,Connecticut,Low,No,,CT00473
+cant_say,IN00713,Bass Haven Lake Dam,Indiana,Significant,No,,IN04082
+cant_say,NC05093,Fowler Pond Dam,North Carolina,Significant,No,,NC04986
+cant_say,VT00090,Coles Pond,Vermont,Low,Not Required,,VT00179
+cant_say,SCD01953,Fred Findley Dam,South Carolina,Low,Not Required,,SCD01955
+cant_say,WI00799,Upper Dam,Wisconsin,Low,Not Required,,WI00801
+cant_say,NY00361,Otsego Lake Dam,New York,Low,Not Required,,NY00685
+cant_say,NY01271,Goey Pond Dam,New York,Low,Not Required,,NY00685
+cant_say,NY00312,Sand Lake Dam,New York,Low,Not Required,,NY00305
+cant_say,CA00758,Green Valley Lake,California,Low,No,,CA10021
+cant_say,KS00084,,Kansas,Low,Not Required,,KS00009
+cant_say,KS00102,,Kansas,Low,Not Required,,KS00009
+cant_say,KS00132,,Kansas,Low,Not Required,,KS00009
+cant_say,KS00150,,Kansas,Low,Not Required,,KS00009
+cant_say,KS00263,,Kansas,Low,Not Required,,KS00009
+cant_say,KS00264,Ksnoname 264,Kansas,Low,Not Required,,KS00009
+cant_say,KS00272,,Kansas,Low,Not Required,,KS00009
+cant_say,KS00278,,Kansas,Low,Not Required,,KS00009
+cant_say,KS00901,,Kansas,Low,Not Required,,KS00009
+cant_say,KS00911,,Kansas,Low,Not Required,,KS00009
+cant_say,KS00920,,Kansas,Low,Not Required,,KS00009
+cant_say,KS00921,,Kansas,Low,Not Required,,KS00009
+cant_say,KS00939,,Kansas,Low,Not Required,,KS00009
+cant_say,KS01006,,Kansas,Low,Not Required,,KS00009
+cant_say,KS01056,,Kansas,Low,Not Required,,KS00009
+cant_say,KS01098,,Kansas,Low,Not Required,,KS00009
+cant_say,KS02001,Frd No 8,Kansas,Low,Not Required,,KS00009
+cant_say,KS02002,Frd No 9,Kansas,Low,Not Required,,KS00009
+cant_say,KS02003,Frd No 12,Kansas,Low,Not Required,,KS00009
+cant_say,KS02006,Frd No 15,Kansas,Low,Not Required,,KS00009
+cant_say,KS02009,Frd No 19,Kansas,Low,Not Required,,KS00009
+cant_say,KS02056,Frd No 2,Kansas,Low,Not Required,,KS00009
+cant_say,KS02057,Frd No 3,Kansas,Low,Not Required,,KS00009
+cant_say,KS02059,Frd No 7,Kansas,Low,Not Required,,KS00009
+cant_say,KS02066,Gsd No 26,Kansas,Low,Not Required,,KS00009
+cant_say,KS02079,Dd Vi,Kansas,Low,Not Required,,KS00009
+cant_say,KS02744,,Kansas,Low,Not Required,,KS00009
+cant_say,KS02759,,Kansas,Low,Not Required,,KS00009
+cant_say,KS02908,,Kansas,Low,Not Required,,KS00009
+cant_say,KS02912,,Kansas,Low,Not Required,,KS00009
+cant_say,KS03024,,Kansas,Low,Not Required,,KS00009
+cant_say,KS03033,,Kansas,Low,Not Required,,KS00009
+cant_say,KS03038,,Kansas,Low,Not Required,,KS00009
+cant_say,KS03123,,Kansas,Low,Not Required,,KS00009
+cant_say,KS03184,,Kansas,Low,Not Required,,KS00009
+cant_say,KS03973,,Kansas,Low,Not Required,,KS00009
+cant_say,KS04172,,Kansas,Low,Not Required,,KS00009
+cant_say,KS04181,,Kansas,Low,Not Required,,KS00009
+cant_say,KS04192,,Kansas,Low,Not Required,,KS00009
+cant_say,KS04252,Dd No A-35 (Ash),Kansas,Low,Not Required,,KS00009
+cant_say,KS04530,,Kansas,Low,Not Required,,KS00009
+cant_say,KS05085,,Kansas,Low,Not Required,,KS00009
+cant_say,KS05125,Gs Dd No A-93,Kansas,Low,Not Required,,KS00009
+cant_say,KS05440,Gsd No B-45 (Gc 8),Kansas,Low,Not Required,,KS00009
+cant_say,KS05441,Gsd No B-42 (Gc 13),Kansas,Low,Not Required,,KS00009
+cant_say,KS05468,Gsd No B-51 (Gc 14),Kansas,Low,Not Required,,KS00009
+cant_say,KS05506,Gsd No B-27 (Gc 7),Kansas,Low,Not Required,,KS00009
+cant_say,KS05507,Gsd No B-44 (Gc 9),Kansas,Low,Not Required,,KS00009
+cant_say,KS07018,Gsd No B-71 (Gc 10),Kansas,Low,Not Required,,KS00009
+cant_say,KS07044,Dd No 25-18 (Studer),Kansas,Low,Not Required,,KS00009
+cant_say,KS07055,Dd No 17-16,Kansas,Low,Not Required,,KS00009
+cant_say,KS07068,Dd No 21-15,Kansas,Low,Not Required,,KS00009
+cant_say,KS07232,Dd No 4-15 (Atwater),Kansas,Low,Not Required,,KS00009
+cant_say,KS07233,Dd No 2-15 (Smith),Kansas,Low,Not Required,,KS00009
+cant_say,KS07238,Gs Dd No A-84 (Circle Sc),Kansas,Low,Not Required,,KS00009
+cant_say,KS07239,Dd No 1-23 (Howes),Kansas,Low,Not Required,,KS00009
+cant_say,KS07244,Gs Dd No A-78 (Utterback),Kansas,Low,Not Required,,KS00009
+cant_say,KS07255,Gs Dd No 4-4a (Beam),Kansas,Low,Not Required,,KS00009
+cant_say,KS07263,Gs Dd No 1-3,Kansas,Low,Not Required,,KS00009
+cant_say,KS07270,Dd No 3-16a,Kansas,Low,Not Required,,KS00009
+cant_say,KS07273,Gs Dd No A-94,Kansas,Low,Not Required,,KS00009
+cant_say,KS07286,Gs Dd No E-9 (Kirkham),Kansas,Low,Not Required,,KS00009
+cant_say,KS07430,Gs Dd No A-36 (Ash),Kansas,Low,Not Required,,KS00009
+cant_say,KS07690,Dd No 4-2,Kansas,Low,Not Required,,KS00009
+cant_say,KS07905,Gsdd B-30 (Gc Gs 11),Kansas,Low,Not Required,,KS00009
+cant_say,KS09030,Dd No A-54,Kansas,Low,Not Required,,KS00009
+cant_say,KS09093,Gs Dd No A-19,Kansas,Low,Not Required,,KS00009
+cant_say,KS09109,Gs Dd No 4-13,Kansas,Low,Not Required,,KS00009
+cant_say,KS09170,Gs Dd No B-29,Kansas,Low,Not Required,,KS00009
+cant_say,KS09175,Gs Dd No C 22-8,Kansas,Low,Not Required,,KS00009
+cant_say,KS09183,Gs Dd No A-82,Kansas,Low,Not Required,,KS00009
+cant_say,KS09226,Gs Dd No 17-20a,Kansas,Low,Not Required,,KS00009
+cant_say,KS09238,Gs Dd No 4-14b,Kansas,Low,Not Required,,KS00009
+cant_say,KS09239,Gs Dd No 3-18,Kansas,Low,Not Required,,KS00009
+cant_say,KS09268,Wahaus Dam,Kansas,Low,Not Required,,KS00009
+cant_say,KS09304,Dd No A-25,Kansas,Low,Not Required,,KS00009
+cant_say,KS09514,Rice Farms Irrigation Pond,Kansas,Low,Not Required,,KS00009
+cant_say,CT00270,Windsorville Pond Dam,Connecticut,Significant,No,,CT01728
+cant_say,CT00280,Schwartz Pond Dam,Connecticut,Significant,No,,CT01728
+cant_say,CT00281,Whites Pond Dam,Connecticut,Significant,No,,CT01728
+cant_say,CT00316,Blast & Cast Pond Dam,Connecticut,Significant,No,,CT01728
+cant_say,CT01631,Worthington Pond Dam,Connecticut,Significant,No,,CT01728
+cant_say,MA00719,Chicopee,Massachusetts,Low,Not Required,,CT01728
+cant_say,MA00736,Russell Dam,Massachusetts,Low,Not Required,,CT01728
+cant_say,MA00737,Woronoco - South Dam,Massachusetts,Low,No,,CT01728
+cant_say,NY15085,Spruce Lake Dam,New York,Low,Not Required,,NY00050
+cant_say,CA01460,Montana Lake,California,Low,No,,CA00140
+cant_say,UT51829,Henrietta Dam,Utah,Significant,No,,UT10131
+cant_say,CA00742,Lindero,California,Low,No,,CA00739
+cant_say,NC04367,The Falls Dam,North Carolina,Low,No,,SC00529
+cant_say,MA00634,Hunts Pond,Massachusetts,Low,Not Required,,MA00963
+cant_say,MA00854,Tannery Pond,Massachusetts,Low,Not Required,,MA00963
+cant_say,GA09063,Clements Lake Dam,Georgia,Low,Not Required,,GA05297
+cant_say,CA00657,Foothill Ranch,California,Low,No,,CA00656
+cant_say,IL55073,Milne Creek Weir Dam,Illinois,Low,No,,IL00001
+cant_say,IL55181,Pilcher Park Dam,Illinois,Significant,No,,IL00001
+cant_say,CA00112,Upper Otay,California,Low,No,,CA00109
+cant_say,MN00734,Mill Creek,Minnesota,Low,Not Required,,MN00506
+cant_say,VT00032,Milton,Vermont,Low,Not Required,,VT00031
+cant_say,PA01212,Sadsbury Twp Detention Pond 1,Pennsylvania,Low,Not Required,,PA00023
+cant_say,PA01560,Pine Grove,Pennsylvania,Low,Not Required,,PA00023
+cant_say,ME00128,Spencer Lake,Maine,Low,Not Required,,ME00089
+cant_say,ME00441,King and Bartlett Lake,Maine,Low,Not Required,,ME00089
+cant_say,KY00314,Cave Fork Lake Dam,Kentucky,Low,Not Required,,KY01170
+cant_say,KY00572,Wiser Oil Res No 2,Kentucky,Low,Not Required,,KY01170
+cant_say,KY00573,Wiser Oil Res No 3,Kentucky,Low,Not Required,,KY01170
+cant_say,KY00574,Wiser Oil Reservoir No 4,Kentucky,Low,Not Required,,KY01170
+cant_say,KY00575,Wiser Oil Res No 6,Kentucky,Low,Not Required,,KY01170
+cant_say,KY00576,Hell Creek Reservoir,Kentucky,Low,Not Required,,KY01170
+cant_say,KY00577,Standing Rock Dam,Kentucky,Low,Not Required,,KY01170
+cant_say,KY00581,Camp Burnamwood Lake Dam No 1,Kentucky,Low,Not Required,,KY01170
+cant_say,KY00586,Echo Dam,Kentucky,Low,Not Required,,KY01170
+cant_say,KY00587,Cliffview Resort Dam,Kentucky,Low,Not Required,,KY01170
+cant_say,KY00724,Ken Brad,Kentucky,Significant,Not Required,,KY01170
+cant_say,KY00884,Wagner & Lamb Oil Field Dam,Kentucky,Low,Not Required,,KY01170
+cant_say,KY00902,David Hawkins Lake Dam,Kentucky,Low,Not Required,,KY01170
+cant_say,KY01078,Kentucky Mulch Dam,Kentucky,Low,Not Required,,KY01170
+cant_say,KY01203,Kentucky River Lock and Dam No. 11,Kentucky,Significant,No,,KY01170
+cant_say,KY01204,Kentucky River Lock and Dam 12,Kentucky,Low,Not Required,,KY01170
+cant_say,KY01205,Kentucky River Lock & Dam 13,Kentucky,Low,Not Required,,KY01170
+cant_say,KY01206,Kentucky River Lock & Dam 14,Kentucky,Significant,Not Required,,KY01170
+cant_say,CA00340,Kerckhoff,California,Low,Not Required,,CA10154
+cant_say,NJ00498,Shepherd Lake Dam,New Jersey,Low,Not Required,,NJ00194
+cant_say,NH00036,Morey Pond Dam,New Hampshire,Low,Not Required,,NH03848
+cant_say,NH00257,Tannery Pond Dam,New Hampshire,Low,Not Required,,NH03848
+cant_say,NH00622,Cole Pond Dam,New Hampshire,Low,Not Required,,NH03848
+cant_say,AL01085,Talladega Lake,Alabama,Low,No,,AL01418
+cant_say,AL01350,Birmingham Saw Works Lake Dam,Alabama,Low,No,,AL01418
+cant_say,AL01674,Gulf States Columbiana Sw Dam,Alabama,Significant,No,,AL01418
+cant_say,NY01381,Twin Lakes Dam,New York,Low,Not Required,,NY00413
+cant_say,NY01093,Massawippa Lake Dam,New York,Low,Not Required,,NY00768
+cant_say,NY16202,Brooks Hollow Dam,New York,Low,Not Required,,NY00768
+cant_say,AL01068,Hickman,Alabama,Significant,No,,AL01416
+cant_say,AL01251,Hardin,Alabama,Low,No,,AL01416
+cant_say,MI00163,Cataract Hydroelectric,Michigan,Low,Not Required,,MI00167
+cant_say,NC01035,Lake Shore Dam,North Carolina,Significant,No,,NC04536
+cant_say,NC01336,General Electric Dam #2,North Carolina,Low,No,,NC04536
+cant_say,MN01258,Christine,Minnesota,Low,Not Required,,MN01721
+cant_say,MN01259,Hickson,Minnesota,Low,Not Required,,MN01721
+cant_say,ND00176,Christine Dam,North Dakota,Low,Not Required,,MN01721
+cant_say,ME00034,Bar Mills Dam,Maine,Low,Not Required,,ME00033
+cant_say,ME00036,Bonny Eagle,Maine,Low,Not Required,,ME00033
+cant_say,ME00037,Hiram,Maine,Low,Not Required,,ME00033
+cant_say,ME00038,Swans Falls,Maine,Low,Not Required,,ME00033
+cant_say,ME83031,New River Channel Dam,Maine,Low,Not Required,,ME00033
+cant_say,NC01101,Jernigan Lake Dam,North Carolina,Low,No,,NC02981
+cant_say,NC00539,Marsh Lake Dam,North Carolina,Low,No,,NC07450
+cant_say,NY00734,Setting Pole Rapids Dam,New York,Low,Not Required,,NY00945
+cant_say,MD00635,Aspen Lake,Maryland,Significant,No,,MD00003
+cant_say,MS06108,Eads Creek Dam,Mississippi,Low,Not Required,,MS00601
+cant_say,NM00103,Las Uvas Detention Dam #1,New Mexico,Low,Not Required,,NM00230
+cant_say,NM00106,Las Uvas Detention Dam #6,New Mexico,Low,Not Required,,NM00230
+cant_say,PA01797,Area 3/4 Lower Sed Pond,Pennsylvania,Low,Not Required,,PA01273
+cant_say,CA00593,Dolcini,California,Low,No,,CA01083
+cant_say,NC01297,Richard Wood Lower Dam,North Carolina,Low,No,,GA00844
+cant_say,NC01300,Mead Lake,North Carolina,Significant,Not Required,,NC00789
+cant_say,ME00165,Lake Hebron,Maine,Low,Not Required,,ME00163
+cant_say,ME00604,Wilson Stream,Maine,Low,Not Required,,ME00163
+cant_say,ME00655,First Davis Pond,Maine,Low,Not Required,,ME00163
+cant_say,NC00836,Dickens Lake Dam,North Carolina,Low,No,,NC03642
+cant_say,NC03641,Wray Dam,North Carolina,Low,No,,NC03642
+cant_say,NH00129,Canaan,New Hampshire,Low,Not Required,,NH00414
+cant_say,NH00366,Gilman,New Hampshire,Low,Not Required,,NH00414
+cant_say,NH00584,Back Lake Dam,New Hampshire,Low,Not Required,,NH00414
+cant_say,NH01066,Israel River Dam,New Hampshire,Low,Not Required,,NH00414
+cant_say,CT00164,Mill Pond Dam,Connecticut,Significant,No,,CT01709
+cant_say,CT00667,Podunk Pond Dam,Connecticut,Significant,No,,CT01709
+cant_say,CT01032,Folly Pond Dam,Connecticut,Significant,No,,CT01709
+cant_say,CT01421,Scarritts Mill Dam,Connecticut,Significant,No,,CT01709
+cant_say,CT01741,Schweitzer Pond Dam,Connecticut,Significant,No,,CT01709
+cant_say,MI00332,Big Bradford Lake Level Control Structure,Michigan,Low,Not Required,,MI00186
+cant_say,MI01810,Lake St Helen Lake Level Control,Michigan,Low,Not Required,,MI00186
+cant_say,MN00598,Cloquet,Minnesota,Low,Not Required,,MN00604
+cant_say,CA01012,Kelly Cabin Can,California,Low,No,,CA00287
+cant_say,CA01016,Laurel Springs Club,California,Low,No,,CA00287
+cant_say,NC01344,Millersville Dam,North Carolina,Low,No,,NC00394
+cant_say,NC05172,Norwood Dam,North Carolina,Significant,No,,NC01003
+cant_say,CA01238,Isabel Lake No. 1,California,Low,No,,CA01546
+cant_say,CA01255,Isabel Lake No. 2,California,Low,No,,CA01546
+cant_say,NY01378,Weller Pond Dam,New York,Low,Not Required,,NY00200
+cant_say,AL01601,Schmitt Dam,Alabama,Significant,No,,AL83491
+cant_say,MI02553,Pickerel (Bergess Lake) Dam,Michigan,Low,Not Required,,MI00195
+cant_say,CA01011,Coit,California,Low,No,,CA00299
+cant_say,CA01013,Murry,California,Low,No,,CA00299
+cant_say,SCD03446,Mcnairs Millpond Dam,South Carolina,Significant,No,,SCD05032
+cant_say,SCD03447,Carraway Pond Dam,South Carolina,Low,Not Required,,SCD05032
+cant_say,CA10387,Rice #1,California,Significant,Not Required,,CA00240
+cant_say,NY00138,Curtis,New York,Low,Not Required,,NY00136
+cant_say,NY00145,Palmer Falls,New York,Low,Not Required,,NY00136
+cant_say,NY01125,Arbutus Pond Dam,New York,Low,Not Required,,NY00136
+cant_say,NY01162,Indian Lake Power & Light CO Dam,New York,Significant,No,,NY00136
+cant_say,NY01376,Beaver Flow Dam,New York,Low,Not Required,,NY00136
+cant_say,OR00073,Lower Clark Reservoir,Oregon,Low,Not Required,,OR00582
+cant_say,OR00760,Riley Horn Dam,Oregon,Low,Not Required,,OR00582
+cant_say,OR00761,Mud Creek #1 Reservoir,Oregon,Low,Not Required,,OR00582
+cant_say,OR02374,Mc Nulty Dam,Oregon,Low,Not Required,,OR00582
+cant_say,OR03336,Twin Springs Dam,Oregon,Low,Not Required,,OR00582
+cant_say,KY01158,Hank Whitman Dam,Kentucky,Low,Not Required,,KY01202
+cant_say,NC00904,Taylor Millpond Dam,North Carolina,Significant,No,,NC01379
+cant_say,NC00905,Camp Charles Lake Dam,North Carolina,Low,No,,NC01379
+cant_say,NC00908,Murray Lake Dam,North Carolina,Significant,No,,NC01379
+cant_say,NC00910,Morgan Lake Dam,North Carolina,Low,No,,NC01379
+cant_say,NC00991,Privette Lake Dam #2,North Carolina,Low,No,,NC01379
+cant_say,NC03229,Chamblee Dam,North Carolina,Low,No,,NC01379
+cant_say,NC03009,Kruger Lake Dam,North Carolina,Significant,No,,NC05974
+cant_say,AZ00137,Mclellan,Arizona,Low,Not Required,,AZ00095
+cant_say,ID00214,Monroe,Idaho,Low,Not Required,,ID00056
+cant_say,WI00796,Middle Dam,Wisconsin,Low,Not Required,,WI00732
+cant_say,WI00824,Mondeaux Dam,Wisconsin,Significant,Not Required,,WI00732
+cant_say,GA03693,City Mills Lake Dam,Georgia,Low,Not Required,,AL01432
+cant_say,GA05180,Eagle and Phoenix Mill Lake Dam,Georgia,Low,Not Required,,AL01432
+cant_say,NC05760,Wilderness Creek Falls Dam Lower,North Carolina,Low,No,,TN13910
+cant_say,NC06694,Sunset Drive Dam,North Carolina,Significant,No,,NC00371
+cant_say,CA10233,Blue Lake,California,Low,Not Required,,CA00300
+cant_say,SCD02046,Collums Millpond Dam,South Carolina,Low,Not Required,,SCD02032
+cant_say,ME00028,Mahaney,Maine,Low,Not Required,,ME00026
+cant_say,ME00029,Rangeley,Maine,Low,Not Required,,ME00026
+cant_say,MS05176,Ms05176 Lake Dam,Mississippi,Low,Not Required,,MS01683
+cant_say,SCD01437,Shepherds Pond Dam,South Carolina,Low,Not Required,,SC00140
+cant_say,SCD03661,York County Dam,South Carolina,Low,Not Required,,SC00140
+cant_say,SCD03663,James Cameron Dam 1,South Carolina,Low,Not Required,,SC00140
+cant_say,SCD03664,James Cameron Dam 2,South Carolina,Low,Not Required,,SC00140
+cant_say,SCD04066,G Stanley Rose Dam,South Carolina,Low,Not Required,,SC00140
+cant_say,SCD04120,Jake Alvarez Pond Dam,South Carolina,Low,Not Required,,SC00140
+cant_say,GA01088,Cedar Lakes Dam (Upper),Georgia,Low,Not Required,,GA05821
+cant_say,GA01889,Mathis Lake Dam,Georgia,Low,Not Required,,GA05821
+cant_say,GA06544,White Oak Farm Lake Dam,Georgia,Low,Not Required,,GA05821
+cant_say,OR03698,Hicks Canyon Dam,Oregon,Low,Not Required,,OR00122
+cant_say,GA00868,Riverview Diversion Dam,Georgia,Low,Not Required,,GA00830
+cant_say,GA00870,Langdale,Georgia,Low,Not Required,,GA00830
+cant_say,SCD00211,Isabel Fanning Dam,South Carolina,Low,Not Required,,SCD00206
+cant_say,SCD00222,Evergreen Timberland Dam,South Carolina,Significant,No,,SCD00206
+cant_say,NC00446,Worthville Lake Dam,North Carolina,Low,No,,NC05997
+cant_say,NC00620,Hackney Millpond Dam,North Carolina,Low,No,,NC05997
+cant_say,NC00707,Randolph Mill Lake Dam,North Carolina,Low,No,,NC05997
+cant_say,NC00709,Coleridge,North Carolina,Low,Not Required,,NC05997
+cant_say,NC00725,Ramseur Lake Dam,North Carolina,Low,No,,NC05997
+cant_say,NC00751,Lockville,North Carolina,Low,Not Required,,NC05997
+cant_say,NC03805,Hancock Dam,North Carolina,Low,No,,NC05997
+cant_say,NC06380,Mann Irrigation Pond Dam,North Carolina,Significant,No,,NC05997
+cant_say,MT03735,South Axolotl Lake Dam,Montana,Low,Not Required,,MT00561
+cant_say,CA00907,Lake Cuyamaca,California,Low,No,,CA00234
+cant_say,CA10389,Lake Mamie,California,Significant,Not Required,,CA00090
+cant_say,NY00765,Mountain Lake Dam,New York,Low,Not Required,,NY00696
+cant_say,NY00990,Sunset Lake Dam,New York,Low,Not Required,,NY00696
+cant_say,NY01226,Hull Pond Dam,New York,Low,Not Required,,NY00321
+cant_say,NY01277,Hilldale Pond Dam,New York,Low,Not Required,,NY00696
+cant_say,NY01278,Dixie Lake Dam,New York,Low,Not Required,,NY00696
+cant_say,NY01279,Grossingers Lake Dam,New York,Significant,No,,NY00696
+cant_say,NY16164,Twin Ponds Dam - Lower,New York,Low,Not Required,,NY00696
+cant_say,NC00480,Eury,North Carolina,Low,Not Required,,NC00494
+cant_say,NC06403,Midland Multi-Modal Industrial Park Swm Dam,North Carolina,Significant,No,,NC00494
+cant_say,OR00718,Suttle,Oregon,Significant,Not Required,,OR00549
+cant_say,CA00817,Camino,California,Low,Not Required,,CA00823
+cant_say,AL00549,Jeff Beard,Alabama,Low,No,,AL01425
+cant_say,AL00550,Stephens Mill,Alabama,Significant,No,,AL01425
+cant_say,AL00878,Russell Mills,Alabama,Low,No,,AL01425
+cant_say,CA10224,Herring Creek Reservoir,California,Significant,Not Required,,CA00387
+cant_say,OK02345,Sallisaw Park Lake,Oklahoma,Low,Not Required,,OK10301
+cant_say,OK10674,Quinton,Oklahoma,Low,Not Required,,OK10301
+cant_say,OK10675,Coblentz,Oklahoma,Low,Not Required,,OK10301
+cant_say,NC06605,Kyle Siler Dam,North Carolina,Significant,No,,NC00547
+cant_say,OR00435,Cottonwood (Drewsey),Oregon,Significant,Not Required,,OR00082
+cant_say,CA00546,Morning Star,California,Low,No,,CA01527
+cant_say,CA10229,Upper Salmon,California,Significant,Not Required,,CA00863
+cant_say,CA10231,Packer Lake,California,Significant,Not Required,,CA00863
+cant_say,OR00585,Anderson-Rose Diversion Dam,Oregon,Low,Not Required,,OR00558
+cant_say,OR00586,Lost River Diversion Dam,Oregon,Low,Not Required,,OR00558
+cant_say,PA01731,Eisenhart Mill,Pennsylvania,Low,Not Required,,MD00097
+cant_say,CA00095,Upper Gorge,California,Low,No,,CA00098
+cant_say,NV00074,Boies Reservoir Dam,Nevada,Low,Not Required,,ID00044
+cant_say,NV00210,Cow Creek Dam,Nevada,Low,Not Required,,ID00044
+cant_say,NV10957,East Valley Pond #2 Dam,Nevada,Low,Not Required,,ID00044
+cant_say,NV10964,Valley Evaporation Pond 3,Nevada,Low,Not Required,,ID00044
+cant_say,AZ00281,Red Lake Tank Dam,Arizona,Low,Not Required,,AZ82203
+cant_say,AZ00294,Swale Tank Dam,Arizona,Low,Not Required,,AZ82203
+cant_say,CA00447,Longley Dam,California,Low,Not Required,,CA00084
+cant_say,CA00539,Lake Mary,California,Low,No,,CA00358
+cant_say,CA00822,Rubicon Main,California,Low,Not Required,,CA00857
+cant_say,NC00559,Stump Lake Dam,North Carolina,Low,No,,NC83453
+cant_say,CA00402,Pit No. 5 Diversion,California,Low,Not Required,,CA00414
+cant_say,CA00648,Poore Lake Reservoir,California,Low,No,,CA01473
+cant_say,NY01285,Black Lake Dam,New York,Low,Not Required,,NY00506
+cant_say,NY01286,Lake Superior Dam,New York,Low,Not Required,,NY00506
+cant_say,OR00374,Goodrich Reservoir,Oregon,Significant,No,,OR00592
+cant_say,OR00572,Round Valley,Oregon,Low,Not Required,,OR00584

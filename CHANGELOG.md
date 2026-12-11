@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-11 (night, IST): ranges, SQL check, "records can't say", frozen lists
+- eval/intervals.py: 95% ranges for ResNet agreement (Wilson), the real-failure odds ratio (Robins-Breslow-Greenland, plus a bootstrap over failed dams) and the map baseline.
+- eval/sql_crosscheck.py: the audit as one DuckDB WITH RECURSIVE query; identical 579 / 192 / 27 dams and 673 pairs as the Cypher; in CI.
+- queries/cant_say.cypher: 577 no-plan dams upstream of a High-hazard dam whose chain NID lacks the data to screen; listed, not flagged; in smoke.sh and the app.
+- eval/frozen/: the red list, blind spot and can't-say lists frozen with a sha256, with a script to check them against any later NID release.
+
 ## 2026-12-09 (late night, IST): judge-facing README
 - README now opens with a one-minute summary, a "For judges" block (one relate command that prints 579 and 192, with expected output), and "How it uses Relate" (mode, why, schema, the blind-spot Cypher inline). Checks against outside sources (ResNet, real failures) now come before the map comparison.
 - scripts/crosscheck.py: re-walks every chain in plain Python from single links and gets the same 579 / 192 / 27 as the Cypher; runs in CI.

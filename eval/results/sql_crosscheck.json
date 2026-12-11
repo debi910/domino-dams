@@ -1,0 +1,21 @@
+{
+ "cypher": {
+  "flags": 579,
+  "blind_spot": 192,
+  "red_list": 27,
+  "pairs": 673,
+  "seconds": 8.8,
+  "query_lines": 5
+ },
+ "sql_duckdb": {
+  "flags": 579,
+  "blind_spot": 192,
+  "red_list": 27,
+  "pairs": 673,
+  "seconds": 0.0,
+  "query_lines": 9,
+  "duckdb": "2.0.1"
+ },
+ "identical_dam_lists": true,
+ "identical_pairs": true
+}
