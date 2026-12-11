@@ -1,7 +1,7 @@
 # Domino: dams rated as if they stood alone
 
 **Live demo: https://silver-mooncake-4ade16.netlify.app/** (Relate runs in your browser as WebAssembly; no login, no API key)
-<!-- VIDEO LINK: add the YouTube/Vimeo URL here at submission -->
+**Demo video (1:55): https://youtu.be/u5KzW0ZuwyM**
 
 On 19 May 2020, Edenville Dam on Michigan's Tittabawassee River failed, and its flood "overtopped and destroyed the downstream Sanford Dam" ([ASCE Civil Engineering, May 2022](https://asce.org/publications-and-news/civil-engineering-source/civil-engineering-magazine/article/2022/05/michigan-dam-failures-were-foreseeable-and-preventable-report-finds)). Domino's river graph puts Sanford 18.0 km below Edenville.
 
