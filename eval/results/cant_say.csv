@@ -1,0 +1,578 @@
+state,dam,name,nid_hazard,eap,reaches_high_dam,reaches_name,river_km,buildings_below_reached_dam
+California,CA00093,Channel Diversion Dike,Low,No,CA01081,Los Angeles Reservoir,0.276,5830.0
+Connecticut,CT00532,Wooley Pond Dam,Significant,No,CT00043,American Felt Dam,6.028,3650.0
+Connecticut,CT00534,F W Perry Dam,Significant,No,CT00043,American Felt Dam,9.106000000000002,3650.0
+Connecticut,CT00535,Wilshire Pond Dam,Significant,No,CT00043,American Felt Dam,10.472000000000001,3650.0
+Connecticut,CT00536,Topping Road Dam,Significant,No,CT00043,American Felt Dam,9.546,3650.0
+Connecticut,CT00930,Wilcox Pond Dam,Significant,No,CT00043,American Felt Dam,3.649,3650.0
+Connecticut,CT00931,Ville Pond Dam,Significant,No,CT00043,American Felt Dam,4.504,3650.0
+Connecticut,CT00932,Angulus Pond Dam,Significant,No,CT00043,American Felt Dam,0.54,3650.0
+Connecticut,CT00933,East Pond Dam Greenwich Creek,Significant,No,CT00043,American Felt Dam,6.2700000000000005,3650.0
+Connecticut,CT00934,Valley Pond Dam,Significant,No,CT00043,American Felt Dam,7.575,3650.0
+Connecticut,CT00936,Cross Pond Dam,Significant,No,CT00043,American Felt Dam,11.885000000000002,3650.0
+Connecticut,CT01799,Carringtons Pond Dam,Significant,No,CT00043,American Felt Dam,7.955,3650.0
+Connecticut,CT01801,Blind Pond Dam,Significant,No,CT00043,American Felt Dam,4.029,3650.0
+Indiana,IN03117,Adams Lake Control Structure,Low,No,IN03011,Twin Branch,134.738,3598.0
+Indiana,IN03221,Cliff Pettit Dam,Significant,No,IN03011,Twin Branch,130.285,3598.0
+Indiana,IN03283,Elkhart River (In-Channel) Dam,Low,No,IN03011,Twin Branch,19.496,3598.0
+Indiana,IN03724,Syracuse Lake Control Structure,Low,No,IN03011,Twin Branch,84.35799999999999,3598.0
+Connecticut,CT01902,Ehrsam Pond Dam,Significant,No,CT00078,Lake Forest Dam,3.691,3462.0
+Connecticut,CT00056,Siscowit Reservoir Dam,Significant,No,CT00048,North Stamford Reservoir Dam,9.122,2881.0
+Connecticut,CT01104,Lockwood Pond Dam,Significant,No,CT00048,North Stamford Reservoir Dam,6.407,2881.0
+Connecticut,CT01107,Collins Pond Dam,Significant,No,CT00048,North Stamford Reservoir Dam,4.772,2881.0
+Connecticut,CT01108,Greenley Pond Dam,Significant,No,CT00048,North Stamford Reservoir Dam,4.324,2881.0
+Connecticut,CT01577,Two Acre Pond Dam,Significant,No,CT00048,North Stamford Reservoir Dam,4.7059999999999995,2881.0
+New York,NY01504,Oakridge Land & Property Corp Dam,Low,Not Required,CT00048,North Stamford Reservoir Dam,11.600999999999999,2881.0
+Connecticut,CT00809,Rogers Pond Dam,Significant,No,CT00068,Mercers Pond Dam,0.711,2870.0
+Indiana,IN00347,Ontario Millpond Dam,Significant,No,IN03010,Elkhart,83.044,2727.0
+Connecticut,CT01350,Migeon Pond Dam,Significant,No,CT00098,Stillwater Pond Dam,4.248,2248.0
+New Jersey,NJ00285,Stickle Pond Dam,Low,Not Required,NJ00028,Kakeout Dike,3.048,2222.0
+Connecticut,CT00869,Button Mill Pond Dam,Significant,No,CT00017,Samp Mortar Reservoir Dam,4.713,2209.0
+Illinois,IL55143,Kress Creek Regional Flood Control Dam,Low,No,IL01236,Fawell Dam,15.889,2031.0
+Massachusetts,MA00830,Fletcher Pond Dam,Significant,No,MA00834,Guard Lock & Gates,8.421,1958.0
+Massachusetts,MA00831,Locust Pond Dam,Significant,No,MA00834,Guard Lock & Gates,14.571,1958.0
+Massachusetts,MA02505,Lower Flint Pond Dam,Low,Not Required,MA00834,Guard Lock & Gates,10.666,1958.0
+New Hampshire,NH00169,Ayers Pond Dam,Low,Not Required,MA00834,Guard Lock & Gates,14.629,1958.0
+New Hampshire,NH00332,Salmon Brook I Dam,Low,Not Required,MA00834,Guard Lock & Gates,22.253999999999998,1958.0
+New Hampshire,NH00541,Salmon Brook Dam,Low,Not Required,MA00834,Guard Lock & Gates,20.173,1958.0
+North Carolina,NC00033,Loraine Lake Dam,Low,No,NC02137,Loch Lomond Dam,1.545,1930.0
+Vermont,VT00162,Lower Orange Reservoir,Low,Not Required,VT00053,East Barre,3.241,1898.0
+Vermont,VT00308,Hands Mill,Significant,Not Required,VT00053,East Barre,7.721,1898.0
+New Mexico,NM00490,Alameda Dam,Low,Not Required,NM00405,Las Cruces Dam,6.324,1788.0
+Connecticut,CT01417,Morehouse Pond Dam,Significant,No,CT00123,Lake Winnemaug Dam,1.589,1731.0
+Connecticut,CT00698,West River Pond Dam,Significant,No,CT00318,Lake Watrous Dam,1.866,1699.0
+California,CA01360,Bee Canyon Retention Basin,Low,No,CA01426,Marshburn Retarding Basin,2.926,1648.0
+California,CA01378,Round Canyon Retarding Basin,Low,No,CA01426,Marshburn Retarding Basin,3.336,1648.0
+Massachusetts,MA00724,Putts Bridge,Low,Not Required,MA00722,Indian Orchard,2.199,1591.0
+New Jersey,NJ00206,Lake Tamarack Dam,Low,Not Required,NJ00249,Pompton Lakes Dam,10.148,1503.0
+New Jersey,NJ00217,Crystal Lake Dam,Low,Not Required,NJ00249,Pompton Lakes Dam,6.162,1503.0
+New Jersey,NJ00496,Bear Swamp Pond Dam,Low,Not Required,NJ00249,Pompton Lakes Dam,15.365,1503.0
+New Jersey,NJ00497,Mcmillan Reservoir Dam,Low,Not Required,NJ00249,Pompton Lakes Dam,14.503,1503.0
+New York,NY01347,Forest Lake Dam,Low,Not Required,NJ00249,Pompton Lakes Dam,48.394,1503.0
+New York,NY01348,Cranberry Lake Dam,Low,Not Required,NJ00249,Pompton Lakes Dam,46.812999999999995,1503.0
+New York,NY13189,Echo Lake Dam,Low,Not Required,NJ00249,Pompton Lakes Dam,43.507,1503.0
+New York,NY13260,John Patrick Pond Dam,Significant,No,NJ00249,Pompton Lakes Dam,32.822,1503.0
+New York,NY13273,Wesley Chapel Dam #1,Significant,No,NJ00249,Pompton Lakes Dam,31.146,1503.0
+New York,NY14640,Tivoli Lake Spillway,Significant,No,NJ00249,Pompton Lakes Dam,28.432,1503.0
+Connecticut,CT00103,Rugg Brook Reservoir Dam,Significant,No,CT00500,Mad River Flood Control Dam,3.063,1483.0
+Connecticut,CT00569,Spaulding Pond Dam,Low,No,CT00500,Mad River Flood Control Dam,11.908,1483.0
+Connecticut,CT01644,Grannis Pond Dam,Significant,No,CT00301,Broad Brook Reservoir Dam,16.539,1434.0
+New York,NY00384,Lehigh Valley Dam,Low,Not Required,NY00709,Waterloo,43.322,1389.0
+New York,NY01628,Montour Falls Reservoir Dam,Significant,No,NY00709,Waterloo,71.833,1389.0
+New York,NY00063,Upper Warwick Dam,Low,Not Required,NY00059,Lower Warwick Dam,0.7250000000000001,1347.0
+Connecticut,CT01743,Johnsons Pond Dam,Significant,No,CT00232,Shepaug,16.515,1341.0
+Connecticut,CT01940,Mountain View Estate Pond Dam,Significant,No,CT00013,Union Pond Dam,8.234,1335.0
+New Hampshire,NH00242,Daniels Lake Dam,Low,Not Required,NH00093,Gregg Falls,14.328999999999999,1326.0
+New Hampshire,NH00482,Perkins Pond Marsh Dam,Low,Not Required,NH00093,Gregg Falls,23.854000000000003,1326.0
+New Hampshire,NH01103,Riverdale Dam,Low,Not Required,NH00093,Gregg Falls,7.955,1326.0
+Connecticut,CT01176,Chestnut Hill Pond Dam,Significant,No,CT00060,Nash Pond Dam,4.552,1288.0
+Connecticut,CT00942,Babcock Pond Dam,Significant,No,CT00041,Putnam Reservoir Dam,1.883,1276.0
+Pennsylvania,PA00172,Camp Cayuga Lake,Low,Not Required,PA00009,General Edgar Jadwin Dam,7.037,1264.0
+Connecticut,CT01565,Fenn Pond,Significant,No,CT00504,Hop Brook Dam,6.423,1231.0
+Massachusetts,MA00062,Lake Warner Dam,Low,Not Required,MA00973,Holyoke Dam,29.671,1231.0
+Massachusetts,MA00496,Fitzgerald Lake Dam,Low,Not Required,MA00973,Holyoke Dam,36.807,1231.0
+Massachusetts,MA00847,Cabot Spillway,Low,Not Required,MA00973,Holyoke Dam,55.928,1231.0
+Massachusetts,MA00853,Gardners Falls,Low,Not Required,MA00973,Holyoke Dam,80.264,1231.0
+North Carolina,NC00793,Camp Durant Lake Dam #1,Low,No,NC01457,Camp Durant Lake Dam #2,0.634,1206.0
+Connecticut,CT01241,Field Dam,Significant,No,CT00217,Factory Pond Dam,6.205,1199.0
+Connecticut,CT01868,Taylors Pond Dam,Significant,No,CT00217,Factory Pond Dam,10.096,1199.0
+New York,NY13541,East Mountain Lake Dam,Low,No,NY14845,Texaco Research Center Dam,21.715,1169.0
+New York,NY15080,Lake Sekunna Dam,Significant,No,NY14845,Texaco Research Center Dam,18.414,1169.0
+Connecticut,CT01106,Above Pond Dam,Significant,No,CT00049,Laurel Reservoir Dam,1.519,1168.0
+Illinois,IL50192,Barclay Station Detention Dam,Low,No,IL00007,Lockport Lock and Controlling Works,95.632,1167.0
+Illinois,IL50289,Fullersburg Dam,Low,No,IL00007,Lockport Lock and Controlling Works,59.913,1167.0
+Minnesota,MN00134,Rice-Skunk Lakes,Low,Not Required,MN00505,Sartell,52.599,1150.0
+Vermont,VT00170,Ladd's Mill,Low,Not Required,VT00052,Wrightsville,8.803,1146.0
+New York,NY00410,Caughdenoy Dam,Low,Not Required,NY00402,Minetto Lock & Dam 5,53.627,1133.0
+New York,NY00422,Kessinger Taberg Dam,Low,Not Required,NY00402,Minetto Lock & Dam 5,128.724,1133.0
+New York,NY00638,Wittig Dam,Low,Not Required,NY00402,Minetto Lock & Dam 5,123.31,1133.0
+New York,NY00802,Jamesville Water District Dam,Low,Not Required,NY00402,Minetto Lock & Dam 5,128.097,1133.0
+New York,NY01231,Teelins Pond Dam,Low,Not Required,NY00402,Minetto Lock & Dam 5,110.96700000000001,1133.0
+New York,NY01409,Chase Dam,Low,Not Required,NY00402,Minetto Lock & Dam 5,93.398,1133.0
+New York,NY01447,Cody Pond Dam,Low,Not Required,NY00402,Minetto Lock & Dam 5,149.406,1133.0
+New York,NY01630,Mcconnellsville Dam,Low,Not Required,NY00402,Minetto Lock & Dam 5,125.267,1133.0
+New York,NY11736,Snooks Ice Pond Dam,Low,Not Required,NY00402,Minetto Lock & Dam 5,113.66499999999999,1133.0
+Illinois,IL55144,Churchill Woods Dam,Low,No,IL55014,Baker Hill Detention Basin Dam,3.044,1102.0
+Connecticut,CT00553,Mcgrath Dam,Low,No,CT00510,Fitchville Pond Dam,6.236,1077.0
+Connecticut,CT00221,Lake Windwing Dam,Significant,No,CT00108,Samuel P. Senior Dam,22.328,985.0
+Connecticut,CT00222,Wataba Lake Dam,Significant,No,CT00108,Samuel P. Senior Dam,20.648,985.0
+Connecticut,CT00811,Saugatuck River Dam,Significant,No,CT00108,Samuel P. Senior Dam,18.457,985.0
+Connecticut,CT01140,Small Pond Dam,Significant,No,CT00023,Stevenson,9.551,970.0
+Connecticut,CT01203,Keiser Dam,Significant,No,CT00023,Stevenson,8.984,970.0
+Connecticut,CT01291,Kettletown Brook Pond Dam,Significant,No,CT00023,Stevenson,10.453,970.0
+Connecticut,CT01292,Pomperaug River Dam,Significant,No,CT00023,Stevenson,16.308,970.0
+Connecticut,CT01602,Kwoka's Pond Dam,Significant,No,CT00023,Stevenson,4.698,970.0
+Connecticut,CT01633,Lower Hillhouse Road Pond Dam,Significant,No,CT00023,Stevenson,21.168,970.0
+Connecticut,CT01635,Goodman Upper Pond Dam,Significant,No,CT00023,Stevenson,10.892999999999999,970.0
+Connecticut,CT01636,Nazelrod Pond Dam,Significant,No,CT00023,Stevenson,18.265,970.0
+Connecticut,CT01878,Kettletown Detention Dam,Significant,No,CT00023,Stevenson,21.963,970.0
+North Carolina,NC01093,Lake Walter Dam,Low,No,NC02159,Moose Lodge Dam,2.068,956.0
+New Jersey,NJ00193,Lake Sonoma Dam,Low,Not Required,NJ00205,Midvale Dam,9.357,931.0
+New Jersey,NJ00537,Harrison Mountain Lake Dam,Low,Not Required,NJ00205,Midvale Dam,7.665,931.0
+California,CA01015,R. Simoni Irrigation,Low,No,CA00807,Uvas,3.356,927.0
+Connecticut,CT01211,Mccoy Pond Dam,Significant,No,CT00507,Hancock Brook Dam,5.478,927.0
+Connecticut,CT00419,Eddy Pray Reservoir,Significant,No,CT00172,Acme Pond Dam,2.9139999999999997,926.0
+Connecticut,CT50013,Middle Reservoir Dam,Significant,No,CT00172,Acme Pond Dam,0.99,926.0
+Georgia,GA01998,Kalb Lake  Dam,Low,Not Required,GA00554,Settingdown Creek WS Str # 56,2.421,920.0
+Maine,ME83024,Stony Brook,Low,Not Required,ME00013,Rumford Falls Upper Dam,31.086,911.0
+New Hampshire,NH00052,Shelburne,Low,Not Required,ME00013,Rumford Falls Upper Dam,67.438,911.0
+Connecticut,CT01290,Jeremy Brook Dam,Significant,No,CT00026,Lake Housatonic (Derby Dam),17.786,886.0
+Connecticut,CT01859,Hurley Road Pond Dam,Significant,No,CT00026,Lake Housatonic (Derby Dam),20.959,886.0
+Connecticut,CT01930,Kelley Pond Dam,Significant,No,CT00026,Lake Housatonic (Derby Dam),25.794,886.0
+Maryland,MD00292,Newpage Westvaco Dam,Low,No,MD00574,Upper Potomac Industrial Park Levee,48.231,879.0
+Maryland,MD00392,Piedmont Water Supply Intake Dam,Low,No,MD00574,Upper Potomac Industrial Park Levee,55.374,879.0
+Michigan,MI01144,Verona Dam,Low,Not Required,MI00146,Morrow,40.83,876.0
+Connecticut,CT01114,Merten's Mill Pond Dam,Significant,No,CT00224,Rocky River Main Dam,20.48,845.0
+Connecticut,CT01864,West Brook Diversion Dam,Significant,No,CT00303,Cheshire Reservoir Dam,0.438,843.0
+California,CA10394,Sheep Canyon,Significant,Not Required,CA10022,Prado Dam,80.66,834.0
+North Carolina,NC07328,Straight Fork Road Dam,Significant,No,NC00790,Bryson Dam,31.14,809.0
+New York,NY00701,Unionville,Low,Not Required,NY00743,Norwood,5.948,781.0
+Connecticut,CT01306,Stanley Gladysz Dam,Significant,No,CT00481,Ellithorpe Flood Control Site #5 Dam,1.559,773.0
+Oregon,OR00594,Bend Hydro (Mirrorpond),Significant,No,OR00566,North Canal Diversion,1.981,752.0
+Oregon,OR00750,Gilchrist Log Pond,Low,Not Required,OR00566,North Canal Diversion,139.922,752.0
+Maine,ME00008,Livermore Falls,Low,Not Required,ME00007,Gulf Island,42.681,731.0
+Maine,ME00009,Otis,Low,Not Required,ME00007,Gulf Island,43.839,731.0
+Maine,ME00010,Jay North Dam and Powerhouse,Low,Not Required,ME00007,Gulf Island,47.396,731.0
+Maine,ME00022,Lovejoy Pond,Low,Not Required,ME00007,Gulf Island,50.221000000000004,731.0
+Maine,ME00313,Bear Pond,Low,Not Required,ME00007,Gulf Island,46.699,731.0
+Maine,ME00365,Pleasant Pond,Low,Not Required,ME00007,Gulf Island,41.894,731.0
+Maine,ME00370,Wayne Village,Low,Not Required,ME00007,Gulf Island,44.721000000000004,731.0
+Maine,ME00433,Dead River,Low,Not Required,ME00007,Gulf Island,30.933,731.0
+Maine,ME00437,Martin Stream,Low,Not Required,ME00007,Gulf Island,51.608000000000004,731.0
+Massachusetts,MA00551,Zero Manufacturing Company Dam,Significant,No,MA00723,Red Bridge,19.471,714.0
+Massachusetts,MA00614,Church Manufacturing Company Dam,Low,Not Required,MA00723,Red Bridge,15.138,714.0
+New York,NY00219,Wolf Pond Dam,Low,Not Required,NY00707,Lake Flower,9.653,700.0
+New York,NY00220,Lake Clear Outlet Dam,Low,Not Required,NY00707,Lake Flower,41.467,700.0
+New York,NY01113,Camp Adirondack Dam,Low,Not Required,NY00707,Lake Flower,7.458,700.0
+Connecticut,CT01029,Stannard Pond Dam,Significant,No,CT00400,Hammonasset Dam,9.618,699.0
+New Hampshire,NH00116,Mine Falls,Low,Not Required,NH03813,Merrimack River  Right Bank Fdr,8.875,665.0
+New Hampshire,NH00167,Woodbury Estate Pond Dam,Significant,No,NH03813,Merrimack River  Right Bank Fdr,24.815,665.0
+New Hampshire,NH00292,Pine Island Pond Dam,Low,Not Required,NH03813,Merrimack River  Right Bank Fdr,21.391,665.0
+New Hampshire,NH00312,Goldman Dam,Low,Not Required,NH03813,Merrimack River  Right Bank Fdr,34.842,665.0
+New Hampshire,NH00430,Nashua Canal Dam and Dike,Low,Not Required,NH03813,Merrimack River  Right Bank Fdr,12.929,665.0
+New Hampshire,NH00485,Freestyle Farm Pond Dam,Low,Not Required,NH03813,Merrimack River  Right Bank Fdr,36.288,665.0
+New Hampshire,NH00509,Little Cohas Brook Dam,Low,Not Required,NH03813,Merrimack River  Right Bank Fdr,24.261,665.0
+New Hampshire,NH02383,Manchester Airport Det Pond Dam,Low,Not Required,NH03813,Merrimack River  Right Bank Fdr,21.161,665.0
+Oregon,OR03979,Rock Creek Hatchery,Low,Not Required,OR00263,Winchester,46.026,664.0
+Connecticut,CT01610,Ragged Hill Pond Dam,Significant,No,CT00503,Mansfield Hollow Dam,30.724,661.0
+Connecticut,CT00369,Bull Pond Dam,Significant,No,CT00501,Thomaston Dam,9.114,633.0
+Connecticut,CT00987,Kelly Pond Dam,Significant,No,CT00501,Thomaston Dam,10.192,633.0
+Connecticut,CT00988,Weiss Pond Dam,Significant,No,CT00501,Thomaston Dam,9.017,633.0
+Connecticut,CT01214,Minor Pond Dam,Significant,No,CT00501,Thomaston Dam,2.268,633.0
+Connecticut,CT01897,Stein Pond Dam,Significant,No,CT00501,Thomaston Dam,21.533,633.0
+Connecticut,CT01629,Valley Lake Dam,Significant,No,NY00031,Sodom Dam,23.07,629.0
+New Hampshire,NH00596,Locke Lake Dam,Low,Not Required,NH00229,Barnstead Parade Dam,9.553,622.0
+New Hampshire,NH01089,Adams Pond Dam,Low,Not Required,NH00229,Barnstead Parade Dam,11.606,622.0
+Minnesota,MN00046,Pelican Lake,Low,Not Required,MN00597,Brainerd,61.434,597.0
+Minnesota,MN00047,Lake Ossawinnamakee,Low,Not Required,MN00597,Brainerd,58.031,597.0
+Minnesota,MN00052,Lake Emily,Low,Not Required,MN00597,Brainerd,68.73,597.0
+Minnesota,MN00243,Ripple Lake,Low,Not Required,MN00597,Brainerd,103.78099999999999,597.0
+Minnesota,MN00244,Hanging Kettle Lake,Low,Not Required,MN00597,Brainerd,101.978,597.0
+Minnesota,MN00246,Waukenabo Lake,Low,Not Required,MN00597,Brainerd,92.59,597.0
+Minnesota,MN00622,Rice River Pool,Low,Not Required,MN00597,Brainerd,147.918,597.0
+New Hampshire,NH00556,Lake Tarleton Dam,Low,Not Required,NH00259,Wilder,56.701,597.0
+Vermont,VT00271,Howland,Significant,Not Required,VT00013,Windsor Upper,14.829,595.0
+Connecticut,CT01372,Yellow Mill Dam,Significant,No,CT00627,Sawmill Pond Dam,0.659,589.0
+Connecticut,CT01904,Still Waters Pond Dam,Low,No,CT00627,Sawmill Pond Dam,4.4350000000000005,589.0
+Connecticut,CT00424,Comstock Pond Dam,Low,No,CT00423,Mill Pond Dam,3.395,564.0
+Connecticut,CT01815,Up Dam (H Bigelow V G C),Significant,No,CT00470,Hanover Reservoir Dam,17.587,555.0
+North Carolina,NC01460,Matthews Lake Dam,Low,No,NC06216,Trilogy Dam,0.254,549.0
+Maine,ME00266,Green Lake,Low,Not Required,ME00264,Graham Lake Dam,5.218,546.0
+North Carolina,NC01958,Pritchard Pond Dam,Significant,No,NC06658,Lincolnton Water Dam,79.128,541.0
+North Carolina,NC02048,Reinhardt Pond Dam,Significant,No,NC06658,Lincolnton Water Dam,19.265,541.0
+North Carolina,NC07767,Hart Lake Dam Middle,Significant,No,NC06658,Lincolnton Water Dam,20.353,541.0
+Michigan,MI00056,Avery Lake Dam,Low,Not Required,MI00189,Norway Point,100.797,514.0
+Michigan,MI00076,Crooked Lake Level Control Structure,Low,Not Required,MI00189,Norway Point,92.00800000000001,514.0
+Michigan,MI00173,Hillman,Low,Not Required,MI00189,Norway Point,55.555,514.0
+Michigan,MI00226,Atlanta Dam,Low,Not Required,MI00189,Norway Point,92.595,514.0
+Michigan,MI00336,Woodland Dam,Low,Not Required,MI00189,Norway Point,94.876,514.0
+Michigan,MI01217,Fuller Creek Pond Dam,Low,Not Required,MI00189,Norway Point,94.59700000000001,514.0
+New York,NY01177,Lake Oniad Dam,Low,Not Required,NY00003,Wappingers Falls,9.631,513.0
+Maine,ME00084,Shawmut,Low,Not Required,ME83054,Hydro-Kennebec (Old Canal Gatehouse),10.456000000000001,498.0
+Washington,WA01314,Baker Lake Dam,Low,Not Required,WA00172,Lower Baker,12.896,497.0
+New Jersey,NJ00158,Durham Pond Dam,Low,Not Required,NJ00264,Split Rock Pond Dam,4.673,476.0
+Tennessee,TN16701,Pristine Lake 2000 Dam,Low,Not Required,TN15795,North Fork Creek #5 Dam,5.737,463.0
+Pennsylvania,PA01848,Whitetail C,Significant,No,MD00061,Blairs Valley Dam,3.949,462.0
+New York,NY00336,Briscoe Lake Dam,Low,Not Required,NY00205,Lake Jefferson,5.299,457.0
+Maine,ME00122,Chesterville Marsh,Low,Not Required,ME00085,Weston - North Channel,69.844,453.0
+Maine,ME00420,Mill Stream,Low,Not Required,ME00085,Weston - North Channel,8.743,453.0
+Maine,ME00729,Mercer Bog,Low,Not Required,ME00085,Weston - North Channel,35.695,453.0
+Maine,ME00736,Madison Paper Corp Log,Low,Not Required,ME00085,Weston - North Channel,21.414,453.0
+Connecticut,CT00772,Schriber Park (Great Brook Dam),Significant,No,CT00396,Jennings Pond Dam,3.5519999999999996,445.0
+Connecticut,CT00774,Pattaconk Dam #3,Significant,No,CT00396,Jennings Pond Dam,0.881,445.0
+Connecticut,CT00777,Upper Pond Dam #1,Significant,No,CT00396,Jennings Pond Dam,0.375,445.0
+Connecticut,CT00926,Rubber Pond Dam,Significant,No,CT00084,Glasgo Pond Dam,2.663,432.0
+Vermont,VT00048,Winooski No. 8,Low,Not Required,VT00029,Middlesex No. 2,16.872,407.0
+Vermont,VT00063,Curtis Pond,Significant,Not Required,VT00029,Middlesex No. 2,43.394999999999996,407.0
+Vermont,VT00081,Kingsbury,Low,Not Required,VT00029,Middlesex No. 2,31.131,407.0
+Vermont,VT00082,Mirror Lake,Significant,Not Required,VT00029,Middlesex No. 2,45.013,407.0
+Vermont,VT00084,Berlin Pond,Low,Not Required,VT00029,Middlesex No. 2,19.496,407.0
+Vermont,VT00108,Bailey Pond,Low,Not Required,VT00029,Middlesex No. 2,48.733000000000004,407.0
+Vermont,VT00135,Baker Pond,Low,Not Required,VT00029,Middlesex No. 2,37.66,407.0
+Vermont,VT00248,Woodbury Upper,Significant,Not Required,VT00029,Middlesex No. 2,49.827,407.0
+Vermont,VT00251,Adamant Pond,Significant,Not Required,VT00029,Middlesex No. 2,30.866,407.0
+Vermont,VT00252,Lane,Low,Not Required,VT00029,Middlesex No. 2,11.818,407.0
+Vermont,VT00292,Elmslie,Significant,Not Required,VT00029,Middlesex No. 2,42.703,407.0
+Vermont,VT00311,South Woodbury Pond,Significant,Not Required,VT00029,Middlesex No. 2,47.685,407.0
+Vermont,VT00326,Bolster Reservoir,Low,Not Required,VT00029,Middlesex No. 2,29.211,407.0
+Vermont,VT00348,East Calais Mill,Low,Not Required,VT00029,Middlesex No. 2,41.022,407.0
+Connecticut,CT01830,Bone Mill Pond Dam,Significant,No,CT00161,Eagleville Dam,2.808,404.0
+New Hampshire,NH00351,Club Pond Dam,Low,Not Required,NH03803,Farmington Levee,11.661,392.0
+New Hampshire,NH00599,Currier Pond Dam,Low,Not Required,NH03803,Farmington Levee,7.733,392.0
+Virginia,VA061012,Dalton Pond Dam,Low,Not Required,VA153004,Upper Occoquan Dam,56.444,382.0
+New York,NY00705,Hoosick Falls Dam,Low,Not Required,NY00119,Johnsonville,18.836,373.0
+Vermont,VT00220,Pownal Tannery,Low,Not Required,NY00119,Johnsonville,41.315,373.0
+Vermont,VT00223,Bugbee Mill Pond,Low,Not Required,NY00119,Johnsonville,54.031,373.0
+California,CA00679,Williams,Low,No,CA00680,Austrian,2.729,372.0
+Connecticut,CT01647,Spring Lake Dam,Significant,No,CT00037,Mackenzie Reservoir Dam,4.24,371.0
+Connecticut,CT01905,Bristol Myers Squibb Dam,Significant,No,CT00037,Mackenzie Reservoir Dam,5.806,371.0
+Washington,WA00038,Upper Falls Control Works,Low,Not Required,WA00068,Nine Mile,26.572,370.0
+Maine,ME00134,Crocker Pond,Low,Not Required,ME00133,Brassua,55.19,369.0
+Vermont,VT00019,Lefferts Pond Dam,Low,Not Required,VT00178,Chittenden Reservoir,3.222,366.0
+New Jersey,NJ00785,Cherokee Lake Dam,Low,Not Required,NJ00362,Ravine Lake Dam,17.222,363.0
+New Jersey,NJ00848,Cifrese Dam,Low,Not Required,NJ00362,Ravine Lake Dam,16.338,363.0
+Vermont,VT00050,Peacham Pond,Significant,Not Required,VT00046,Marshfield No. 6,5.03,353.0
+California,CA00570,Graham,Low,No,CA00828,Hland Creek,9.576,340.0
+California,CA10216,Fallen Leaf Lake Dam,Significant,Not Required,CA10162,Lake Tahoe Dam,37.354,338.0
+Maryland,MD00592,Guilford Road Dam,Significant,No,MD00608,Junction Industrial Park,3.218,317.0
+Connecticut,CT01511,Little City Pond,Significant,No,CT00430,Higganum Reservoir Dam,3.434,304.0
+Connecticut,CT01807,Bartman Road Pond Dam,Significant,No,CT00430,Higganum Reservoir Dam,6.139,304.0
+California,CA00774,Corte Madera,Low,No,CA00106,Barrett,24.325,294.0
+California,CA00777,Henry Jr.,Low,No,CA00106,Barrett,6.052,294.0
+Illinois,IL00704,Walnut Pond Dam,Low,No,IL01010,Oregon Dam,27.518,291.0
+Illinois,IL50003,Belvidere Dam,Low,No,IL01010,Oregon Dam,68.158,291.0
+Illinois,IL50309,Cherry Valley Lower Dam,Low,No,IL01010,Oregon Dam,55.507,291.0
+North Carolina,NC00065,Monroe Lake Dam Lower,Low,No,NC05624,Nick's Creek Water Intake Dam,5.263,291.0
+Illinois,IL50733,Sangamon Valley Pwd Pcf Dam,Significant,No,IL00146,Lake Decatur Dam,95.362,286.0
+Maine,ME00145,Craig Pond Dam,Low,Not Required,ME00144,Alamoosook Lake,4.403,286.0
+Oregon,OR00538,Squaw Lake Dam,Significant,Not Required,OR00624,Applegate Dam,12.655,286.0
+Alabama,AL01211,Prestwood,Significant,No,AL83481,Fort Payne Dam #2,2.997,280.0
+Alabama,AL01215,Hawkins,Low,No,AL83481,Fort Payne Dam #2,6.048,280.0
+Vermont,VT00023,Seymour Lake,Low,Not Required,VT00021,West Charleston,16.482,277.0
+California,CA01080,Elderberry Forebay,Low,Not Required,CA00044,Castaic,5.286,275.0
+Pennsylvania,PA00631,Lower Lake,Low,Not Required,PA00814,Leavitt Branch (Pa-463),2.827,273.0
+New Hampshire,NH01070,Loon Pond Dam,Low,Not Required,NH03710,Pemigewasset River Levee,4.123,272.0
+Ohio,OH02756,Armington Dam No. 1,Low,Not Required,OH00490,Virginia Kendall Dam (Tract # 119-53),1.804,267.0
+Tennessee,TN03518,Dorton Dam,Significant,Not Required,TN03566,Wilbanks Dam,0.644,267.0
+New York,NY00407,Theresa,Low,Not Required,NY00400,Ogdensburg,77.532,265.0
+New York,NY00780,Antwerp Dam #2,Low,Not Required,NY00400,Ogdensburg,115.79100000000001,265.0
+New York,NY00855,Indian Falls,Low,Not Required,NY00400,Ogdensburg,79.90899999999999,265.0
+New York,NY01350,Antwerp Village Dam,Low,Not Required,NY00400,Ogdensburg,114.193,265.0
+New York,NY12020,Sandy Hollow Dam,Significant,Not Required,NY00400,Ogdensburg,101.41799999999999,265.0
+Maine,ME00080,Panther Pond,Low,Not Required,ME00070,Eel Weir,11.848,252.0
+Maine,ME00296,Patte Mill Dam,Low,Not Required,ME00070,Eel Weir,120.675,252.0
+Maine,ME00554,Bear Pond,Low,Not Required,ME00070,Eel Weir,53.143,252.0
+Maine,ME96179,Keoka Lake,Low,Not Required,ME00070,Eel Weir,57.415,252.0
+Ohio,OH00513,Troy Low Head Dam,Significant,No,OH00427,Taylorsville Dam,23.012,252.0
+Vermont,VT00034,Fairfax Falls,Low,Not Required,VT00033,Clark Falls,16.197,245.0
+Vermont,VT00039,Cadys Falls,Low,Not Required,VT00033,Clark Falls,67.832,245.0
+Vermont,VT00040,Morrisville,Low,Not Required,VT00033,Clark Falls,70.053,245.0
+Connecticut,CT00545,Holbrook Pond Dam,Significant,No,CT00662,Leesville Dam,26.899,240.0
+Connecticut,CT00577,Foote Hill Farm Dam,Significant,No,CT00662,Leesville Dam,28.371,240.0
+Connecticut,CT00993,Foote Saw Mill Pond Dam,Significant,No,CT00662,Leesville Dam,26.663,240.0
+Connecticut,CT01781,Wopowog Pond Dam,Significant,No,CT00662,Leesville Dam,2.404,240.0
+Connecticut,CT01783,Wallien Pond,Significant,No,CT00662,Leesville Dam,3.496,240.0
+Connecticut,CT01819,Holman Pond Dam,Significant,No,CT00662,Leesville Dam,23.499,240.0
+Michigan,MI00102,Sterner Dam,Low,Not Required,MI00508,Grand Rapids West Side Dam,85.956,240.0
+Michigan,MI00509,Lyons Dam,Low,Not Required,MI00508,Grand Rapids West Side Dam,86.072,240.0
+North Carolina,NC06876,Justice Dam,Low,No,NC03691,Blalock Pond Dam,0.758,240.0
+Connecticut,CT00528,Morgan Pond Dam,Significant,No,CT00231,Poquonnock Reservoir Dam,8.634,237.0
+Vermont,VT00067,Lake Fairlee,Low,Not Required,VT00005,Union Village Dam,15.305,232.0
+Vermont,VT00093,Middle Brook,Significant,Not Required,VT00005,Union Village Dam,20.712,232.0
+Vermont,VT00310,Keefe Site 2,Significant,Not Required,VT00005,Union Village Dam,27.122,232.0
+Connecticut,CT00461,Morosani Pond #2 Dam,Low,No,CT00473,Morris Reservoir Dam,2.981,224.0
+Indiana,IN00713,Bass Haven Lake Dam,Significant,No,IN04082,Dutton Lake Dam,0.488,224.0
+North Carolina,NC05093,Fowler Pond Dam,Significant,No,NC04986,James Wright Pond Dam,0.514,204.0
+Vermont,VT00090,Coles Pond,Low,Not Required,VT00179,Wolcott,26.749,204.0
+South Carolina,SCD01953,Fred Findley Dam,Low,Not Required,SCD01955,Pickens City Reservoir Lake Dam,3.231,203.0
+Wisconsin,WI00799,Upper Dam,Low,Not Required,WI00801,Weed,2.833,202.0
+New York,NY00361,Otsego Lake Dam,Low,Not Required,NY00685,Colliersville,35.441,198.0
+New York,NY01271,Goey Pond Dam,Low,Not Required,NY00685,Colliersville,24.683,198.0
+New York,NY00312,Sand Lake Dam,Low,Not Required,NY00305,Forestport,30.228,194.0
+California,CA00758,Green Valley Lake,Low,No,CA10021,Mojave River Dam,32.477,187.0
+Kansas,KS00084,,Low,Not Required,KS00009,Perry Dam,62.356,185.0
+Kansas,KS00102,,Low,Not Required,KS00009,Perry Dam,71.47,185.0
+Kansas,KS00132,,Low,Not Required,KS00009,Perry Dam,75.732,185.0
+Kansas,KS00150,,Low,Not Required,KS00009,Perry Dam,55.652,185.0
+Kansas,KS00263,,Low,Not Required,KS00009,Perry Dam,98.619,185.0
+Kansas,KS00264,Ksnoname 264,Low,Not Required,KS00009,Perry Dam,93.854,185.0
+Kansas,KS00272,,Low,Not Required,KS00009,Perry Dam,108.227,185.0
+Kansas,KS00278,,Low,Not Required,KS00009,Perry Dam,90.161,185.0
+Kansas,KS00901,,Low,Not Required,KS00009,Perry Dam,87.763,185.0
+Kansas,KS00911,,Low,Not Required,KS00009,Perry Dam,72.78,185.0
+Kansas,KS00920,,Low,Not Required,KS00009,Perry Dam,59.293,185.0
+Kansas,KS00921,,Low,Not Required,KS00009,Perry Dam,72.59,185.0
+Kansas,KS00939,,Low,Not Required,KS00009,Perry Dam,72.912,185.0
+Kansas,KS01006,,Low,Not Required,KS00009,Perry Dam,16.836,185.0
+Kansas,KS01056,,Low,Not Required,KS00009,Perry Dam,42.925,185.0
+Kansas,KS01098,,Low,Not Required,KS00009,Perry Dam,13.461,185.0
+Kansas,KS02001,Frd No 8,Low,Not Required,KS00009,Perry Dam,76.016,185.0
+Kansas,KS02002,Frd No 9,Low,Not Required,KS00009,Perry Dam,74.008,185.0
+Kansas,KS02003,Frd No 12,Low,Not Required,KS00009,Perry Dam,77.48,185.0
+Kansas,KS02006,Frd No 15,Low,Not Required,KS00009,Perry Dam,80.641,185.0
+Kansas,KS02009,Frd No 19,Low,Not Required,KS00009,Perry Dam,76.857,185.0
+Kansas,KS02056,Frd No 2,Low,Not Required,KS00009,Perry Dam,91.607,185.0
+Kansas,KS02057,Frd No 3,Low,Not Required,KS00009,Perry Dam,91.282,185.0
+Kansas,KS02059,Frd No 7,Low,Not Required,KS00009,Perry Dam,82.693,185.0
+Kansas,KS02066,Gsd No 26,Low,Not Required,KS00009,Perry Dam,90.564,185.0
+Kansas,KS02079,Dd Vi,Low,Not Required,KS00009,Perry Dam,92.3,185.0
+Kansas,KS02744,,Low,Not Required,KS00009,Perry Dam,38.907,185.0
+Kansas,KS02759,,Low,Not Required,KS00009,Perry Dam,4.872,185.0
+Kansas,KS02908,,Low,Not Required,KS00009,Perry Dam,54.52,185.0
+Kansas,KS02912,,Low,Not Required,KS00009,Perry Dam,75.198,185.0
+Kansas,KS03024,,Low,Not Required,KS00009,Perry Dam,93.14,185.0
+Kansas,KS03033,,Low,Not Required,KS00009,Perry Dam,102.609,185.0
+Kansas,KS03038,,Low,Not Required,KS00009,Perry Dam,88.989,185.0
+Kansas,KS03123,,Low,Not Required,KS00009,Perry Dam,87.053,185.0
+Kansas,KS03184,,Low,Not Required,KS00009,Perry Dam,93.482,185.0
+Kansas,KS03973,,Low,Not Required,KS00009,Perry Dam,14.459,185.0
+Kansas,KS04172,,Low,Not Required,KS00009,Perry Dam,105.457,185.0
+Kansas,KS04181,,Low,Not Required,KS00009,Perry Dam,101.124,185.0
+Kansas,KS04192,,Low,Not Required,KS00009,Perry Dam,99.711,185.0
+Kansas,KS04252,Dd No A-35 (Ash),Low,Not Required,KS00009,Perry Dam,94.541,185.0
+Kansas,KS04530,,Low,Not Required,KS00009,Perry Dam,88.742,185.0
+Kansas,KS05085,,Low,Not Required,KS00009,Perry Dam,79.832,185.0
+Kansas,KS05125,Gs Dd No A-93,Low,Not Required,KS00009,Perry Dam,63.54,185.0
+Kansas,KS05440,Gsd No B-45 (Gc 8),Low,Not Required,KS00009,Perry Dam,77.343,185.0
+Kansas,KS05441,Gsd No B-42 (Gc 13),Low,Not Required,KS00009,Perry Dam,74.367,185.0
+Kansas,KS05468,Gsd No B-51 (Gc 14),Low,Not Required,KS00009,Perry Dam,72.288,185.0
+Kansas,KS05506,Gsd No B-27 (Gc 7),Low,Not Required,KS00009,Perry Dam,79.044,185.0
+Kansas,KS05507,Gsd No B-44 (Gc 9),Low,Not Required,KS00009,Perry Dam,75.037,185.0
+Kansas,KS07018,Gsd No B-71 (Gc 10),Low,Not Required,KS00009,Perry Dam,69.883,185.0
+Kansas,KS07044,Dd No 25-18 (Studer),Low,Not Required,KS00009,Perry Dam,111.606,185.0
+Kansas,KS07055,Dd No 17-16,Low,Not Required,KS00009,Perry Dam,100.471,185.0
+Kansas,KS07068,Dd No 21-15,Low,Not Required,KS00009,Perry Dam,98.903,185.0
+Kansas,KS07232,Dd No 4-15 (Atwater),Low,Not Required,KS00009,Perry Dam,93.703,185.0
+Kansas,KS07233,Dd No 2-15 (Smith),Low,Not Required,KS00009,Perry Dam,79.515,185.0
+Kansas,KS07238,Gs Dd No A-84 (Circle Sc),Low,Not Required,KS00009,Perry Dam,71.329,185.0
+Kansas,KS07239,Dd No 1-23 (Howes),Low,Not Required,KS00009,Perry Dam,78.284,185.0
+Kansas,KS07244,Gs Dd No A-78 (Utterback),Low,Not Required,KS00009,Perry Dam,74.354,185.0
+Kansas,KS07255,Gs Dd No 4-4a (Beam),Low,Not Required,KS00009,Perry Dam,95.155,185.0
+Kansas,KS07263,Gs Dd No 1-3,Low,Not Required,KS00009,Perry Dam,82.267,185.0
+Kansas,KS07270,Dd No 3-16a,Low,Not Required,KS00009,Perry Dam,85.436,185.0
+Kansas,KS07273,Gs Dd No A-94,Low,Not Required,KS00009,Perry Dam,66.439,185.0
+Kansas,KS07286,Gs Dd No E-9 (Kirkham),Low,Not Required,KS00009,Perry Dam,31.493,185.0
+Kansas,KS07430,Gs Dd No A-36 (Ash),Low,Not Required,KS00009,Perry Dam,93.785,185.0
+Kansas,KS07690,Dd No 4-2,Low,Not Required,KS00009,Perry Dam,91.913,185.0
+Kansas,KS07905,Gsdd B-30 (Gc Gs 11),Low,Not Required,KS00009,Perry Dam,75.661,185.0
+Kansas,KS09030,Dd No A-54,Low,Not Required,KS00009,Perry Dam,86.423,185.0
+Kansas,KS09093,Gs Dd No A-19,Low,Not Required,KS00009,Perry Dam,100.199,185.0
+Kansas,KS09109,Gs Dd No 4-13,Low,Not Required,KS00009,Perry Dam,90.123,185.0
+Kansas,KS09170,Gs Dd No B-29,Low,Not Required,KS00009,Perry Dam,76.374,185.0
+Kansas,KS09175,Gs Dd No C 22-8,Low,Not Required,KS00009,Perry Dam,105.675,185.0
+Kansas,KS09183,Gs Dd No A-82,Low,Not Required,KS00009,Perry Dam,72.695,185.0
+Kansas,KS09226,Gs Dd No 17-20a,Low,Not Required,KS00009,Perry Dam,100.582,185.0
+Kansas,KS09238,Gs Dd No 4-14b,Low,Not Required,KS00009,Perry Dam,91.523,185.0
+Kansas,KS09239,Gs Dd No 3-18,Low,Not Required,KS00009,Perry Dam,87.25,185.0
+Kansas,KS09268,Wahaus Dam,Low,Not Required,KS00009,Perry Dam,46.973,185.0
+Kansas,KS09304,Dd No A-25,Low,Not Required,KS00009,Perry Dam,98.455,185.0
+Kansas,KS09514,Rice Farms Irrigation Pond,Low,Not Required,KS00009,Perry Dam,84.381,185.0
+Connecticut,CT00270,Windsorville Pond Dam,Significant,No,CT01728,North Meadows Dike,21.748,180.0
+Connecticut,CT00280,Schwartz Pond Dam,Significant,No,CT01728,North Meadows Dike,22.813,180.0
+Connecticut,CT00281,Whites Pond Dam,Significant,No,CT01728,North Meadows Dike,39.611,180.0
+Connecticut,CT00316,Blast & Cast Pond Dam,Significant,No,CT01728,North Meadows Dike,16.587,180.0
+Connecticut,CT01631,Worthington Pond Dam,Significant,No,CT01728,North Meadows Dike,55.794000000000004,180.0
+Massachusetts,MA00719,Chicopee,Low,Not Required,CT01728,North Meadows Dike,48.185,180.0
+Massachusetts,MA00736,Russell Dam,Low,Not Required,CT01728,North Meadows Dike,68.692,180.0
+Massachusetts,MA00737,Woronoco - South Dam,Low,No,CT01728,North Meadows Dike,64.52799999999999,180.0
+New York,NY15085,Spruce Lake Dam,Low,Not Required,NY00050,Titicus Dam,9.274000000000001,160.0
+California,CA01460,Montana Lake,Low,No,CA00140,Lake Curry,4.131,158.0
+Utah,UT51829,Henrietta Dam,Significant,No,UT10131,Wanship Dam,48.88,157.0
+California,CA00742,Lindero,Low,No,CA00739,Malibou Lake Club,8.634,155.0
+North Carolina,NC04367,The Falls Dam,Low,No,SC00529,Jocassee Main Dam,26.1,149.0
+Massachusetts,MA00634,Hunts Pond,Low,Not Required,MA00963,Birch Hill Dam,15.548,145.0
+Massachusetts,MA00854,Tannery Pond,Low,Not Required,MA00963,Birch Hill Dam,15.007,145.0
+Georgia,GA09063,Clements Lake Dam,Low,Not Required,GA05297,Browns Creek Lake Dam,4.92,137.0
+California,CA00657,Foothill Ranch,Low,No,CA00656,Davis No. 2,7.545,136.0
+Illinois,IL55073,Milne Creek Weir Dam,Low,No,IL00001,Brandon Road Lock and Dam,13.785,135.0
+Illinois,IL55181,Pilcher Park Dam,Significant,No,IL00001,Brandon Road Lock and Dam,7.535,135.0
+California,CA00112,Upper Otay,Low,No,CA00109,Savage,4.86,132.0
+Minnesota,MN00734,Mill Creek,Low,Not Required,MN00506,St. Cloud,31.374,129.0
+Vermont,VT00032,Milton,Low,Not Required,VT00031,Peterson,4.646,127.0
+Pennsylvania,PA01212,Sadsbury Twp Detention Pond 1,Low,Not Required,PA00023,Pine Grove,31.941999999999997,122.0
+Pennsylvania,PA01560,Pine Grove,Low,Not Required,PA00023,Pine Grove,0.176,122.0
+Maine,ME00128,Spencer Lake,Low,Not Required,ME00089,Wyman,67.918,121.0
+Maine,ME00441,King and Bartlett Lake,Low,Not Required,ME00089,Wyman,78.952,121.0
+Kentucky,KY00314,Cave Fork Lake Dam,Low,Not Required,KY01170,Kentucky River Lock & Dam 10,108.229,119.0
+Kentucky,KY00572,Wiser Oil Res No 2,Low,Not Required,KY01170,Kentucky River Lock & Dam 10,106.885,119.0
+Kentucky,KY00573,Wiser Oil Res No 3,Low,Not Required,KY01170,Kentucky River Lock & Dam 10,107.14,119.0
+Kentucky,KY00574,Wiser Oil Reservoir No 4,Low,Not Required,KY01170,Kentucky River Lock & Dam 10,109.74900000000001,119.0
+Kentucky,KY00575,Wiser Oil Res No 6,Low,Not Required,KY01170,Kentucky River Lock & Dam 10,105.56099999999999,119.0
+Kentucky,KY00576,Hell Creek Reservoir,Low,Not Required,KY01170,Kentucky River Lock & Dam 10,142.79000000000002,119.0
+Kentucky,KY00577,Standing Rock Dam,Low,Not Required,KY01170,Kentucky River Lock & Dam 10,105.58,119.0
+Kentucky,KY00581,Camp Burnamwood Lake Dam No 1,Low,Not Required,KY01170,Kentucky River Lock & Dam 10,64.274,119.0
+Kentucky,KY00586,Echo Dam,Low,Not Required,KY01170,Kentucky River Lock & Dam 10,70.273,119.0
+Kentucky,KY00587,Cliffview Resort Dam,Low,Not Required,KY01170,Kentucky River Lock & Dam 10,148.844,119.0
+Kentucky,KY00724,Ken Brad,Significant,Not Required,KY01170,Kentucky River Lock & Dam 10,109.05199999999999,119.0
+Kentucky,KY00884,Wagner & Lamb Oil Field Dam,Low,Not Required,KY01170,Kentucky River Lock & Dam 10,83.94800000000001,119.0
+Kentucky,KY00902,David Hawkins Lake Dam,Low,Not Required,KY01170,Kentucky River Lock & Dam 10,48.939,119.0
+Kentucky,KY01078,Kentucky Mulch Dam,Low,Not Required,KY01170,Kentucky River Lock & Dam 10,60.473,119.0
+Kentucky,KY01203,Kentucky River Lock and Dam No. 11,Significant,No,KY01170,Kentucky River Lock & Dam 10,40.092,119.0
+Kentucky,KY01204,Kentucky River Lock and Dam 12,Low,Not Required,KY01170,Kentucky River Lock & Dam 10,72.17699999999999,119.0
+Kentucky,KY01205,Kentucky River Lock & Dam 13,Low,Not Required,KY01170,Kentucky River Lock & Dam 10,102.539,119.0
+Kentucky,KY01206,Kentucky River Lock & Dam 14,Significant,Not Required,KY01170,Kentucky River Lock & Dam 10,117.28699999999999,119.0
+California,CA00340,Kerckhoff,Low,Not Required,CA10154,Friant Dam,40.067,117.0
+New Jersey,NJ00498,Shepherd Lake Dam,Low,Not Required,NJ00194,Cupsaw Lake Dam,4.183,117.0
+New Hampshire,NH00036,Morey Pond Dam,Low,Not Required,NH03848,Blackwater Dam - Little Hill Dike,25.736,105.0
+New Hampshire,NH00257,Tannery Pond Dam,Low,Not Required,NH03848,Blackwater Dam - Little Hill Dike,25.883,105.0
+New Hampshire,NH00622,Cole Pond Dam,Low,Not Required,NH03848,Blackwater Dam - Little Hill Dike,21.492,105.0
+Alabama,AL01085,Talladega Lake,Low,No,AL01418,Lay,105.201,103.0
+Alabama,AL01350,Birmingham Saw Works Lake Dam,Low,No,AL01418,Lay,110.505,103.0
+Alabama,AL01674,Gulf States Columbiana Sw Dam,Significant,No,AL01418,Lay,40.14,103.0
+New York,NY01381,Twin Lakes Dam,Low,Not Required,NY00413,Flat Rock,7.966,100.0
+New York,NY01093,Massawippa Lake Dam,Low,Not Required,NY00768,Popolopen Lake,3.073,93.0
+New York,NY16202,Brooks Hollow Dam,Low,Not Required,NY00768,Popolopen Lake,0.556,93.0
+Alabama,AL01068,Hickman,Significant,No,AL01416,H. Neely Henry,87.348,91.0
+Alabama,AL01251,Hardin,Low,No,AL01416,H. Neely Henry,66.213,91.0
+Michigan,MI00163,Cataract Hydroelectric,Low,Not Required,MI00167,Escanaba No 4 Boney Falls,55.81,91.0
+North Carolina,NC01035,Lake Shore Dam,Significant,No,NC04536,Crabtree Creek WS Dam #5-A,8.662,91.0
+North Carolina,NC01336,General Electric Dam #2,Low,No,NC04536,Crabtree Creek WS Dam #5-A,7.237,91.0
+Minnesota,MN01258,Christine,Low,Not Required,MN01721,Fargo-Moorhead Diversion,30.279000000000003,90.0
+Minnesota,MN01259,Hickson,Low,Not Required,MN01721,Fargo-Moorhead Diversion,8.301,90.0
+North Dakota,ND00176,Christine Dam,Low,Not Required,MN01721,Fargo-Moorhead Diversion,30.555,90.0
+Maine,ME00034,Bar Mills Dam,Low,Not Required,ME00033,Skelton,5.397,86.0
+Maine,ME00036,Bonny Eagle,Low,Not Required,ME00033,Skelton,16.448,86.0
+Maine,ME00037,Hiram,Low,Not Required,ME00033,Skelton,53.702999999999996,86.0
+Maine,ME00038,Swans Falls,Low,Not Required,ME00033,Skelton,111.66000000000001,86.0
+Maine,ME83031,New River Channel Dam,Low,Not Required,ME00033,Skelton,16.848,86.0
+North Carolina,NC01101,Jernigan Lake Dam,Low,No,NC02981,Moore Dam,8.756,85.0
+North Carolina,NC00539,Marsh Lake Dam,Low,No,NC07450,Victory Dam #1,2.425,82.0
+New York,NY00734,Setting Pole Rapids Dam,Low,Not Required,NY00945,Piercefield,3.099,79.0
+Maryland,MD00635,Aspen Lake,Significant,No,MD00003,Liberty Dam,36.128,77.0
+Mississippi,MS06108,Eads Creek Dam,Low,Not Required,MS00601,Town Creek Watershed Structure 23 Dam,1.675,77.0
+New Mexico,NM00103,Las Uvas Detention Dam #1,Low,Not Required,NM00230,Crow Broad Placitas Dam No. 1,15.89,77.0
+New Mexico,NM00106,Las Uvas Detention Dam #6,Low,Not Required,NM00230,Crow Broad Placitas Dam No. 1,12.884,77.0
+Pennsylvania,PA01797,Area 3/4 Lower Sed Pond,Low,Not Required,PA01273,Enlow Fork (Pa-648),19.084,76.0
+California,CA00593,Dolcini,Low,No,CA01083,Soulajule,11.797,69.0
+North Carolina,NC01297,Richard Wood Lower Dam,Low,No,GA00844,Tugalo,86.498,66.0
+North Carolina,NC01300,Mead Lake,Significant,Not Required,NC00789,Wolf Creek,7.268,63.0
+Maine,ME00165,Lake Hebron,Low,Not Required,ME00163,Sebec,39.859,61.0
+Maine,ME00604,Wilson Stream,Low,Not Required,ME00163,Sebec,51.312,61.0
+Maine,ME00655,First Davis Pond,Low,Not Required,ME00163,Sebec,37.377,61.0
+North Carolina,NC00836,Dickens Lake Dam,Low,No,NC03642,West Rock Kraft Paper Dam,27.374,58.0
+North Carolina,NC03641,Wray Dam,Low,No,NC03642,West Rock Kraft Paper Dam,10.582,58.0
+New Hampshire,NH00129,Canaan,Low,Not Required,NH00414,Moore,127.082,55.0
+New Hampshire,NH00366,Gilman,Low,Not Required,NH00414,Moore,18.247,55.0
+New Hampshire,NH00584,Back Lake Dam,Low,Not Required,NH00414,Moore,149.14999999999998,55.0
+New Hampshire,NH01066,Israel River Dam,Low,Not Required,NH00414,Moore,39.402,55.0
+Connecticut,CT00164,Mill Pond Dam,Significant,No,CT01709,South Meadows Dike,17.019,53.0
+Connecticut,CT00667,Podunk Pond Dam,Significant,No,CT01709,South Meadows Dike,15.93,53.0
+Connecticut,CT01032,Folly Pond Dam,Significant,No,CT01709,South Meadows Dike,16.165,53.0
+Connecticut,CT01421,Scarritts Mill Dam,Significant,No,CT01709,South Meadows Dike,17.958,53.0
+Connecticut,CT01741,Schweitzer Pond Dam,Significant,No,CT01709,South Meadows Dike,23.517,53.0
+Michigan,MI00332,Big Bradford Lake Level Control Structure,Low,Not Required,MI00186,Mio,98.776,52.0
+Michigan,MI01810,Lake St Helen Lake Level Control,Low,Not Required,MI00186,Mio,104.665,52.0
+Minnesota,MN00598,Cloquet,Low,Not Required,MN00604,"Thomson Dams (2.75, 3, 3A, 4R, 4A, and 4L) or Main Spillway",7.039999999999999,51.0
+California,CA01012,Kelly Cabin Can,Low,No,CA00287,Coyote,33.953,50.0
+California,CA01016,Laurel Springs Club,Low,No,CA00287,Coyote,44.974,50.0
+North Carolina,NC01344,Millersville Dam,Low,No,NC00394,Lookout Shoals,17.175,50.0
+North Carolina,NC05172,Norwood Dam,Significant,No,NC01003,Lake Rogers Dam,8.43,50.0
+California,CA01238,Isabel Lake No. 1,Low,No,CA01546,New Calaveras,45.524,48.0
+California,CA01255,Isabel Lake No. 2,Low,No,CA01546,New Calaveras,46.591,48.0
+New York,NY01378,Weller Pond Dam,Low,Not Required,NY00200,Allens Falls,29.887,47.0
+Alabama,AL01601,Schmitt Dam,Significant,No,AL83491,Sand Lake,2.098,42.0
+Michigan,MI02553,Pickerel (Bergess Lake) Dam,Low,Not Required,MI00195,Rogers,22.949,42.0
+California,CA01011,Coit,Low,No,CA00299,North Fork,25.248,41.0
+California,CA01013,Murry,Low,No,CA00299,North Fork,27.232,41.0
+South Carolina,SCD03446,Mcnairs Millpond Dam,Significant,No,SCD05032,Mclaurins Millpond Dam,10.785,41.0
+South Carolina,SCD03447,Carraway Pond Dam,Low,Not Required,SCD05032,Mclaurins Millpond Dam,10.208,41.0
+California,CA10387,Rice #1,Significant,Not Required,CA00240,Exchequer Main Dam,64.36,38.0
+New York,NY00138,Curtis,Low,Not Required,NY00136,Spier Falls,8.378,38.0
+New York,NY00145,Palmer Falls,Low,Not Required,NY00136,Spier Falls,7.578,38.0
+New York,NY01125,Arbutus Pond Dam,Low,Not Required,NY00136,Spier Falls,133.666,38.0
+New York,NY01162,Indian Lake Power & Light CO Dam,Significant,No,NY00136,Spier Falls,141.038,38.0
+New York,NY01376,Beaver Flow Dam,Low,Not Required,NY00136,Spier Falls,131.864,38.0
+Oregon,OR00073,Lower Clark Reservoir,Low,Not Required,OR00582,Owyhee Dam,134.641,35.0
+Oregon,OR00760,Riley Horn Dam,Low,Not Required,OR00582,Owyhee Dam,112.446,35.0
+Oregon,OR00761,Mud Creek #1 Reservoir,Low,Not Required,OR00582,Owyhee Dam,121.655,35.0
+Oregon,OR02374,Mc Nulty Dam,Low,Not Required,OR00582,Owyhee Dam,58.814,35.0
+Oregon,OR03336,Twin Springs Dam,Low,Not Required,OR00582,Owyhee Dam,27.971,35.0
+Kentucky,KY01158,Hank Whitman Dam,Low,Not Required,KY01202,Kentucky River Lock & Dam 9,10.77,32.0
+North Carolina,NC00904,Taylor Millpond Dam,Significant,No,NC01379,Buckhorn Lake Dam,21.644,31.0
+North Carolina,NC00905,Camp Charles Lake Dam,Low,No,NC01379,Buckhorn Lake Dam,13.254,31.0
+North Carolina,NC00908,Murray Lake Dam,Significant,No,NC01379,Buckhorn Lake Dam,30.889,31.0
+North Carolina,NC00910,Morgan Lake Dam,Low,No,NC01379,Buckhorn Lake Dam,24.203,31.0
+North Carolina,NC00991,Privette Lake Dam #2,Low,No,NC01379,Buckhorn Lake Dam,29.514,31.0
+North Carolina,NC03229,Chamblee Dam,Low,No,NC01379,Buckhorn Lake Dam,26.907999999999998,31.0
+North Carolina,NC03009,Kruger Lake Dam,Significant,No,NC05974,Tuxedo Saddle Dam,12.61,30.0
+Arizona,AZ00137,Mclellan,Low,Not Required,AZ00095,Masonry #2,16.416,29.0
+Idaho,ID00214,Monroe,Low,Not Required,ID00056,Brownlee,124.332,29.0
+Wisconsin,WI00796,Middle Dam,Low,Not Required,WI00732,Holcombe,94.219,29.0
+Wisconsin,WI00824,Mondeaux Dam,Significant,Not Required,WI00732,Holcombe,89.751,29.0
+Georgia,GA03693,City Mills Lake Dam,Low,Not Required,AL01432,Walter F. George Lock and Dam,129.896,26.0
+Georgia,GA05180,Eagle and Phoenix Mill Lake Dam,Low,Not Required,AL01432,Walter F. George Lock and Dam,128.672,26.0
+North Carolina,NC05760,Wilderness Creek Falls Dam Lower,Low,No,TN13910,North Potato Creek Dam,7.933,26.0
+North Carolina,NC06694,Sunset Drive Dam,Significant,No,NC00371,Nantahala,6.265,26.0
+California,CA10233,Blue Lake,Low,Not Required,CA00300,West Valley,19.428,25.0
+South Carolina,SCD02046,Collums Millpond Dam,Low,Not Required,SCD02032,Edisto Lake Dam,1.786,25.0
+Maine,ME00028,Mahaney,Low,Not Required,ME00026,Upper Dam,35.503,23.0
+Maine,ME00029,Rangeley,Low,Not Required,ME00026,Upper Dam,17.13,23.0
+Mississippi,MS05176,Ms05176 Lake Dam,Low,Not Required,MS01683,Ascalmore Structure Y-17a-01 Dam,6.444,22.0
+South Carolina,SCD01437,Shepherds Pond Dam,Low,Not Required,SC00140,Great Falls-Dearborn Dam,34.805,22.0
+South Carolina,SCD03661,York County Dam,Low,Not Required,SC00140,Great Falls-Dearborn Dam,81.729,22.0
+South Carolina,SCD03663,James Cameron Dam 1,Low,Not Required,SC00140,Great Falls-Dearborn Dam,73.22099999999999,22.0
+South Carolina,SCD03664,James Cameron Dam 2,Low,Not Required,SC00140,Great Falls-Dearborn Dam,72.505,22.0
+South Carolina,SCD04066,G Stanley Rose Dam,Low,Not Required,SC00140,Great Falls-Dearborn Dam,36.601,22.0
+South Carolina,SCD04120,Jake Alvarez Pond Dam,Low,Not Required,SC00140,Great Falls-Dearborn Dam,40.233,22.0
+Georgia,GA01088,Cedar Lakes Dam (Upper),Low,Not Required,GA05821,Hard Labor Creek Reservoir Dam,2.634,21.0
+Georgia,GA01889,Mathis Lake Dam,Low,Not Required,GA05821,Hard Labor Creek Reservoir Dam,6.303,21.0
+Georgia,GA06544,White Oak Farm Lake Dam,Low,Not Required,GA05821,Hard Labor Creek Reservoir Dam,2.199,21.0
+Oregon,OR03698,Hicks Canyon Dam,Low,Not Required,OR00122,Antelope,9.513,21.0
+Georgia,GA00868,Riverview Diversion Dam,Low,Not Required,GA00830,"Bartletts Ferry, Main Dam",21.044,20.0
+Georgia,GA00870,Langdale,Low,Not Required,GA00830,"Bartletts Ferry, Main Dam",23.073,20.0
+South Carolina,SCD00211,Isabel Fanning Dam,Low,Not Required,SCD00206,Chester State Park Dam,2.292,19.0
+South Carolina,SCD00222,Evergreen Timberland Dam,Significant,No,SCD00206,Chester State Park Dam,2.674,19.0
+North Carolina,NC00446,Worthville Lake Dam,Low,No,NC05997,Cape Fear 1963 Ash Basin Dam,145.945,18.0
+North Carolina,NC00620,Hackney Millpond Dam,Low,No,NC05997,Cape Fear 1963 Ash Basin Dam,50.637,18.0
+North Carolina,NC00707,Randolph Mill Lake Dam,Low,No,NC05997,Cape Fear 1963 Ash Basin Dam,132.476,18.0
+North Carolina,NC00709,Coleridge,Low,Not Required,NC05997,Cape Fear 1963 Ash Basin Dam,114.108,18.0
+North Carolina,NC00725,Ramseur Lake Dam,Low,No,NC05997,Cape Fear 1963 Ash Basin Dam,127.224,18.0
+North Carolina,NC00751,Lockville,Low,Not Required,NC05997,Cape Fear 1963 Ash Basin Dam,6.277,18.0
+North Carolina,NC03805,Hancock Dam,Low,No,NC05997,Cape Fear 1963 Ash Basin Dam,138.613,18.0
+North Carolina,NC06380,Mann Irrigation Pond Dam,Significant,No,NC05997,Cape Fear 1963 Ash Basin Dam,40.963,18.0
+Montana,MT03735,South Axolotl Lake Dam,Low,Not Required,MT00561,Madison Dam,37.672,16.0
+California,CA00907,Lake Cuyamaca,Low,No,CA00234,Cuyamaca,0.315,15.0
+California,CA10389,Lake Mamie,Significant,Not Required,CA00090,Long Valley,48.424,15.0
+New York,NY00765,Mountain Lake Dam,Low,Not Required,NY00696,Swinging Bridge,11.579,13.0
+New York,NY00990,Sunset Lake Dam,Low,Not Required,NY00696,Swinging Bridge,33.714,13.0
+New York,NY01226,Hull Pond Dam,Low,Not Required,NY00321,Mongaup,11.298,13.0
+New York,NY01277,Hilldale Pond Dam,Low,Not Required,NY00696,Swinging Bridge,35.236,13.0
+New York,NY01278,Dixie Lake Dam,Low,Not Required,NY00696,Swinging Bridge,33.109,13.0
+New York,NY01279,Grossingers Lake Dam,Significant,No,NY00696,Swinging Bridge,34.196,13.0
+New York,NY16164,Twin Ponds Dam - Lower,Low,Not Required,NY00696,Swinging Bridge,6.575,13.0
+North Carolina,NC00480,Eury,Low,Not Required,NC00494,Blewett Falls,41.053,12.0
+North Carolina,NC06403,Midland Multi-Modal Industrial Park Swm Dam,Significant,No,NC00494,Blewett Falls,114.148,12.0
+Oregon,OR00718,Suttle,Significant,Not Required,OR00549,Round Butte Dam,70.405,11.0
+California,CA00817,Camino,Low,Not Required,CA00823,Slab Creek,23.078,10.0
+Alabama,AL00549,Jeff Beard,Low,No,AL01425,Martin,74.788,8.0
+Alabama,AL00550,Stephens Mill,Significant,No,AL01425,Martin,62.516,8.0
+Alabama,AL00878,Russell Mills,Low,No,AL01425,Martin,33.42,8.0
+California,CA10224,Herring Creek Reservoir,Significant,Not Required,CA00387,Lyons,31.542,8.0
+Oklahoma,OK02345,Sallisaw Park Lake,Low,Not Required,OK10301,Robert S. Kerr Lock and Dam,23.346,7.0
+Oklahoma,OK10674,Quinton,Low,Not Required,OK10301,Robert S. Kerr Lock and Dam,100.242,7.0
+Oklahoma,OK10675,Coblentz,Low,Not Required,OK10301,Robert S. Kerr Lock and Dam,99.878,7.0
+North Carolina,NC06605,Kyle Siler Dam,Significant,No,NC00547,Tillery,105.115,6.0
+Oregon,OR00435,Cottonwood (Drewsey),Significant,Not Required,OR00082,Warm Springs Dam,51.25,6.0
+California,CA00546,Morning Star,Low,No,CA01527,Sugar Pine,4.788,4.0
+California,CA10229,Upper Salmon,Significant,Not Required,CA00863,New Bullards Bar Dam,89.047,4.0
+California,CA10231,Packer Lake,Significant,Not Required,CA00863,New Bullards Bar Dam,87.855,4.0
+Oregon,OR00585,Anderson-Rose Diversion Dam,Low,Not Required,OR00558,Keno Dam,64.855,4.0
+Oregon,OR00586,Lost River Diversion Dam,Low,Not Required,OR00558,Keno Dam,39.419,4.0
+Pennsylvania,PA01731,Eisenhart Mill,Low,Not Required,MD00097,Conowingo,134.712,4.0
+California,CA00095,Upper Gorge,Low,No,CA00098,Pleasant Valley,19.913,2.0
+Nevada,NV00074,Boies Reservoir Dam,Low,Not Required,ID00044,Salmon Falls,98.39,2.0
+Nevada,NV00210,Cow Creek Dam,Low,Not Required,ID00044,Salmon Falls,63.502,2.0
+Nevada,NV10957,East Valley Pond #2 Dam,Low,Not Required,ID00044,Salmon Falls,115.36800000000001,2.0
+Nevada,NV10964,Valley Evaporation Pond 3,Low,Not Required,ID00044,Salmon Falls,114.947,2.0
+Arizona,AZ00281,Red Lake Tank Dam,Low,Not Required,AZ82203,Alamo Dam,125.911,1.0
+Arizona,AZ00294,Swale Tank Dam,Low,Not Required,AZ82203,Alamo Dam,134.101,1.0
+California,CA00447,Longley Dam,Low,Not Required,CA00084,Tinemaha,103.863,1.0
+California,CA00539,Lake Mary,Low,No,CA00358,Lake Spaulding No. 1 Dam,36.22,1.0
+California,CA00822,Rubicon Main,Low,Not Required,CA00857,Hell Hole,26.046,1.0
+North Carolina,NC00559,Stump Lake Dam,Low,No,NC83453,#3 Slurry Pond,0.83,1.0
+California,CA00402,Pit No. 5 Diversion,Low,Not Required,CA00414,Pit No. 6 Diversion,23.935,0.0
+California,CA00648,Poore Lake Reservoir,Low,No,CA01473,Topaz Lake,52.611,0.0
+New York,NY01285,Black Lake Dam,Low,Not Required,NY00506,Toronto,4.25,0.0
+New York,NY01286,Lake Superior Dam,Low,Not Required,NY00506,Toronto,5.804,0.0
+Oregon,OR00374,Goodrich Reservoir,Significant,No,OR00592,Thief Valley Dam,73.714,0.0
+Oregon,OR00572,Round Valley,Low,Not Required,OR00584,Gerber Dam,15.611,0.0

@@ -55,6 +55,7 @@ def main(store=ROOT / "store/domino.rl", out=ROOT / "app/data"):
     under = [dict(r) for r in db.execute(cons, {"p": 0.5, "maxKm": 150})]
     blind = [dict(r) for r in db.execute((ROOT / "queries/blind_spot.cypher").read_text(), {"p": 0.5, "maxKm": 150})]
     red = [dict(r) for r in db.execute((ROOT / "queries/red_list.cypher").read_text(), {"p": 0.5, "maxKm": 150})]
+    cant = [dict(r) for r in db.execute((ROOT / "queries/cant_say.cypher").read_text(), {"p": 0.5, "maxKm": 150})]
     run = [r["r"] for r in db.execute("MATCH (r:Run) RETURN properties(r) AS r")][0]
     db.close()
     dams = [d for d in dams if d.get("id")]
@@ -104,7 +105,10 @@ def main(store=ROOT / "store/domino.rl", out=ROOT / "app/data"):
                              "red_list": {"dams": len(red), "states": len({r["state"] for r in red}),
                                           "high_dams_reached": len({r["reaches_high_dam"] for r in red}),
                                           "buildings_below_reached": int(sum({r["reaches_high_dam"]: r["buildings_below_reached_dam"] or 0 for r in red}.values())),
-                                          "not_state_regulated": sum(1 for r in red if r["state_regulated"] == "No")}}}
+                                          "not_state_regulated": sum(1 for r in red if r["state_regulated"] == "No")},
+                             "cant_say": {"dams": len(cant), "states": len({r["state"] for r in cant}),
+                                          "high_dams_reached": len({r["reaches_high_dam"] for r in cant}),
+                                          "buildings_below_reached": int(sum({r["reaches_high_dam"]: r["buildings_below_reached_dam"] or 0 for r in cant}.values()))}}}
     rn = ROOT / "eval/results/resnet.json"  # outside check, eval/PREREG_resnet.md
     if rn.exists():
         x = json.loads(rn.read_text())

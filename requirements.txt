@@ -6,3 +6,4 @@ pyogrio>=0.9
 shapely>=2.0
 dbfread>=2.0
 py7zr>=0.21
+duckdb>=1.1

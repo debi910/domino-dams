@@ -1,0 +1,86 @@
+{
+ "real_failures_25km": {
+  "downstream_vs_not_connected": {
+   "mh_odds_ratio": 3.6,
+   "rbg_95": [
+    1.43,
+    9.04
+   ],
+   "cluster_bootstrap_95": [
+    1.13,
+    8.64
+   ],
+   "bootstrap_draws_defined": 10000,
+   "share_of_draws_above_1": 0.982
+  },
+  "upstream_vs_not_connected": {
+   "mh_odds_ratio": 2.76,
+   "rbg_95": [
+    1.17,
+    6.5
+   ],
+   "cluster_bootstrap_95": [
+    0.82,
+    7.19
+   ],
+   "bootstrap_draws_defined": 10000,
+   "share_of_draws_above_1": 0.9505
+  }
+ },
+ "resnet_agreement": {
+  "links": [
+   0.9161,
+   0.9127,
+   0.9194
+  ],
+  "blind_spot_chains": [
+   0.875,
+   0.8089,
+   0.9205
+  ],
+  "flag_chains": [
+   0.9258,
+   0.8967,
+   0.9473
+  ]
+ },
+ "map_baseline": {
+  "M1(10)": {
+   "precision": [
+    0.0536,
+    0.0511,
+    0.0563
+   ],
+   "recall_of_192": [
+    0.75,
+    0.6843,
+    0.8059
+   ]
+  },
+  "M2(10)": {
+   "precision": [
+    0.0837,
+    0.0776,
+    0.0902
+   ],
+   "recall_of_192": [
+    0.3594,
+    0.2949,
+    0.4294
+   ]
+  },
+  "M1(25)": {
+   "precision": [
+    0.0608,
+    0.0588,
+    0.0629
+   ],
+   "recall_of_192": [
+    0.9375,
+    0.8939,
+    0.9639
+   ]
+  }
+ },
+ "format": "proportions: [estimate, low, high]"
+}

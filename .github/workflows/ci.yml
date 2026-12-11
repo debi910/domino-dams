@@ -17,5 +17,9 @@ jobs:
         run: python -m pytest -q tests
       - name: Smoke test the committed Relate store (CLI + MCP)
         run: bash scripts/smoke.sh
+      - name: Plain-Python re-walk of every chain (579 / 192 / 27 without variable-length Cypher)
+        run: python scripts/crosscheck.py
+      - name: Same audit in plain recursive SQL (DuckDB) == Cypher
+        run: python eval/sql_crosscheck.py && python -c "import json; assert json.load(open('eval/results/sql_crosscheck.json'))['identical_pairs']"
       - name: Browser parity (Relate-WASM audit over every state file == store audit)
         run: node tests/app/parity.mjs
